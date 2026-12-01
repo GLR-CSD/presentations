@@ -123,6 +123,61 @@
     el.innerHTML = svg;
   }
 
+
+  /* ------------------------------------------- drukproef: imprint + vlag --- */
+  function initProof() {
+    var R = window.Reveal;
+    if (!R || document.querySelector('.glr-imprint') || /[?&]print-pdf/.test(location.search)) return;
+    var parts = location.pathname.replace(/\/index\.html$/, '').split('/').filter(Boolean);
+    var name = parts.slice(-2).join(' / ').replace(/\.html$/, '');
+    var key = 'glr-resume:' + location.pathname.replace(/\/index\.html$/, '/');
+    var bar = '<img src="' + (document.querySelector('link[href*="glr-tokens.css"],link[href*="glr-theme.css"]').href.replace(/css\/glr-[a-z]+\.css.*$/, 'img/glr-logo-green.svg')) + '" alt="">';
+    var imp = document.createElement('div');
+    imp.className = 'glr-imprint';
+    imp.innerHTML = bar + '<span>' + name.replace(/</g, '&lt;') + '</span><span class="p"></span>';
+    var flag = document.createElement('div');
+    flag.className = 'glr-flag';
+    flag.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(imp);
+    document.body.appendChild(flag);
+    var pEl = imp.querySelector('.p');
+
+    function update() {
+      var total = R.getTotalSlides();
+      var idx = R.getSlidePastCount ? R.getSlidePastCount() + 1 : (R.getIndices().h + 1);
+      pEl.textContent = String(idx).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      var cur = R.getCurrentSlide();
+      var dark = false;
+      if (cur) {
+        var m = getComputedStyle(cur).color.match(/\d+(\.\d+)?/g) || [0, 0, 0];
+        dark = (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 > 0.5;
+      }
+      imp.classList.toggle('is-dark', dark);
+      try { localStorage.setItem(key, JSON.stringify({ i: idx, n: total, t: document.title.replace(/ — GLR CSD$/, ''), d: Date.now() })); } catch (e) {}
+    }
+    R.on('slidechanged', update);
+    R.on('fragmentshown', update);
+    update();
+
+    /* vlag: waar je gebleven was (bij heropenen zonder hash) */
+    try {
+      var saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (saved && saved.i > 1 && !location.hash && saved.n === R.getTotalSlides()) {
+        flag.textContent = 'verder: ' + saved.i;
+        flag.classList.add('on');
+        flag.style.pointerEvents = 'auto';
+        flag.style.cursor = 'pointer';
+        flag.setAttribute('role', 'button');
+        flag.tabIndex = 0;
+        flag.removeAttribute('aria-hidden');
+        var go = function () { R.slide(saved.i - 1); flag.classList.remove('on'); };
+        flag.addEventListener('click', go);
+        flag.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+        R.on('slidechanged', function () { flag.classList.remove('on'); });
+      }
+    } catch (e) {}
+  }
+
   /* ---------------------------------------------------------------- api --- */
   function initAll(scope) {
     var ctx = scope || document;
@@ -130,7 +185,8 @@
     Array.prototype.forEach.call(ctx.querySelectorAll('.harm-wheel'), buildWheel);
   }
 
-  window.GLRPlugins = { initTimers: initTimer, initWheels: buildWheel, initAll: initAll };
+  function initAllWithProof(scope) { initAll(scope); initProof(); }
+  window.GLRPlugins = { initTimers: initTimer, initWheels: buildWheel, initAll: initAllWithProof, initProof: initProof };
 
   function boot() { initAll(document); }
   if (document.readyState === 'loading') {

@@ -3,59 +3,38 @@
    Creative Software Developer (MBO 4) · Grafisch Lyceum Rotterdam
 
    Basis: 1280x720. Alles wordt door reveal.js geschaald.
-   Typografie: Space Grotesk (display) + Hanken Grotesk (tekst).
-   Accent: electric-lime #A6E22E (alleen als vlak met donkere tekst);
-   groen #416900 voor tekst op licht (WCAG 2.2 AA, contrast >= 4.5:1).
+   Ontwerp: "Drukproef" (zie glr-tokens.css). Archivo (koppen), Atkinson
+   Hyperlegible Next (tekst), Atkinson Hyperlegible Mono (imprint, code).
+   Magenta = alleen "waar we nu naar kijken". WCAG 2.2 AA.
 
    Dit bestand is de gedeelde basis voor alle presentaties. Presentatie-
    specifieke bouwstenen horen in de presentatiemap zelf, niet hier.
    Lettertypen staan in shared/fonts/ en worden hieronder geladen.
    ===================================================================== */
 
-/* ---------------------------------------------------------------- fonts */
-@font-face{font-family:'Space Grotesk';src:url('../fonts/SpaceGrotesk-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('../fonts/SpaceGrotesk-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('../fonts/SpaceGrotesk-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('../fonts/SpaceGrotesk-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../fonts/HankenGrotesk-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../fonts/HankenGrotesk-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../fonts/HankenGrotesk-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../fonts/HankenGrotesk-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@import url('glr-tokens.css');
 
-/* --------------------------------------------------------------- tokens */
+/* tokens */
 :root{
-  /* GLR Media Creative-palet (zie .agents/skills/.../references/design-system.md) */
-  --canvas:#FAF9FD;
-  --ink:#111111;
-  --ink-soft:#424936;
-  --muted:#6B7280;
-  --subtle:#F4F4F6;
-  --border:#E5E7EB;
-  --lime:#A6E22E;
-  --green:#76B800;
-  --green-dk:#416900;
-  --ultramarine:#002BFF;
-  --white:#FFFFFF;
-
-  /* reveal.js */
-  --r-background-color:#FAF9FD;
-  --r-main-font:'Hanken Grotesk',system-ui,sans-serif;
+  --r-background-color:#FFFFFF;
+  --r-main-font:var(--font-body);
   --r-main-font-size:24px;
   --r-main-color:#111111;
-  --r-heading-font:'Space Grotesk','Hanken Grotesk',system-ui,sans-serif;
+  --r-heading-font:var(--font-display);
   --r-heading-color:#111111;
   --r-heading-font-weight:700;
   --r-heading-text-transform:none;
   --r-heading-text-shadow:none;
-  --r-heading-letter-spacing:-0.02em;
-  --r-heading-line-height:0.98;
+  --r-heading-letter-spacing:-0.015em;
+  --r-heading-line-height:1;
   --r-heading-margin:0;
   --r-block-margin:0;
-  --r-link-color:#416900;
-  --r-link-color-hover:#76B800;
-  --r-link-color-dark:#2f4d00;
-  --r-selection-background-color:#A6E22E;
-  --r-selection-color:#111111;
+  --r-link-color:#111111;
+  --r-link-color-hover:#000;
+  --r-link-color-dark:#8FE507;
+  --r-selection-background-color:#8FE507;
+  --r-selection-color:#000000;
+  --surface-dark:#1E1E1E;
 }
 
 /* ----------------------------------------------------------------- base */
@@ -83,7 +62,7 @@
 /* Marge-resets in :where() (specificiteit 0): componentklassen als .kicker,
    .lede en .check behouden zo hun eigen marges. */
 :where(.reveal) :is(h1,h2,h3,h4,p){margin:0}
-.reveal a{color:var(--r-link-color);text-decoration:none;border-bottom:2px solid var(--green)}
+.reveal a{color:var(--r-link-color);text-decoration:none;border-bottom:2px solid var(--mark)}
 .reveal a:hover{color:var(--r-link-color-dark)}
 .reveal strong{font-weight:700}
 .reveal em{font-style:italic}
@@ -91,7 +70,7 @@
 .reveal ul{list-style:none}
 :where(.reveal) ol{margin:0;padding-left:1.4em}
 :where(.reveal) li{margin:0}
-.reveal ::selection{background:var(--lime);color:var(--ink)}
+.reveal ::selection{background:var(--key);color:var(--ink)}
 .reveal img{max-width:100%}
 
 /* -------------------------------------------------------------- bleed */
@@ -104,10 +83,10 @@
 
 /* ------------------------------------------------------------ typografie */
 .kicker{
-  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;
-  letter-spacing:.10em;text-transform:uppercase;color:var(--green-dk);margin-bottom:12px;
+  font-family:var(--font-display);font-weight:600;font-size:15px;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--key);margin-bottom:12px;
 }
-.kicker--lime{color:var(--lime)}
+.kicker--lime{color:var(--key)}
 .title{font-size:52px;color:var(--ink)}
 .title--sm{font-size:46px}
 .title--xl{font-size:84px}
@@ -117,13 +96,13 @@
 .hr{height:1px;background:var(--border);margin:22px 0}
 
 /* --------------------------------------------------------------- accent */
-.bar{width:130px;height:14px;background:var(--lime);border-radius:2px;margin-bottom:22px}
+.bar{width:130px;height:14px;background:var(--key);border-radius:2px;margin-bottom:22px}
 .bar--thin{height:8px;width:88px;margin-bottom:14px}
 
 /* --------------------------------------------------------------- footer */
 .footer{margin-top:auto;padding-top:16px;border-top:1px solid var(--border);
   display:flex;justify-content:space-between;align-items:baseline;
-  font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.08em;
+  font-family:var(--font-display);font-size:14px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted)}
 .footer .num{font-weight:700}
 .dark .footer{border-top-color:#333}
@@ -133,7 +112,7 @@
 .dark .title,.dark h1,.dark h2{color:var(--white)}
 .dark .lede{color:#C9C9C9}
 .dark .body{color:#E4E4E4}
-.dark .kicker{color:var(--lime)}
+.dark .kicker{color:var(--key)}
 
 /* ------------------------------------------------------ markdown (slides.md)
    Kale koppen, alinea's en lijsten uit markdown krijgen dezelfde maten als
@@ -147,7 +126,7 @@
 .reveal .slides section>ol:not([class])>li,
 .reveal .slides section>ul:not([class])>li{font-size:24px;line-height:1.3;color:var(--ink-soft)}
 .reveal .slides section>ul:not([class])>li{position:relative;padding-left:32px}
-.reveal .slides section>ul:not([class])>li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;background:var(--lime)}
+.reveal .slides section>ul:not([class])>li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;background:var(--key)}
 .reveal .slides section.dark>p:not([class]),
 .reveal .slides section.dark>ol:not([class])>li,
 .reveal .slides section.dark>ul:not([class])>li{color:#E4E4E4}
@@ -167,13 +146,13 @@
 .listrow{display:grid;grid-template-columns:66px 1fr;gap:20px;align-items:start;
   padding-top:16px;border-top:1px solid var(--border)}
 .listrow:first-child{border-top:0;padding-top:0}
-.listrow .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:var(--green-dk);line-height:1}
+.listrow .n{font-family:var(--font-display);font-weight:700;font-size:30px;color:var(--key);line-height:1}
 .listrow h3{font-size:25px;margin-bottom:4px}
 .listrow p{font-size:20px;color:var(--muted);line-height:1.3}
 .dark .listrow{border-top-color:rgba(255,255,255,.18)}
 .dark .listrow h3{color:#fff}
 .dark .listrow p{color:#C9C9C9}
-.dark .listrow .n{color:var(--lime)}
+.dark .listrow .n{color:var(--key)}
 .dark .rows .listrow:first-child{border-top:0}
 
 /* ------------------------------------------------------------------- cards
@@ -181,13 +160,13 @@
    naam in de markdown-annotaties volgens de reveal-slide-builder skill. */
 .cards{display:flex;gap:16px;margin-top:26px}
 .card,.glr-card{flex:1;background:var(--subtle);color:var(--ink);border-radius:6px;padding:20px 20px 18px;display:flex;flex-direction:column}
-.card--accent,.glr-card--accent{background:var(--lime)}
-.card .k,.glr-card .k{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.08em;
+.card--accent,.glr-card--accent{background:var(--key)}
+.card .k,.glr-card .k{font-family:var(--font-display);font-size:14px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.card--accent .k,.glr-card--accent .k{color:#33520a}
+.card--accent .k,.glr-card--accent .k{color:#fff}
 .card h3,.glr-card h3{font-size:22px;margin-bottom:8px}
 .card p,.glr-card p{font-size:17px;color:var(--ink-soft);line-height:1.3}
-.card--accent p,.glr-card--accent p{color:#243a06}
+.card--accent p,.glr-card--accent p{color:#fff}
 /* Begripscheck/quiz: alle opties zichtbaar; de juiste kaart (`glr-card--accent fragment custom`)
    oogt als gewone kaart en licht pas na een klik lime op. `custom` is het ingebouwde
    reveal.js-fragmenttype dat het element zichtbaar laat. */
@@ -198,16 +177,16 @@
 
 /* ------------------------------------------------------------- callout */
 .callout{display:grid;grid-template-columns:18px 1fr;gap:20px;align-items:start;margin-top:24px}
-.callout .dot{width:16px;height:16px;background:var(--lime);margin-top:6px}
+.callout .dot{width:16px;height:16px;background:var(--key);margin-top:6px}
 .callout h3{font-size:23px;margin-bottom:6px}
 .callout p{font-size:20px;color:var(--muted);line-height:1.3}
 
 /* --------------------------------------------------------- definitieblok */
-.defbox{background:var(--subtle);border-left:14px solid var(--lime);border-radius:6px;
+.defbox{background:var(--subtle);border-left:14px solid var(--key);border-radius:6px;
   padding:26px 30px;margin-top:22px}
 .defbox p{font-size:28px;line-height:1.3;color:var(--ink)}
-.defbox .k{display:block;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--green-dk);margin-bottom:10px}
+.defbox .k{display:block;font-family:var(--font-display);font-size:14px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--key);margin-bottom:10px}
 
 /* -------------------------------------------------------------- figure */
 figure{margin:0;display:flex;flex-direction:column;min-height:0;min-width:0}
@@ -249,8 +228,8 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 /* ------------------------------------------------------------- swatches */
 .swatches{display:flex;gap:18px;margin-top:30px;flex:1;min-height:0}
 .swatch{flex:1;border-radius:6px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
-.swatch .hex{font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:.06em;opacity:.92}
-.swatch .q{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;line-height:1}
+.swatch .hex{font-family:var(--font-display);font-size:15px;letter-spacing:.06em;opacity:.92}
+.swatch .q{font-family:var(--font-display);font-weight:700;font-size:40px;line-height:1}
 
 /* --------------------------------------------------------------- video */
 .video-wrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
@@ -259,20 +238,20 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* --------------------------------------------------------------- pills */
-.pill{display:inline-block;background:var(--lime);color:var(--ink);
-  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;
+.pill{display:inline-block;background:var(--key);color:var(--ink);
+  font-family:var(--font-display);font-weight:700;font-size:15px;
   letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:2px}
 .pill--ghost{background:transparent;border:2px solid var(--border);color:var(--muted)}
 
 /* ------------------------------------------------------------- checklist */
 .check{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .check li{position:relative;padding-left:32px;font-size:23px;color:var(--ink-soft);line-height:1.25}
-.check li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;background:var(--lime)}
+.check li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;background:var(--key)}
 
 /* ---------------------------------------------------------- opdrachtkaart */
 .opcard{background:var(--subtle);border-radius:6px;padding:20px}
-.opcard .k{font-family:'Space Grotesk',sans-serif;font-size:14px;text-transform:uppercase;
-  letter-spacing:.08em;color:var(--green-dk);margin-bottom:10px}
+.opcard .k{font-family:var(--font-display);font-size:14px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--key);margin-bottom:10px}
 .opcard h3{font-size:24px;margin-bottom:8px}
 .opcard p{font-size:18px;color:var(--ink-soft);line-height:1.3}
 
@@ -287,21 +266,21 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 /* border-box: reveal.css geeft .hljs `min-height:100%`; anders steekt de
    padding onder de <pre> uit. */
 .reveal pre code{display:block;box-sizing:border-box;padding:22px 26px;max-height:520px;border-radius:6px;
-  background:#111111;color:#F4F4F6;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
-.reveal code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+  background:#111111;color:#F4F4F6;font-family:var(--font-mono)}
+.reveal code{font-family:var(--font-mono)}
 .reveal .hljs{background:#111111}
 .terminal-window{border-radius:8px;overflow:hidden;background:#111111;box-shadow:0 12px 32px rgba(17,17,17,.28);margin-top:20px}
 .terminal-window__bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1C1C1C;
-  font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9AA0A6}
+  font-family:var(--font-display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9AA0A6}
 .terminal-window__bar .dot{width:12px;height:12px;border-radius:50%;background:#4A4A4A}
-.terminal-window__bar .dot--lime{background:var(--lime)}
+.terminal-window__bar .dot--lime{background:var(--key)}
 .terminal-window__bar .title{margin-left:8px;font-size:13px;color:#9AA0A6;font-weight:500}
 .terminal-window pre{margin:0}
 .terminal-window pre code{border-radius:0}
 
 /* ---------------------------------------------------------- highlight
    Inline markering van kernwoorden volgens de GLR-huisstijl. */
-.highlight{background:var(--lime);color:var(--ink);padding:0 .28em;border-radius:2px;
+.highlight{background:var(--key);color:var(--ink);padding:0 .28em;border-radius:2px;
   font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .dark .highlight{color:var(--ink)}
 
@@ -310,21 +289,23 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 .t-dial{position:relative;width:min(100%,268px);aspect-ratio:1}
 .t-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .t-track{fill:none;stroke:var(--border);stroke-width:9}
-.t-prog{fill:none;stroke:var(--lime);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .35s linear}
+.t-prog{fill:none;stroke:var(--key);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .35s linear}
 .t-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.t-time{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:60px;letter-spacing:-.02em;
+.t-time{font-family:var(--font-display);font-weight:700;font-size:60px;letter-spacing:-.02em;
   color:var(--ink);font-variant-numeric:tabular-nums}
-.t-label{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+.t-label{font-family:var(--font-display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);margin-top:2px}
-.timer.t-done .t-time,.timer.t-done .t-label{color:#B3301B}
-.timer.t-done .t-prog{stroke:#B3301B}
+.timer.t-done .t-time,.timer.t-done .t-label{color:var(--mark-ink)}
+.timer.t-done .t-prog{stroke:#000}
+.dark .t-prog{stroke:var(--mark)}
+.reveal.overview .slides section.present{outline-color:var(--mark)}
 .timer--lg .t-dial{width:min(100%,300px)}
 .timer--lg .t-time{font-size:68px}
 .t-btns{display:flex;gap:12px}
-.t-btn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.03em;
-  padding:11px 24px;border-radius:999px;border:0;background:var(--lime);color:var(--ink);cursor:pointer}
-.t-btn:hover{background:#98d02a}
-.t-btn:focus-visible{outline:3px solid var(--green-dk);outline-offset:2px}
+.t-btn{font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:.03em;
+  padding:11px 24px;border-radius:999px;border:0;background:var(--key);color:var(--ink);cursor:pointer}
+.t-btn:hover{background:#333}
+.t-btn:focus-visible{outline:3px solid var(--key);outline-offset:2px}
 .t-btn.t-reset{background:transparent;border:2px solid var(--border);color:var(--muted)}
 
 /* ------------------------------------------------------- kleurenwiel (svg) */
@@ -333,7 +314,7 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 .harm{display:flex;gap:13px;align-items:center;background:var(--subtle);border-radius:6px;padding:15px 15px}
 .harm-wheel{flex:0 0 auto;width:58px;height:58px;display:block}
 .harm-wheel svg{width:100%;height:100%;display:block}
-.harm-txt h3{font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.05;margin-bottom:5px}
+.harm-txt h3{font-family:var(--font-display);font-size:19px;line-height:1.05;margin-bottom:5px}
 .harm-txt p{font-size:13.5px;color:var(--ink-soft);line-height:1.25}
 
 /* ----------------------------------------------- twee kolommen (CMS-blok)
@@ -348,7 +329,6 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 
 /* ============================================================ verfijning
    Ritme, donkere varianten en markdown-elementen (audit 2026-11). */
-:root{--surface-dark:#1E1E1E}
 
 /* ritme */
 .row{margin-top:26px}
@@ -370,39 +350,39 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 
 /* inline code */
 .reveal :is(p,li,h2,h3,td) code{background:#E9EBEF;color:var(--ink);padding:.04em .28em;border-radius:3px;font-size:.88em}
-.reveal h2 code{background:#E4F5C4;font-weight:500;font-size:.78em}
+.reveal h2 code{background:var(--mark-wash);font-weight:500;font-size:.78em}
 
 /* markdown-elementen */
 .reveal h4{font-size:22px;margin-top:8px}
 .reveal blockquote{margin:22px 0 0;padding:18px 26px;width:auto;background:var(--subtle);
-  border-left:8px solid var(--lime);border-radius:6px;box-shadow:none;font-style:normal}
+  border-left:8px solid var(--key);border-radius:6px;box-shadow:none;font-style:normal}
 .reveal blockquote p{font-size:26px;line-height:1.3;color:var(--ink);margin:0}
 .reveal table{margin:22px 0 0;border-collapse:collapse;font-size:20px;width:auto;min-width:50%}
-.reveal table th{font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
-  text-align:left;color:var(--green-dk);padding:10px 16px;border-bottom:2px solid var(--ink);font-weight:700}
+.reveal table th{font-family:var(--font-display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  text-align:left;color:var(--key);padding:10px 16px;border-bottom:2px solid var(--ink);font-weight:700}
 .reveal table td{padding:10px 16px;border-bottom:1px solid var(--border);color:var(--ink-soft);text-align:left}
 .reveal hr{height:1px;border:0;background:var(--border);margin:22px 0}
 
 /* donkere varianten */
 .dark :is(.defbox,.opcard,.glr-card,.card,.harm,blockquote){background:var(--surface-dark)}
-.dark :is(.glr-card--accent,.card--accent){background:var(--lime)}
+.dark :is(.glr-card--accent,.card--accent){background:var(--key)}
 .dark :is(.opcard,.glr-card,.card,.harm-txt) h3{color:#fff}
 .dark :is(.opcard,.glr-card,.card) p,.dark .harm-txt p{color:#D6D6D6}
-.dark :is(.opcard,.glr-card,.card) .k,.dark .defbox .k{color:var(--lime)}
+.dark :is(.opcard,.glr-card,.card) .k,.dark .defbox .k{color:var(--key)}
 .dark :is(.glr-card--accent,.card--accent) :is(h3,p,.k){color:var(--ink)}
 .dark .defbox p,.dark blockquote p{color:#fff}
 .dark .check li{color:#E4E4E4}
 .dark .callout p,.dark .small{color:#A1A1AA}
 .dark .callout h3{color:#fff}
-.dark a{color:var(--lime);border-bottom-color:var(--lime)}
+.dark a{color:var(--key);border-bottom-color:var(--key)}
 .dark .pill--ghost{border-color:#555;color:#C9C9C9}
 .dark .t-time{color:var(--white)}
 .dark .t-label{color:#A1A1AA}
 .dark .t-track{stroke:#333}
 .dark .t-btn.t-reset{border-color:#555;color:#C9C9C9}
-.dark :is(p,li,h2,h3,td) code{background:#2A2A2A;color:var(--lime)}
+.dark :is(p,li,h2,h3,td) code{background:#2A2A2A;color:var(--key)}
 .dark h2 code{background:#2A2A2A}
-.dark table th{color:var(--lime);border-bottom-color:#fff}
+.dark table th{color:var(--key);border-bottom-color:#fff}
 .dark table td{color:#E4E4E4;border-bottom-color:rgba(255,255,255,.18)}
 .dark hr{background:rgba(255,255,255,.18)}
 
@@ -410,3 +390,151 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 @media print{
   .reveal .slides>section:not(:has(>.bleed-content,>.bleed-img)){padding:44px 69px 74px !important}
 }
+
+
+/* =====================================================================
+   DRUKPROEF-LAAG — vel, crop marks, imprint, markeerinkt.
+   Staat bewust laatst: herstelt de semantiek van de klassen na de
+   token-vervanging hierboven. Klassenamen blijven ongewijzigd.
+   ===================================================================== */
+/* donkere dia's: het achtergrondvlak van reveal.js (data-background-color) blijft zichtbaar */
+.reveal .slides section.dark,.reveal .slides section.inverted{background:var(--film);color:#fff}
+.reveal .slides section.inverted :is(h1,h2,h3,h4,p,li,.title,.lede,.body){color:#fff}
+.reveal ::selection{background:var(--mark);color:#000}
+.reveal a{color:var(--key);border-bottom:3px solid var(--mark)}
+.reveal a:hover{background:var(--mark);color:#000}
+.reveal :focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+
+/* crop marks op elk vel (hoeken, haarlijn) */
+.reveal .slides section:not(.stack){--cm:22px;--cm-c:currentColor}
+.reveal .slides section:not(.stack):not(:has(>.bleed-content,>.bleed-img))::before{
+  content:"";position:absolute;inset:14px;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(var(--cm-c),var(--cm-c)) 0 0/var(--cm) 1px no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 0 0/1px var(--cm) no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 100% 0/var(--cm) 1px no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 100% 0/1px var(--cm) no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 0 100%/var(--cm) 1px no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 0 100%/1px var(--cm) no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 100% 100%/var(--cm) 1px no-repeat,
+    linear-gradient(var(--cm-c),var(--cm-c)) 100% 100%/1px var(--cm) no-repeat}
+
+/* imprint (door glr-plugins.js ingevuld) */
+.glr-imprint{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;
+  padding:7px 22px;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--key-mute);
+  background:rgba(255,255,255,.92);border-top:1px solid var(--rule-soft);pointer-events:none}
+.glr-imprint img{height:22px;width:22px;display:block}
+.glr-imprint .p{margin-left:auto;font-weight:600;color:var(--key)}
+.glr-imprint.is-dark{background:rgba(0,0,0,.85);color:#ddd;border-top-color:#444}
+.glr-imprint.is-dark .p{color:#fff}
+.glr-flag{position:fixed;top:0;right:28px;z-index:31;background:var(--mark);color:#000;font:700 13px var(--font-mono);
+  padding:10px 10px 14px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:none}
+.glr-flag.on{display:block}
+
+/* typografie */
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{letter-spacing:-.015em;font-weight:800}
+.reveal h3,.reveal h4{font-weight:700}
+.kicker,.card .k,.glr-card .k,.defbox .k,.opcard .k,.footer,.t-label,.swatch .hex,
+.reveal table th{font-family:var(--font-mono);font-weight:600;letter-spacing:.08em}
+.kicker{color:var(--key-soft);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:9px;height:17px;background:var(--mark);flex:0 0 auto;clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%)}
+.kicker--lime,.dark .kicker{color:#fff}
+.bar{width:112px;height:14px;border-radius:0;background:var(--mark)}
+.bar--thin{height:8px;width:72px}
+.lede,.small,.card p,.glr-card p,.callout p{color:var(--key-soft)}
+
+/* lijst-markers: groene chevron (glr.nl) */
+.reveal .slides section>ul:not([class])>li::before,.check li::before,.callout .dot{background:var(--mark);border-radius:0;
+  clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%);width:11px;height:20px;top:7px}
+.callout .dot{margin-top:4px}
+.listrow .n{color:var(--key);background:var(--mark);display:inline-block;padding:2px 8px;width:fit-content}
+.dark .listrow .n{color:#000}
+
+/* kaarten: hoekig, haarlijn; accent = Key-vlak met wit */
+.card,.glr-card,.opcard,.harm,.swatch,.defbox,.reveal blockquote,.reveal pre code,.terminal-window,.shot,.embed,
+figure img,.video-wrap video{border-radius:0}
+.card,.glr-card,.opcard,.harm{background:var(--sheet);border:1px solid var(--key);border-top-width:6px}
+.card--accent,.glr-card--accent{background:var(--key);color:#fff;border-color:var(--key)}
+.card--accent :is(h3,p,.k),.glr-card--accent :is(h3,p,.k){color:#fff}
+/* quiz: juist antwoord toont pas na klik een magenta kader + "goed" */
+.reveal .glr-card--accent.fragment.custom{transition:border-color .3s ease,background-color .3s ease;position:relative}
+.reveal .glr-card--accent.fragment.custom:not(.visible){background:var(--sheet);border-color:var(--key)}
+.reveal .glr-card--accent.fragment.custom:not(.visible) :is(h3,p,.k){color:inherit}
+.reveal .glr-card--accent.fragment.custom:not(.visible) h3{color:var(--key)}
+.reveal .glr-card--accent.fragment.custom:not(.visible) p{color:var(--key-soft)}
+.reveal .glr-card--accent.fragment.custom:not(.visible) .k{color:var(--key-mute)}
+.reveal .glr-card--accent.fragment.custom.visible{background:var(--mark);border-color:var(--key);border-width:1px;border-top-width:6px}
+.reveal .glr-card--accent.fragment.custom.visible :is(h3,p,.k){color:var(--key)}
+.reveal .glr-card--accent.fragment.custom.visible::after{content:"✓ goed";position:absolute;right:14px;top:12px;font:600 14px var(--font-mono);color:#000}
+
+.defbox{background:var(--subtle);border-left:10px solid var(--key);border-radius:0}
+.defbox .k{color:var(--key-soft)}
+.reveal blockquote{background:var(--subtle);border-left:8px solid var(--key);border-radius:0}
+
+/* markering = magenta proef-onderstreping, links naar rechts getekend */
+.highlight,.lp-mark,.reveal mark{background:linear-gradient(var(--mark),var(--mark)) 0 0/100% 100% no-repeat;color:#000;padding:.02em .22em;border-radius:0;font-weight:700;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (prefers-reduced-motion:no-preference){
+  .reveal .present .highlight,.reveal .present .lp-mark{animation:glr-wipe .5s .2s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes glr-wipe{from{background-size:0 100%}to{background-size:100% 100%}}
+.dark .highlight{color:#000}
+.pill{background:var(--key);color:#fff;border-radius:0}
+.dark .pill{background:#fff;color:var(--key)}
+.pill--ghost,.dark .pill--ghost{background:transparent;border:2px solid var(--key);color:var(--key)}
+.dark .pill--ghost{border-color:#fff;color:#fff}
+
+/* code: film-negatief, geen venster-chrome-kleurtjes */
+.reveal pre code{background:var(--film);color:#F3F2EF;border-left:6px solid var(--mark)}
+.reveal .hljs{background:var(--film)}
+.terminal-window{box-shadow:none;border:1px solid var(--key)}
+.terminal-window__bar{background:var(--film-soft);color:#bbb}
+.terminal-window__bar .dot,.terminal-window__bar .dot--lime{border-radius:0;width:10px;height:10px;background:#555}
+.terminal-window__bar .dot--lime{background:var(--mark)}
+.reveal :is(p,li,h2,h3,td) code{background:var(--subtle);color:var(--key);border:1px solid var(--rule-soft);border-radius:0}
+.reveal h2 code{background:var(--mark-wash);border-color:transparent}
+.dark :is(p,li,h2,h3,td) code,.dark h2 code{background:#2A2A2A;color:#fff;border-color:#444}
+
+/* tabellen en dark */
+.reveal table th{color:var(--key);border-bottom:2px solid var(--key)}
+.dark table th{color:#fff;border-bottom-color:#fff}
+.dark{background:var(--film)}
+.dark .reveal ::selection{color:#000}
+.dark :is(.defbox,.opcard,.glr-card,.card,.harm,blockquote){background:var(--film-soft);border-color:#fff;color:#fff}
+.dark :is(.glr-card--accent,.card--accent){background:#fff}
+.dark :is(.glr-card--accent,.card--accent) :is(h3,p,.k){color:var(--key)}
+.dark :is(.opcard,.glr-card,.card) .k,.dark .defbox .k{color:#bbb}
+.dark a{color:var(--mark);border-bottom-color:var(--mark)}
+
+/* timer: voortgang is "nu" => magenta */
+.t-track{stroke:var(--rule-soft)}
+.t-prog{stroke:var(--mark)}
+.dark .t-track{stroke:#333}
+.t-btn{background:var(--key);color:#fff;border-radius:0}
+.t-btn:hover{background:var(--mark);color:#000}
+.t-btn.t-reset{background:transparent;border:2px solid var(--key);color:var(--key)}
+.dark .t-btn{background:#fff;color:var(--key)}
+.dark .t-btn.t-reset{border-color:#fff;color:#fff;background:transparent}
+.timer.t-done .t-prog{stroke:#000}
+.dark .t-prog{stroke:var(--mark)}
+.reveal.overview .slides section.present{outline-color:var(--mark)}
+
+/* overzicht (Esc) = contactvel */
+.reveal.overview .slides section{outline:1px solid var(--key)}
+.reveal.overview .slides section.present{outline:4px solid var(--mark)}
+
+/* print: crop marks en balk blijven staan */
+@media print{.glr-imprint,.glr-flag{display:none}}
+
+/* groen kader (glr.nl): dikke groene rand rond beeld en video */
+.reveal figure.img-frame img,.video-wrap video,.embed,.shot{border:.7rem solid var(--mark)}
+.reveal .slides section.dark .title em,.reveal h1 em,.reveal h2 em{font-style:normal;background:var(--mark);color:#000;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* logo op de titelslide */
+.reveal .slides section.lp:first-child::after,.reveal .slides>section:first-child:not(.stack)::after{
+  content:"";position:absolute;top:34px;right:42px;width:84px;height:84px;background:url('../img/glr-logo-green.svg') center/contain no-repeat;z-index:3}
+.reveal .slides section.dark:first-child::after{background-image:url('../img/glr-logo.svg')}
+
+/* nummerblokken: altijd zwarte tekst op groen, ook als een deck eigen kleuren zet */
+.reveal .listrow .n,.reveal .dark .listrow .n{color:#000 !important}
+/* reveal-bedieningselementen en dia-nummer krijgen geen link-onderstreping */
+.reveal .slide-number a,.reveal .controls button{border-bottom:0}

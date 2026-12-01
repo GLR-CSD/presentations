@@ -145,6 +145,11 @@ export class Studio {
     if (this.el.newDeckBtn) this.el.newDeckBtn.innerHTML = `${icon('file-plus', 15)}<span>Nieuwe Presentatie</span>`;
     if (this.el.cloneDeckBtn) this.el.cloneDeckBtn.innerHTML = `${icon('copy', 15)}<span>Kopie maken</span>`;
     if (this.el.saveBtn) this.el.saveBtn.innerHTML = `${icon('save', 15)}<span>Opslaan</span>`;
+    // Bij smalle schermen verdwijnt het tekstlabel (CSS); de knop houdt zijn naam via aria-label.
+    for (const [btn, label] of [[this.el.aiBtn, 'AI Assistent'], [this.el.newDeckBtn, 'Nieuwe Presentatie'],
+      [this.el.cloneDeckBtn, 'Kopie maken'], [this.el.saveBtn, 'Opslaan'], [this.el.presentBtn, 'Presenteer']]) {
+      if (btn) btn.setAttribute('aria-label', label);
+    }
     if (this.el.standaloneBtn) this.el.standaloneBtn.innerHTML = icon('external-link', 16);
     if (this.el.presentBtn) this.el.presentBtn.innerHTML = `${icon('play', 15)}<span>Presenteer</span><kbd>F5</kbd>`;
     if (this.el.downloadBtn) this.el.downloadBtn.innerHTML = icon('download', 16);
@@ -365,6 +370,22 @@ export class Studio {
       const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || (t.closest && t.closest('.cm-editor, .ProseMirror')));
       if (typing || document.querySelector('.modal-backdrop')) return;
       if (e.key === 'Escape' && this.state.selection) { this.state.setSelection(null); return; }
+      // Pijltjestoetsen: wissel van dia (alleen zonder modifier en buiten invoervelden).
+      if (this.state.deck && !mod && !e.altKey && !e.shiftKey && !(this.el.authGate && !this.el.authGate.hidden)) {
+        const last = this.state.deck.slides.length - 1;
+        const cur = this.state.currentIndex;
+        const target = { ArrowRight: cur + 1, ArrowDown: cur + 1, PageDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1,
+          PageUp: cur - 1, Home: 0, End: last }[e.key];
+        if (target !== undefined) {
+          e.preventDefault();
+          this.state.setCurrentIndex(target);
+          requestAnimationFrame(() => {
+            const active = document.querySelector('#sorter .is-active');
+            if (active) active.scrollIntoView({ block: 'nearest' });
+          });
+          return;
+        }
+      }
       if (!this.state.selection) return;
       if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); this.onQuickAction('delete'); }
       else if (mod && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); this.onQuickAction('duplicate'); }
