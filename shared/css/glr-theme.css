@@ -459,7 +459,6 @@ figure img,.video-wrap video{border-radius:0}
 /* quiz: juist antwoord toont pas na klik een magenta kader + "goed" */
 .reveal .glr-card--accent.fragment.custom{transition:border-color .3s ease,background-color .3s ease;position:relative}
 .reveal .glr-card--accent.fragment.custom:not(.visible){background:var(--sheet);border-color:var(--key)}
-.reveal .glr-card--accent.fragment.custom:not(.visible) :is(h3,p,.k){color:inherit}
 .reveal .glr-card--accent.fragment.custom:not(.visible) h3{color:var(--key)}
 .reveal .glr-card--accent.fragment.custom:not(.visible) p{color:var(--key-soft)}
 .reveal .glr-card--accent.fragment.custom:not(.visible) .k{color:var(--key-mute)}
