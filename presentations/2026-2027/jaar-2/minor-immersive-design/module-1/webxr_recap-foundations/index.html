@@ -11,7 +11,7 @@
   Zelfstandige HTML-deck (geen slides.md): veel inline SVG, Mentimeter-tabs en
   iframes. Reveal.js en de lettertypen komen uit de gedeelde map (offline);
   alleen JetBrains Mono komt van Google Fonts. Deze map staat 5 niveaus onder
-  de repo-root, vandaar `../../../../../shared/`.
+  de repo-root, vandaar `../../../../../../shared/`.
 
   MENTIMETER: vul het MENTI-object bovenaan het onderste script in (zie
   MENTIMETER_SETUP.md). Op de Mentimeter-slides staat links de vraag in Reveal
@@ -19,10 +19,10 @@
   of druk op M om de resultaten te tonen. S = speaker view.
 -->
 
-<link rel="stylesheet" href="../../../../../shared/vendor/reveal/reveal.css">
-<link rel="stylesheet" href="../../../../../shared/vendor/reveal/plugin/highlight/monokai.css">
-<link rel="stylesheet" href="../../../../../shared/vendor/chalkboard/style.css">
-<link rel="stylesheet" href="../../../../../shared/vendor/customcontrols/style.css">
+<link rel="stylesheet" href="../../../../../../shared/vendor/reveal/reveal.css">
+<link rel="stylesheet" href="../../../../../../shared/vendor/reveal/plugin/highlight/monokai.css">
+<link rel="stylesheet" href="../../../../../../shared/vendor/chalkboard/style.css">
+<link rel="stylesheet" href="../../../../../../shared/vendor/customcontrols/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
@@ -35,12 +35,12 @@
    ===================================================================== */
 
 /* ---------------------------------------------------------------- fonts */
-@font-face{font-family:'Space Grotesk';src:url('../../../../../shared/fonts/SpaceGrotesk-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('../../../../../shared/fonts/SpaceGrotesk-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../../../../../shared/fonts/HankenGrotesk-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../../../../../shared/fonts/HankenGrotesk-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../../../../../shared/fonts/HankenGrotesk-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('../../../../../shared/fonts/HankenGrotesk-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('../../../../../../shared/fonts/SpaceGrotesk-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('../../../../../../shared/fonts/SpaceGrotesk-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('../../../../../../shared/fonts/HankenGrotesk-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('../../../../../../shared/fonts/HankenGrotesk-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('../../../../../../shared/fonts/HankenGrotesk-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('../../../../../../shared/fonts/HankenGrotesk-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 
 /* --------------------------------------------------------------- tokens */
 :root{
@@ -991,12 +991,12 @@ schelp.addEventListener('click', () => {   // 2. luisteren
 </div>
 </div>
 
-<script src="../../../../../shared/vendor/reveal/reveal.js"></script>
-<script src="../../../../../shared/vendor/reveal/plugin/highlight/highlight.js"></script>
-<script src="../../../../../shared/vendor/reveal/plugin/notes/notes.js"></script>
-<script src="../../../../../shared/vendor/reveal/plugin/math/math.js"></script>
-<script src="../../../../../shared/vendor/chalkboard/plugin.js"></script>
-<script src="../../../../../shared/vendor/customcontrols/plugin.js"></script>
+<script src="../../../../../../shared/vendor/reveal/reveal.js"></script>
+<script src="../../../../../../shared/vendor/reveal/plugin/highlight/highlight.js"></script>
+<script src="../../../../../../shared/vendor/reveal/plugin/notes/notes.js"></script>
+<script src="../../../../../../shared/vendor/reveal/plugin/math/math.js"></script>
+<script src="../../../../../../shared/vendor/chalkboard/plugin.js"></script>
+<script src="../../../../../../shared/vendor/customcontrols/plugin.js"></script>
 
 <script>
   /* ==================================================================
@@ -1061,7 +1061,7 @@ schelp.addEventListener('click', () => {   // 2. luisteren
     slideNumber: 'c/t',
     transition: 'fade',
     keyboard: { 77: toggleGraph }, // M
-    katex: { local: '../../../../../shared/vendor/katex' },
+    katex: { local: '../../../../../../shared/vendor/katex' },
     chalkboard: {},
     customcontrols: {
       collapseIcon: '▾',
