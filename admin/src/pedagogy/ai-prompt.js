@@ -9,7 +9,7 @@ import { BLOCKS } from '../blocks/registry.js';
 import { SLIDE_TEMPLATES } from '../blocks/templates.js';
 import { buildDeckMarkdown, frameworkById, resolveFrameworkId } from './frameworks.js';
 import { parseDeck } from '../state/deck.js';
-import { SUBJECT_PREFIXES } from '../ui/util.js';
+import { SUBJECT_PREFIXES, parseModule, periodeForModule } from '../ui/util.js';
 
 export const LLM_TARGETS = [
   { id: 'claude', label: 'Claude.ai', url: 'https://claude.ai/new' },
@@ -26,6 +26,7 @@ export function formatRules() {
     '   title: "Titel"',
     '   cohort: "2026-2027"',
     '   leerjaar: 1',
+    '   module: 1',
     '   periode: 1',
     '   auteur: "Naam"',
     '   tags: ["Vak", "Onderwerp"]',
@@ -64,7 +65,7 @@ const subjectOf = (prefix) => (SUBJECT_PREFIXES.find((p) => p.value === prefix) 
 
 /**
  * Bouwt de complete, model-onafhankelijke prompt.
- * @param {{ frameworkId?:string, title:string, prefix?:string, leerjaar?:string|number, periode?:string|number, cohort?:string, auteur?:string, tags?:string[], sourceText?:string }} data
+ * @param {{ frameworkId?:string, title:string, prefix?:string, leerjaar?:string|number, module?:string|number, cohort?:string, auteur?:string, tags?:string[], sourceText?:string }} data
  */
 export function buildLessonPrompt(data) {
   const id = resolveFrameworkId(data.frameworkId);
@@ -74,7 +75,7 @@ export function buildLessonPrompt(data) {
     prefix: data.prefix || 'custom',
     cohort: data.cohort || '2026-2027',
     leerjaar: data.leerjaar || 1,
-    periode: data.periode || 1,
+    module: parseModule(data.module) || 1,
     auteur: data.auteur || 'Docententeam CSD',
     tags: data.tags || [],
   };
@@ -87,7 +88,7 @@ export function buildLessonPrompt(data) {
     '## Opdracht',
     `- Onderwerp / titel: ${deckData.title}`,
     subject ? `- Vak: ${subject}` : '',
-    `- Leerjaar ${deckData.leerjaar}, periode ${deckData.periode}, cohort ${deckData.cohort}`,
+    `- Leerjaar ${deckData.leerjaar}, module ${deckData.module} (periode ${periodeForModule(deckData.module)}), cohort ${deckData.cohort}`,
     `- Didactisch model: ${fw.label}. ${fw.short}`,
     `- Opbouw (volg deze volgorde): ${fw.outline.join(' → ')}`,
     '',

@@ -110,6 +110,8 @@ const rewriteDepth5 = (rel, text) => (/\.html$/i.test(rel) ? text.replace(/(\.\.
   ok(fm.title === 'Kopie' && fm.auteur === 'Jan' && fm.leerjaar === 1 && fm.cohort === '2026-2027', 'cloneMarkdown: velden bijgewerkt, rest behouden');
   ok(fm.gekloond_van === 'presentations/beroeps2_x/slides.md' && fm.tags[0] === 'A', 'cloneMarkdown: gekloond_van toegevoegd');
   ok(out.endsWith('\n\n## Slide\n'), 'cloneMarkdown: body ongewijzigd');
+  const withModule = parseFrontmatter(cloneMarkdown(src, { module: '3' })).toObject();
+  ok(withModule.module === 3 && withModule.periode === 2, 'cloneMarkdown: module zet ook periode (3 → 2)');
   ok(cloneMarkdown('## geen frontmatter', { title: 'x' }) === '## geen frontmatter', 'cloneMarkdown: zonder frontmatter ongewijzigd');
 }
 

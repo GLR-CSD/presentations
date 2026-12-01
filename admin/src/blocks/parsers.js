@@ -355,7 +355,7 @@ function harmFields(src, n) {
     (s, node) => {
       const w = wheelOf(node);
       if (!w) return null;
-      return { kind: 'hues', label: 'Kleuren in het wiel (klik de punten)', badge: 'data-hues', value: parseHues(T.getAttr(w, 'data-hues')), apply: (s2, n2, v) => { const w2 = wheelOf(n2); return w2 ? T.setAttr(s2, w2, 'data-hues', v.join(',')) : s2; } };
+      return { kind: 'hues', label: 'Kleuren in het wiel (klik de punten)', badge: 'data-hues', value: parseHues(T.getAttr(w, 'data-hues')), apply: (s2, n2, v) => { const w2 = wheelOf(n2); if (!w2) return s2; const cur = parseHues(T.getAttr(w2, 'data-hues')); if (cur.join(',') === v.join(',')) return s2; return T.setAttr(s2, w2, 'data-hues', v.join(',')); } };
     },
     (s, node) => {
       const w = wheelOf(node);
@@ -598,7 +598,7 @@ def({
     }
     if (frame) {
       const attr = T.hasAttr(frame, 'data-src') ? 'data-src' : 'src';
-      fields.push({ kind: 'text', label: 'YouTube-URL', badge: `iframe ${attr}`, value: T.getAttr(frame, attr) || '', apply: (s, nn, v) => { const f = iframeOf(nn); if (!f) return s; const a = T.hasAttr(f, 'data-src') ? 'data-src' : 'src'; return T.setAttr(s, f, a, youtubeEmbed(v)); } });
+      fields.push({ kind: 'text', label: 'YouTube-URL', badge: `iframe ${attr}`, value: T.getAttr(frame, attr) || '', apply: (s, nn, v) => { const f = iframeOf(nn); if (!f) return s; const a = T.hasAttr(f, 'data-src') ? 'data-src' : 'src'; if (v === (T.getAttr(f, a) || '')) return s; return T.setAttr(s, f, a, youtubeEmbed(v)); } });
       fields.push({ kind: 'text', label: 'Titel van de video', badge: 'iframe title', value: T.getAttr(frame, 'title') || '', apply: (s, nn, v) => { const f = iframeOf(nn); return f ? T.setAttr(s, f, 'title', v) : s; } });
     }
     if (video) {

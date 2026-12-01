@@ -2,6 +2,7 @@
 title: "Titel van de les"
 cohort: "2026-2027"
 leerjaar: 1
+module: 1
 periode: 1
 auteur: "Docententeam CSD"
 tags: ["Onderwerp", "Vak", "Tag"]

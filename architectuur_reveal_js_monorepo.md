@@ -113,7 +113,7 @@ Transformeer bronmateriaal uit `input/` naar een didactisch valide, toegankelijk
 
 ## Vaste Syntax Regels
 - Slides scheiden met `---` (horizontaal) en `--` (verticaal).
-- Elke presentatie opent met een YAML-frontmatter met verplichte velden (titel, cohort, leerjaar, periode, tags).
+- Elke presentatie opent met een YAML-frontmatter met verplichte velden (titel, cohort, leerjaar, module, periode, tags; module 1–4, periode volgt eruit: module 1–2 = periode 1, 3–4 = periode 2).
 - Lessen bevatten verplicht:
   1. Slide 2: Leerdoelen (geformuleerd als "Aan het einde van deze les kun je...").
   2. Actieve verwerkingsopdracht of check-in vraag per 5 inhoudelijke slides.
@@ -134,6 +134,7 @@ Elke presentatie maakt gebruik van Markdown met een YAML-frontmatter block aan h
 title: "Asynchrone JavaScript & Promises"
 cohort: "2025-2026"
 leerjaar: 1
+module: 3
 periode: 2
 auteur: "Docententeam CSD"
 tags: ["JavaScript", "Frontend", "Async", "API"]

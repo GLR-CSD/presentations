@@ -8,12 +8,12 @@ const user = (text) => ({ messages: [{ role: 'user', content: { type: 'text', te
 const lessonArgs = {
   onderwerp: z.string().describe('Onderwerp / titel van de les.'),
   prefix: z.string().optional().describe('Vak-prefix, bijv. design1 of beroeps1.'),
-  leerjaar: z.string().optional(), periode: z.string().optional(),
+  leerjaar: z.string().optional(), module: z.string().optional().describe('Module 1–4 (periode volgt hieruit).'),
   brontekst: z.string().optional().describe('Optionele brontekst of aantekeningen.'),
 };
 
 const lesson = (frameworkId) => (a) => user([
-  buildLessonPrompt({ frameworkId, title: a.onderwerp, prefix: a.prefix || 'custom', leerjaar: a.leerjaar || 1, periode: a.periode || 1, sourceText: a.brontekst }),
+  buildLessonPrompt({ frameworkId, title: a.onderwerp, prefix: a.prefix || 'custom', leerjaar: a.leerjaar || 1, module: a.module || 1, sourceText: a.brontekst }),
   '',
   '---',
   'Werkwijze met de GLR-tools: schrijf de complete slides.md en sla hem op met `create_presentation` (parameter `markdown`). Draai daarna `analyze_presentation_pedagogy` en pas zinvolle tips toe met `apply_pedagogical_fix`. Vat aan het eind kort samen wat je gemaakt hebt. Publiceer pas naar GitHub als de docent dat vraagt.',
@@ -25,7 +25,7 @@ export function registerPrompts(server) {
     description: 'Leest een bronbestand uit input/ en maakt er een didactisch onderbouwde presentatie van.',
     argsSchema: {
       bestand: z.string().describe('Bestandsnaam in input/.'), framework: z.enum(FRAMEWORK_INPUTS).optional(),
-      prefix: z.string().optional(), leerjaar: z.string().optional(), periode: z.string().optional(),
+      prefix: z.string().optional(), leerjaar: z.string().optional(), module: z.string().optional(),
     },
   }, (a) => {
     const fw = frameworkById(a.framework || 'gagne');
@@ -35,7 +35,7 @@ export function registerPrompts(server) {
       '1. Lees het bestand met `read_input_document`. Lukt dat niet omdat input/ niet lokaal beschikbaar is, vraag de docent dan de tekst in de chat te plakken.',
       '2. Lees de resources `glr://components/catalog` en `glr://pedagogy/guidelines`.',
       `3. Kies het model "${fw.label}" (${fw.outline.join(' → ')}). Haal onderwerp, leerdoelen en kernbegrippen uit het bronbestand.`,
-      `4. Schrijf de complete slides.md in de GLR-structuur en sla hem op met \`create_presentation\` (parameter \`markdown\`; prefix "${a.prefix || 'custom'}", leerjaar ${a.leerjaar || 1}, periode ${a.periode || 1}).`,
+      `4. Schrijf de complete slides.md in de GLR-structuur en sla hem op met \`create_presentation\` (parameter \`markdown\`; prefix "${a.prefix || 'custom'}", leerjaar ${a.leerjaar || 1}, module ${a.module || 1}).`,
       '5. Draai `analyze_presentation_pedagogy`, pas zinvolle tips toe met `apply_pedagogical_fix` en geef een korte samenvatting.',
       '6. Publiceer alleen naar GitHub als de docent dat uitdrukkelijk vraagt (`publish_deck_to_github`, daarna `check_github_build_status`).',
     ].join('\n'));

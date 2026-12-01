@@ -90,6 +90,7 @@ export class LivePreviewController {
       'vendor/reveal/reveal.css',
       'vendor/reveal/plugin/highlight/monokai.css',
       'css/glr-theme.css',
+      'css/glr-lesplanning.css',
       'vendor/chalkboard/style.css',
       'vendor/customcontrols/style.css',
     ]) {

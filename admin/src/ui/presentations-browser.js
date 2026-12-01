@@ -3,29 +3,49 @@
  * doorzoekbare modal.
  *
  * Links een inklapbare boom die op twee manieren groepeert:
- *   - "Per leerjaar": Leerjaar 1/2/3 → Periode 1–4
+ *   - "Per leerjaar": Leerjaar 1/2/3 → Module 1–4 (met periode)
+ *   - "Per module": Module 1–4 (met periode) → vakgebied
  *   - "Per vakgebied": Beroeps / Design / Interface / MVI / WebXR / Immersive Design / Overig
  * Rechts overzichtelijke kaartjes van de presentaties in de geselecteerde map.
  * Bovenin een zoekbalk (titel, map, auteur, tags) en klikbare tag-chips.
  */
 import { openModal } from './modal.js';
 import { icon } from './icons.js';
-import { escapeHtml, entrySubject, entryLeerjaar, entryPeriode } from './util.js';
+import { escapeHtml, entrySubject, entryLeerjaar, entryModule, periodeForModule } from './util.js';
 
-function groupJaar(entries) {
-  const years = new Map();
+const byLabel = (a, b) => a.label.localeCompare(b.label, 'nl', { numeric: true });
+
+/** Twee-niveaus groepering: `outer(entry)` → `inner(entry)` → entries, gesorteerd op label. */
+function groupTwoLevels(entries, outer, inner) {
+  const groups = new Map();
   for (const entry of entries) {
-    const y = entryLeerjaar(entry);
-    if (!years.has(y)) years.set(y, new Map());
-    const p = entryPeriode(entry);
-    const periods = years.get(y);
-    if (!periods.has(p)) periods.set(p, []);
-    periods.get(p).push(entry);
+    const o = outer(entry);
+    if (!groups.has(o)) groups.set(o, new Map());
+    const i = inner(entry);
+    const level = groups.get(o);
+    if (!level.has(i)) level.set(i, []);
+    level.get(i).push(entry);
   }
-  return [...years.entries()].map(([year, periods]) => ({
-    label: year,
-    children: [...periods.entries()].map(([period, items]) => ({ label: period, entries: items })),
-  }));
+  return [...groups.entries()].map(([label, level]) => ({
+    label,
+    children: [...level.entries()].map(([child, items]) => ({ label: child, entries: items })).sort(byLabel),
+  })).sort(byLabel);
+}
+
+/** Module-label met periode: `Module 2 · periode 1`, of "Overig" zonder module. */
+function moduleWithPeriode(entry) {
+  const m = entryModule(entry);
+  return m == null ? 'Overig' : `Module ${m} · periode ${periodeForModule(m)}`;
+}
+
+/** Per leerjaar: Leerjaar → Module (met periode). */
+function groupJaar(entries) {
+  return groupTwoLevels(entries, entryLeerjaar, moduleWithPeriode);
+}
+
+/** Per module: Module (met periode) → Vak. */
+function groupModule(entries) {
+  return groupTwoLevels(entries, moduleWithPeriode, entrySubject);
 }
 
 function groupVak(entries) {
@@ -94,7 +114,7 @@ export function openPresentationsBrowser({ manifest, currentPath = '', onOpen, o
     card.className = 'deck-card';
     const badges = [
       entry.leerjaar ? `Leerjaar ${escapeHtml(entry.leerjaar)}` : '',
-      entry.periode ? `Periode ${escapeHtml(entry.periode)}` : '',
+      entryModule(entry) != null ? `Module ${entryModule(entry)} (periode ${periodeForModule(entryModule(entry))})` : (entry.periode ? `Periode ${escapeHtml(entry.periode)}` : ''),
       entry.cohort ? escapeHtml(entry.cohort) : '',
     ].filter(Boolean).map((t) => `<span class="deck-card__badge">${t}</span>`).join('');
     card.innerHTML = `
@@ -169,7 +189,7 @@ export function openPresentationsBrowser({ manifest, currentPath = '', onOpen, o
 
     const toggle = document.createElement('div');
     toggle.className = 'explorer__toggle';
-    for (const [id, label] of [['jaar', 'Per leerjaar'], ['vak', 'Per vakgebied']]) {
+    for (const [id, label] of [['jaar', 'Per leerjaar'], ['module', 'Per module'], ['vak', 'Per vakgebied']]) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = label;
@@ -179,7 +199,7 @@ export function openPresentationsBrowser({ manifest, currentPath = '', onOpen, o
     }
     treePane.append(toggle);
 
-    const groups = state.view === 'jaar' ? groupJaar(all) : groupVak(all);
+    const groups = state.view === 'jaar' ? groupJaar(all) : state.view === 'module' ? groupModule(all) : groupVak(all);
     if (!groups.length) {
       const empty = document.createElement('p');
       empty.className = 'explorer__empty';

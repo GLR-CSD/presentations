@@ -28,3 +28,12 @@ Thumbs.db
 
 # Gegenereerde PDF-bestanden tijdens lokale tests
 *.pdf
+
+# tokenade — per-project cache / scaffold flag / dedup refs
+.tokenade/
+
+# tokenade — legacy per-project embedding model cache (now global)
+.fastembed_cache/
+
+# Playwright MCP tijdelijke bestanden (screenshots, snapshots, logs)
+.playwright-mcp/

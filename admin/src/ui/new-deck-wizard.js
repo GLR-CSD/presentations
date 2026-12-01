@@ -8,7 +8,7 @@
  */
 import { openModal } from './modal.js';
 import { icon } from './icons.js';
-import { escapeHtml, slugify, SLUG_RE, SUBJECT_PREFIXES } from './util.js';
+import { escapeHtml, slugify, SLUG_RE, SUBJECT_PREFIXES, deckFolder, periodeForModule } from './util.js';
 import { FRAMEWORKS, frameworkById } from '../pedagogy/frameworks.js';
 
 function formRow(label, control, hint = '') {
@@ -62,7 +62,7 @@ export function openNewDeckWizard({ manifest, onCreated }) {
   const slugEl = input('', { placeholder: 'bijv. design1_kleur-en-contrast', mono: true });
   const cohortEl = input('2026-2027');
   const leerjaarEl = select([{ value: '1', label: 'Leerjaar 1' }, { value: '2', label: 'Leerjaar 2' }, { value: '3', label: 'Leerjaar 3' }], '1');
-  const periodeEl = select([{ value: '1', label: 'Periode 1' }, { value: '2', label: 'Periode 2' }, { value: '3', label: 'Periode 3' }, { value: '4', label: 'Periode 4' }], '1');
+  const moduleEl = select([1, 2, 3, 4].map((n) => ({ value: String(n), label: `Module ${n} (periode ${periodeForModule(n)})` })), '2');
   const auteurEl = input('', { placeholder: 'bijv. Docententeam CSD' });
   const tagsEl = input('', { placeholder: 'Design, Kleur, Contrast' });
   const frameworkEl = select(FRAMEWORKS.map((f) => ({ value: f.id, label: f.label })), 'vrij');
@@ -85,6 +85,7 @@ export function openNewDeckWizard({ manifest, onCreated }) {
   };
   titleEl.addEventListener('input', () => { if (!slugTouched) regenerateSlug(); updatePreview(); });
   prefixEl.addEventListener('change', () => { if (!slugTouched) regenerateSlug(); updatePreview(); });
+  [cohortEl, leerjaarEl, moduleEl].forEach((el) => el.addEventListener('input', updatePreview));
   slugEl.addEventListener('input', () => { slugTouched = true; updatePreview(); });
 
   const grid = document.createElement('div');
@@ -95,7 +96,7 @@ export function openNewDeckWizard({ manifest, onCreated }) {
     formRow('Mapnaam / Slug *', slugEl, 'Wordt de mapnaam onder presentations/.'),
     formRow('Cohort', cohortEl),
     formRow('Leerjaar', leerjaarEl),
-    formRow('Periode', periodeEl),
+    formRow('Module', moduleEl, 'Bepaalt de map (module-<n>) en de periode (module 1–2 = periode 1, 3–4 = periode 2).'),
     formRow('Auteur', auteurEl),
     formRow('Tags', tagsEl, 'Komma-gescheiden.'),
   );
@@ -129,7 +130,8 @@ export function openNewDeckWizard({ manifest, onCreated }) {
       slug: slugEl.value.trim(),
       cohort: cohortEl.value.trim(),
       leerjaar: leerjaarEl.value,
-      periode: periodeEl.value,
+      module: moduleEl.value,
+      periode: String(periodeForModule(moduleEl.value)),
       auteur: auteurEl.value.trim(),
       tags: tagsEl.value.split(',').map((s) => s.trim()).filter(Boolean),
       framework: frameworkEl.value,
@@ -141,7 +143,7 @@ export function openNewDeckWizard({ manifest, onCreated }) {
     const problems = [];
     if (!data.title) problems.push('Vul een titel in.');
     if (!SLUG_RE.test(data.slug)) problems.push('De mapnaam mag alleen kleine letters, cijfers, _ en - bevatten.');
-    const path = `presentations/${data.slug}/slides.md`;
+    const path = `${deckFolder(data) || `presentations/${data.slug}`}/slides.md`;
     const exists = (manifest.presentations || []).some((p) => p.md === path);
     if (exists) problems.push(`Let op: ${path} bestaat al en wordt overschreven bij opslaan.`);
     status.innerHTML = problems.length

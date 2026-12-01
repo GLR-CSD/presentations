@@ -16,7 +16,7 @@ import { analyzeSlide } from '../../admin/src/pedagogy/coach.js';
 import { extractDeckMarkdown } from '../../admin/src/pedagogy/ai-prompt.js';
 import { describeBuildRun, isPermissionError } from '../../admin/src/storage/build-status.js';
 import * as gh from '../../admin/src/storage/github.js';
-import { slugify, SLUG_RE, deckFolder, relativeAssetPath } from '../../admin/src/ui/util.js';
+import { slugify, SLUG_RE, deckFolder, relativeAssetPath, parseModule, periodeForModule } from '../../admin/src/ui/util.js';
 import { deckDepth, rewriteShellPrefix } from '../lib/rewrite-prefix.js';
 import { buildHtmlShell } from '../lib/html-shell.js';
 import { scanMedia } from '../lib/media-manifest.js';
@@ -52,8 +52,8 @@ const cloneSchema = {
   slug: z.string().describe('Mapnaam van de kopie, bv. beroeps2_week8-jan. Kleine letters, cijfers, _ en -.'),
   auteur: z.string().describe('Naam van de auteur van de kopie (komt in de frontmatter).'),
   title: z.string().optional().describe('Titel van de kopie. Standaard: "<titel> (kopie)".'),
-  cohort: z.string().optional(), leerjaar: z.number().int().min(1).max(3).optional(), periode: z.number().int().min(1).max(4).optional(),
-  folder: z.string().optional().describe('Doelmap van de kopie. Standaard afgeleid uit cohort, leerjaar en slug.'),
+  cohort: z.string().optional(), leerjaar: z.number().int().min(1).max(3).optional(), module: z.number().int().min(1).max(4).optional().describe('Module 1–4; bepaalt de map en de periode (module 1–2 = periode 1, 3–4 = periode 2).'),
+  folder: z.string().optional().describe('Doelmap van de kopie. Standaard afgeleid uit cohort, leerjaar, module en slug.'),
 };
 
 /** Bepaalt doelmap + nieuwe slides.md-bron voor een kloon. */
@@ -65,10 +65,11 @@ function planClone(a, rel, source, deck) {
     auteur: a.auteur,
     cohort: a.cohort || fm.cohort,
     leerjaar: a.leerjaar ?? fm.leerjaar,
-    periode: a.periode ?? fm.periode,
+    module: a.module ?? fm.module,
+    periode: fm.periode,
     clonedFrom: rel,
   };
-  const dir = a.folder || deckFolder({ cohort: meta.cohort, leerjaar: meta.leerjaar, slug: a.slug })
+  const dir = a.folder || deckFolder({ cohort: meta.cohort, leerjaar: meta.leerjaar, module: meta.module, slug: a.slug })
     || `${path.posix.dirname(path.posix.dirname(rel))}/${a.slug}`;
   return { dir, markdown: cloneMarkdown(source, meta) };
 }
@@ -102,12 +103,12 @@ export function registerTools(server, ws) {
 
   /* 3 */ reg('list_presentations', {
     title: 'Presentaties tonen',
-    description: 'Alle decks onder presentations/ met titel, cohort, leerjaar, periode en aantal slides.',
+    description: 'Alle decks onder presentations/ met titel, cohort, leerjaar, module, periode en aantal slides.',
     inputSchema: { query: z.string().optional().describe('Filter op tekst in pad, titel of tags.') },
   }, async ({ query }) => {
     let decks = ws.scanDecks();
     if (query) { const q = query.toLowerCase(); decks = decks.filter((d) => `${d.path} ${d.title} ${d.tags.join(' ')}`.toLowerCase().includes(q)); }
-    return ok(decks.length ? decks.map((d) => `- ${d.path} — ${d.title} (lj ${d.leerjaar}, p ${d.periode}, ${d.slides} slides)`).join('\n') : 'Geen presentaties gevonden.', { decks });
+    return ok(decks.length ? decks.map((d) => `- ${d.path} — ${d.title} (lj ${d.leerjaar}, m ${d.module}, p ${d.periode}, ${d.slides} slides)`).join('\n') : 'Geen presentaties gevonden.', { decks });
   });
 
   /* 4 */ reg('get_presentation', {
@@ -123,11 +124,11 @@ export function registerTools(server, ws) {
 
   /* 5 */ reg('create_presentation', {
     title: 'Nieuwe presentatie maken',
-    description: 'Maakt een deck in presentations/<cohort>/jaar-<n>/<vak>/<slug>/ (slides.md + index.html); bij een onbekende prefix direct onder presentations/<slug>/. Geef óf een framework (vrij, gagne, abt, sparkline, agile/standup) óf complete `markdown` (bijv. door de AI geschreven).',
+    description: 'Maakt een deck in presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<slug>/ (slides.md + index.html); bij een onbekende prefix direct onder presentations/<slug>/. Geef `module` (1–4) op voor bekende prefixen; de periode volgt daaruit (module 1–2 = periode 1, 3–4 = periode 2). Geef óf een framework (vrij, gagne, abt, sparkline, agile/standup) óf complete `markdown` (bijv. door de AI geschreven).',
     inputSchema: {
       title: z.string().min(1), prefix: z.string().default('custom').describe('Vak-prefix: beroeps1, beroeps2, design1, interface1, mvi-k09, webxr, immersive-design of custom.'),
       slug: z.string().optional(), framework: z.enum(FRAMEWORK_INPUTS).optional().describe('Standaard "vrij". "standup" is een alias van "agile".'),
-      leerjaar: z.union([z.number(), z.string()]).optional(), periode: z.union([z.number(), z.string()]).optional(),
+      leerjaar: z.union([z.number(), z.string()]).optional(), module: z.union([z.number(), z.string()]).optional().describe('Module 1–4.'),
       cohort: z.string().optional(), auteur: z.string().optional(), tags: z.array(z.string()).optional(),
       markdown: z.string().optional().describe('Complete slides.md; wordt gevalideerd.'), overwrite: z.boolean().optional(),
     },
@@ -136,18 +137,29 @@ export function registerTools(server, ws) {
     const slug = a.slug || (a.prefix === 'custom' || !a.prefix ? base : `${a.prefix}_${base}`);
     if (!SLUG_RE.test(slug)) return fail(`Ongeldige mapnaam "${slug}": alleen kleine letters, cijfers, _ en - (begin met letter/cijfer).`);
     const cohort = a.cohort || '2026-2027';
-    const dir = deckFolder({ cohort, leerjaar: a.leerjaar ?? 1, slug }) || `presentations/${slug}`;
+    let mdSource = null;
+    if (a.markdown) {
+      const r = extractDeckMarkdown(a.markdown);
+      if (r.errors.length) return fail(`De meegegeven markdown is ongeldig:\n- ${r.errors.join('\n- ')}`);
+      mdSource = r;
+    }
+    const mdFm = mdSource ? (parseDeck(mdSource.markdown).frontmatter?.toObject() || {}) : {};
+    const module = parseModule(a.module ?? mdFm.module);
+    const leerjaar = a.leerjaar ?? mdFm.leerjaar ?? 1;
+    let dir = deckFolder({ cohort, leerjaar, module, slug });
+    if (!dir) {
+      if (module == null && deckFolder({ cohort, leerjaar, module: 1, slug })) return fail('Geef `module` (1–4) op: de map is presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<slug>.');
+      dir = `presentations/${slug}`;
+    }
     const rel = `${dir}/slides.md`;
     if (ws.exists(rel) && !a.overwrite) return fail(`${rel} bestaat al. Kies een andere slug of zet overwrite op true.`);
     let md;
     let warnings = [];
-    if (a.markdown) {
-      const r = extractDeckMarkdown(a.markdown);
-      if (r.errors.length) return fail(`De meegegeven markdown is ongeldig:\n- ${r.errors.join('\n- ')}`);
-      md = r.markdown; warnings = r.warnings;
+    if (mdSource) {
+      md = mdSource.markdown; warnings = mdSource.warnings;
     } else {
       const fw = resolveFrameworkId(a.framework || 'vrij');
-      md = buildDeckMarkdown({ title: a.title, prefix: a.prefix, cohort, leerjaar: a.leerjaar ?? 1, periode: a.periode ?? 1, auteur: a.auteur || 'Docententeam CSD', tags: a.tags || [] }, fw);
+      md = buildDeckMarkdown({ title: a.title, prefix: a.prefix, cohort, leerjaar, module: module ?? 1, auteur: a.auteur || 'Docententeam CSD', tags: a.tags || [] }, fw);
     }
     ws.writeFile(rel, md);
     const htmlRel = `${dir}/index.html`;
@@ -158,10 +170,10 @@ export function registerTools(server, ws) {
 
   reg('move_presentation', {
     title: 'Presentatie verplaatsen',
-    description: 'Verplaatst een deck (hele map incl. assets) naar een andere map onder presentations/ en herschrijft de ../-prefix in index.html. Zonder `folder` wordt de map afgeleid uit cohort, leerjaar en slug-prefix in de frontmatter (presentations/<cohort>/jaar-<n>/<vak>/<slug>). Let op: de live-URL en PDF-naam veranderen.',
+    description: 'Verplaatst een deck (hele map incl. assets) naar een andere map onder presentations/ en herschrijft de ../-prefix in index.html. Zonder `folder` wordt de map afgeleid uit cohort, leerjaar, module en slug-prefix in de frontmatter (presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<slug>). Let op: de live-URL en PDF-naam veranderen.',
     inputSchema: {
       path: deckPath,
-      folder: z.string().optional().describe('Doelmap van het deck, bv. presentations/2026-2027/jaar-1/beroeps/beroeps1_x. Optioneel.'),
+      folder: z.string().optional().describe('Doelmap van het deck, bv. presentations/2026-2027/jaar-1/beroeps/module-1/beroeps1_x. Optioneel.'),
     },
   }, async (a) => {
     const { rel, deck } = ws.loadDeck(a.path);
@@ -169,8 +181,8 @@ export function registerTools(server, ws) {
     if (!target) {
       const fm = deck.frontmatter ? deck.frontmatter.toObject() : {};
       const slug = rel.split('/').slice(-2)[0];
-      target = deckFolder({ cohort: fm.cohort, leerjaar: fm.leerjaar, slug });
-      if (!target) return fail('Kan de doelmap niet afleiden uit cohort/leerjaar/prefix. Geef `folder` expliciet op.');
+      target = deckFolder({ cohort: fm.cohort, leerjaar: fm.leerjaar, module: fm.module, slug });
+      if (!target) return fail('Kan de doelmap niet afleiden uit cohort/leerjaar/module/prefix. Geef `folder` expliciet op.');
     }
     try {
       const to = ws.moveDeck(rel, target);
@@ -287,14 +299,18 @@ export function registerTools(server, ws) {
       path: deckPath, slide: slideNo.optional(), background: z.string().optional().describe('Hex-kleur of "" om te wissen.'), classes: z.string().optional().describe('Bijv. "dark bleed".'),
       transition: z.string().optional(), attrs: z.record(z.string(), z.union([z.string(), z.null()])).optional(),
       note: z.string().optional().describe('Vervangt de docentnotitie.'), appendNote: z.string().optional(),
-      frontmatter: z.record(z.string(), z.union([z.string(), z.number(), z.array(z.string())])).optional().describe('Deck-metadata: title, cohort, leerjaar, periode, auteur, tags.'),
+      frontmatter: z.record(z.string(), z.union([z.string(), z.number(), z.array(z.string())])).optional().describe('Deck-metadata: title, cohort, leerjaar, module, periode, auteur, tags. `module` (1–4) zet ook `periode` (1–2).'),
     },
   }, async (a) => {
     const { rel, deck } = ws.loadDeck(a.path);
     const done = [];
     if (a.frontmatter) {
       if (!deck.frontmatter) return fail('Dit deck heeft geen frontmatter om aan te passen.');
-      for (const [k, v] of Object.entries(a.frontmatter)) { deck.frontmatter.set(k, (k === 'leerjaar' || k === 'periode') && /^\d+$/.test(String(v)) ? Number(v) : v); done.push(`frontmatter ${k}`); }
+      for (const [k, v] of Object.entries(a.frontmatter)) {
+        deck.frontmatter.set(k, (k === 'leerjaar' || k === 'periode' || k === 'module') && /^\d+$/.test(String(v)) ? Number(v) : v);
+        done.push(`frontmatter ${k}`);
+        if (k === 'module' && parseModule(v) != null) { deck.frontmatter.set('periode', periodeForModule(v)); done.push('frontmatter periode'); }
+      }
     }
     const slideChange = a.background != null || a.classes != null || a.transition != null || a.attrs || a.note != null || a.appendNote != null;
     if (slideChange) {
@@ -511,7 +527,7 @@ export function registerTools(server, ws) {
 
   /* 17 */ reg('list_github_decks', {
     title: 'Presentaties op GitHub tonen',
-    description: 'Lijst alle decks op de GitHub-repo (main). Standaard alleen de paden; met `withMeta` ook titel, cohort, leerjaar, periode, auteur, tags en het aantal slides (extra API-verzoeken, trager). Vereist GITHUB_TOKEN.',
+    description: 'Lijst alle decks op de GitHub-repo (main). Standaard alleen de paden; met `withMeta` ook titel, cohort, leerjaar, module, periode, auteur, tags en het aantal slides (extra API-verzoeken, trager). Vereist GITHUB_TOKEN.',
     inputSchema: {
       query: z.string().optional().describe('Filter op tekst in het pad of de titel.'),
       withMeta: z.boolean().optional().describe('Haal ook de frontmatter en het aantal slides op (max. 200 decks, langzamer).'),
@@ -545,7 +561,7 @@ export function registerTools(server, ws) {
     }
     if (!out.length) return ok('Geen decks gevonden op GitHub.', { decks: [], total: 0 });
     const lines = out.map((d) => (withMeta
-      ? `- ${d.md} — ${d.title || d.md} (lj ${d.leerjaar ?? '?'}, p ${d.periode ?? '?'}, ${d.slides ?? '?'} slides)`
+      ? `- ${d.md} — ${d.title || d.md} (lj ${d.leerjaar ?? '?'}, m ${d.module ?? '?'}, p ${d.periode ?? '?'}, ${d.slides ?? '?'} slides)`
       : `- ${d.md}`));
     const tail = truncated ? `\n(Alleen de eerste ${out.length} van ${total} deck(s) voorzien van metadata.)` : '';
     return ok(`${out.length} deck(s) op GitHub:\n${lines.join('\n')}${tail}`, { decks: out, total });
@@ -553,10 +569,10 @@ export function registerTools(server, ws) {
 
   /* 18 */ reg('move_presentation_on_github', {
     title: 'Presentatie op GitHub verplaatsen',
-    description: 'Verplaatst een deck op GitHub in één atomaire commit (main): de hele map incl. mediabestanden, met het herschrijven van de ../-prefix in index.html. Zonder `folder` wordt de doelmap afgeleid uit cohort, leerjaar en slug-prefix in de frontmatter. De lokale kopie blijft ongemoeid; werk die bij met move_presentation. Let op: de live-URL en PDF-naam veranderen. Vereist GITHUB_TOKEN.',
+    description: 'Verplaatst een deck op GitHub in één atomaire commit (main): de hele map incl. mediabestanden, met het herschrijven van de ../-prefix in index.html. Zonder `folder` wordt de doelmap afgeleid uit cohort, leerjaar, module en slug-prefix in de frontmatter. De lokale kopie blijft ongemoeid; werk die bij met move_presentation. Let op: de live-URL en PDF-naam veranderen. Vereist GITHUB_TOKEN.',
     inputSchema: {
       path: deckPath,
-      folder: z.string().optional().describe('Doelmap op GitHub, bv. presentations/2026-2027/jaar-1/beroeps/beroeps1_x. Optioneel.'),
+      folder: z.string().optional().describe('Doelmap op GitHub, bv. presentations/2026-2027/jaar-1/beroeps/module-1/beroeps1_x. Optioneel.'),
       message: z.string().optional(),
     },
   }, async (a) => {
@@ -568,8 +584,8 @@ export function registerTools(server, ws) {
     if (!target) {
       const fm = deck.frontmatter ? deck.frontmatter.toObject() : {};
       const slug = rel.split('/').slice(-2)[0];
-      target = deckFolder({ cohort: fm.cohort, leerjaar: fm.leerjaar, slug });
-      if (!target) return fail('Kan de doelmap niet afleiden uit cohort/leerjaar/prefix. Geef `folder` expliciet op.');
+      target = deckFolder({ cohort: fm.cohort, leerjaar: fm.leerjaar, module: fm.module, slug });
+      if (!target) return fail('Kan de doelmap niet afleiden uit cohort/leerjaar/module/prefix. Geef `folder` expliciet op.');
     }
     const toDir = path.posix.dirname(ws.deckRel(target));
     if (toDir === 'presentations') return fail('Kies een doelmap met een vak, niet direct onder presentations/.');

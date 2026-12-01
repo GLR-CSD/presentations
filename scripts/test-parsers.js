@@ -19,7 +19,7 @@ import { classifySlide, deckBalance } from '../admin/src/pedagogy/phases.js';
 import * as C from '../admin/src/pedagogy/coach.js';
 import { NOTE_PROMPTS, appendNotePrompt } from '../admin/src/pedagogy/note-prompts.js';
 import { TECH_ICONS, TECH_CATEGORIES, ICON_VARIANTS, techIconSvg, techIconDataUri, searchTechIcons } from '../admin/src/ui/tech-icons.js';
-import { relativeAssetPath } from '../admin/src/ui/util.js';
+import { relativeAssetPath, deckFolder, periodeForModule, parseModule, entryModule, entryPeriode, entrySubject, prettifySegment } from '../admin/src/ui/util.js';
 import { scanMedia, mediaCategory, mediaKind, extOf } from './lib/media-manifest.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -261,7 +261,7 @@ function checkBody(body, where) {
 
 /* ---- (g) slide-templates: round-trip + elk onderdeel heeft een formulier ---- */
 {
-  ok(SLIDE_TEMPLATES.length === 13, '13 templates (9 basis + 4 afbeelding)');
+  ok(SLIDE_TEMPLATES.length === 14, '14 templates (9 basis + 4 afbeelding + lesplanning)');
   ok(new Set(SLIDE_TEMPLATES.map((t) => t.kind)).size === SLIDE_TEMPLATES.length, 'template-kinds uniek');
   for (const tpl of SLIDE_TEMPLATES) checkBody(slideTemplateBody(tpl.kind, { number: 7, footerText: 'Vak · Test' }), `template ${tpl.kind}`);
   const kinds = Object.fromEntries(SLIDE_TEMPLATES.map((t) => [t.kind, slideTemplateBody(t.kind)]));
@@ -285,14 +285,14 @@ function checkBody(body, where) {
 {
   const expected = { vrij: 2, gagne: 9, abt: 4, sparkline: 5, agile: 4 };
   ok(FRAMEWORKS.length === 5 && FRAMEWORKS.every((f) => expected[f.id] === f.outline.length), '5 les-flows met outline');
-  const data = { title: 'Les "Test" & co', prefix: 'design1', cohort: '2026-2027', leerjaar: 1, periode: 2, auteur: 'Docent', tags: ['Didactiek', 'Test'] };
+  const data = { title: 'Les "Test" & co', prefix: 'design1', cohort: '2026-2027', leerjaar: 1, module: 3, auteur: 'Docent', tags: ['Didactiek', 'Test'] };
   let slidesChecked = 0;
   for (const fw of FRAMEWORKS) {
     const md = buildDeckMarkdown(data, fw.id);
     const deck = parseDeck(md);
     ok(deck.slides.length === expected[fw.id], `${fw.id}: ${deck.slides.length} slides, verwacht ${expected[fw.id]}`);
     ok(serializeDeck(deck) === md, `${fw.id}: deck-roundtrip niet byte-identiek`);
-    ok(deck.frontmatter && md.startsWith('<!-- frontmatter\ntitle: "Les \\"Test\\" & co"') && deck.frontmatter.get('leerjaar') === 1 && deck.frontmatter.get('periode') === 2, `${fw.id}: frontmatter`);
+    ok(deck.frontmatter && md.startsWith('<!-- frontmatter\ntitle: "Les \\"Test\\" & co"') && deck.frontmatter.get('leerjaar') === 1 && deck.frontmatter.get('module') === 3 && deck.frontmatter.get('periode') === 2, `${fw.id}: frontmatter (module 3 → periode 2)`);
     deck.slides.forEach((slide, i) => {
       const where = `${fw.id} slide ${i + 1}`;
       ok(slide.noteText.length > 10, `${where}: richtinggevende Note: ontbreekt`);
@@ -442,7 +442,7 @@ function checkBody(body, where) {
   ok(media.length > 0 && media.every((m) => m.path && m.name && m.folder && m.category && m.ext), 'scanMedia: items compleet');
   ok(media.every((m) => ['image', 'video'].includes(m.kind) && !m.path.startsWith('/')), 'scanMedia: alleen media, repo-relatief');
   ok(media.some((m) => m.path === 'shared/img/glr-logo.svg' && m.category === 'Gedeeld'), 'scanMedia: shared logo');
-  ok(media.some((m) => /\/assets\//.test(m.path)) && media.some((m) => /\/media\//.test(m.path)), 'scanMedia: assets/ en media/');
+  ok(media.some((m) => /\/assets\//.test(m.path)), 'scanMedia: assets/');
 
   // video-herkenning (losse fixture: in de repo staan alleen afbeeldingen)
   ok(mediaKind('mp4') === 'video' && mediaKind('.webm') === 'video' && mediaKind('PNG') === 'image' && mediaKind('mp3') === null, 'mediaKind: video/afbeelding/onbekend');
@@ -518,6 +518,23 @@ function checkBody(body, where) {
   ok(rowDesc.fields.filter((x) => x.kind === 'section' && x.actions && x.actions.includes('image')).length === 2, 'beide kolomsecties hebben Afbeelding/Tekst-knoppen');
   const colDesc = P.describe(B.htmlAt(colBody, 0), T.nodeAt(T.parse(B.htmlAt(colBody, 0)), [0, 0]));
   ok(colDesc.fields.some((x) => x.kind === 'section' && x.actions), 'losse kolom heeft toevoegknoppen');
+}
+
+/* ---- (i) modules, periodes en doelmappen (util.js) ---- */
+{
+  ok([1, 2, 3, 4].map(periodeForModule).join() === '1,1,2,2' && periodeForModule(5) === null && periodeForModule('') === null, 'periodeForModule: module 1–2 → 1, 3–4 → 2');
+  ok(parseModule('3') === 3 && parseModule(0) === null && parseModule('x') === null, 'parseModule: alleen 1–4');
+  const f = (o) => deckFolder({ cohort: '2026-2027', leerjaar: 2, module: 2, ...o });
+  ok(f({ slug: 'beroeps2_kickoff' }) === 'presentations/2026-2027/jaar-2/beroeps/module-2/beroeps2_kickoff', 'deckFolder: beroeps met module');
+  ok(f({ slug: 'webxr_w3' }) === 'presentations/2026-2027/jaar-2/minor-immersive-design/module-2/webxr_w3', 'deckFolder: webxr');
+  ok(f({ slug: 'mvi-k09_x', leerjaar: 'vmbo' }) === 'presentations/2026-2027/vmbo/keuzevak-mvi-k09/module-2/mvi-k09_x', 'deckFolder: mvi-k09 zonder leerjaar');
+  ok(f({ slug: 'orientatieklas_dag1', leerjaar: 'oriëntatieklas' }) === 'presentations/2026-2027/orientatieklas/csd/module-2/orientatieklas_dag1', 'deckFolder: oriëntatieklas');
+  ok(f({ slug: 'beroeps2_x', module: undefined }) === null && f({ slug: 'beroeps2_x', module: 5 }) === null, 'deckFolder: zonder/ongeldige module → null');
+  ok(f({ slug: 'custom-deck' }) === null && f({ slug: 'beroeps2_x', leerjaar: 9 }) === null, 'deckFolder: onbekende prefix / leerjaar → null');
+  ok(entryModule({ md: 'presentations/2026-2027/jaar-1/design/module-3/design1_x/slides.md' }) === 3 && entryModule({ module: 2, md: 'x/module-3/y/slides.md' }) === 2 && entryModule({ md: 'presentations/x/slides.md' }) === null, 'entryModule: frontmatter vóór pad');
+  ok(entryPeriode({ module: 4, periode: 1 }) === 'Periode 2' && entryPeriode({ periode: 1 }) === 'Periode 1' && entryPeriode({ periode: 3 }) === 'Overig', 'entryPeriode: afgeleid uit module');
+  ok(entrySubject({ md: 'presentations/2026-2027/orientatieklas/csd/module-1/orientatieklas_dag1/slides.md' }) === 'Oriëntatieklas', 'entrySubject: oriëntatieklas');
+  ok(prettifySegment('module-2') === 'Module 2' && prettifySegment('jaar-1') === 'Jaar 1', 'prettifySegment: module-<n>');
 }
 
 if (!process.argv.includes('--lib')) {

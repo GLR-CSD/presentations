@@ -449,7 +449,7 @@ export class Studio {
 
   /** Bouwt een nieuw deck uit de wizard en laadt het in de Studio. */
   createDeckFromWizard(data) {
-    const dir = deckFolder({ cohort: data.cohort, leerjaar: data.leerjaar, slug: data.slug }) || `presentations/${data.slug}`;
+    const dir = deckFolder({ cohort: data.cohort, leerjaar: data.leerjaar, module: data.module, slug: data.slug }) || `presentations/${data.slug}`;
     const path = `${dir}/slides.md`;
     const markdown = buildDeckMarkdown(data, data.framework || 'vrij');
     const deck = parseDeck(markdown);
@@ -1115,18 +1115,18 @@ export class Studio {
     this.renderStatus();
   }
 
-  /** Huidige en gewenste locatie van het open deck (gewenst = uit cohort/leerjaar/slug-prefix). */
+  /** Huidige en gewenste locatie van het open deck (gewenst = uit cohort/leerjaar/module/slug-prefix). */
   locationInfo() {
     const meta = this.state.deckMeta;
     const fm = this.state.deck && this.state.deck.frontmatter;
     if (!meta || !meta.path || !fm) return null;
     const current = meta.path.replace(/\/[^/]*$/, '');
     const slug = current.split('/').pop();
-    const target = deckFolder({ cohort: fm.get('cohort'), leerjaar: fm.get('leerjaar'), slug });
+    const target = deckFolder({ cohort: fm.get('cohort'), leerjaar: fm.get('leerjaar'), module: fm.get('module'), slug });
     return { current, target: target && target !== current ? target : null, source: meta.source };
   }
 
-  /** Verplaatst het open deck naar de map die bij cohort/leerjaar hoort. */
+  /** Verplaatst het open deck naar de map die bij cohort/leerjaar/module hoort. */
   async moveDeckToTarget() {
     const info = this.locationInfo();
     if (!info || !info.target) return;
@@ -1191,7 +1191,7 @@ export class Studio {
         title: (fm && fm.get('title')) || sourceSlug,
         cohort: fm && fm.get('cohort'),
         leerjaar: fm && fm.get('leerjaar'),
-        periode: fm && fm.get('periode'),
+        module: fm && fm.get('module'),
       },
       onSubmit: (data) => this.performClone(data, sourceDir, sourceSlug),
     });

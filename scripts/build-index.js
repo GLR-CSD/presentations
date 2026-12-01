@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { buildHtmlShell, shellNameFor } from './lib/html-shell.js';
 import { scanMedia } from './lib/media-manifest.js';
 import { pdfUrl, computeDeckHash, listPdfAssets, pdfStatus } from './lib/pdf-assets.js';
+import { parseModule, periodeForModule, prettifySegment, entrySubject } from '../admin/src/ui/util.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const presentationsRoot = path.join(root, 'presentations');
@@ -81,12 +82,6 @@ function prettifyName(slug) {
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
 
-/** Label voor een mapsegment: `2026-2027` blijft, `jaar-1` wordt "Jaar 1". */
-function prettifySegment(segment) {
-  if (/^\d{4}\s*[–-]\s*\d{4}$/.test(segment)) return segment;
-  return prettifyName(segment) || segment;
-}
-
 /**
  * Is dit .md-bestand een reveal-deck? `slides.md` is dat altijd; andere
  * bestanden alleen als ze met frontmatter beginnen. Zo voorkomen we dat losse
@@ -143,12 +138,17 @@ function collect(dir, found) {
     const mdPath = mdName ? path.join(dir, mdName) : null;
     const fm = mdPath && fs.existsSync(mdPath) ? readFrontmatter(mdPath) : {};
     const shell = mdName ? shellNameFor(mdName) : 'index.html';
+    // Module: frontmatter, anders `module-<n>` in het pad. Periode volgt uit de module
+    // (module 1–2 = periode 1, 3–4 = periode 2); zonder module geldt de frontmatter.
+    const module = parseModule(fm.module) ?? parseModule((rel.match(/(?:^|\/)module-(\d)(?:\/|$)/) || [])[1]);
     found.push({
       path: rel,
       name: fm.title || readHtmlTitle(path.join(dir, 'index.html')) || prettifyName(path.basename(dir)),
       cohort: fm.cohort || '',
       leerjaar: fm.leerjaar ?? '',
-      periode: fm.periode ?? '',
+      module: module ?? '',
+      periode: module != null ? periodeForModule(module) : (fm.periode ?? ''),
+      vak: entrySubject({ md: `presentations/${rel}/x` }),
       auteur: fm.auteur || '',
       tags: Array.isArray(fm.tags) ? fm.tags : [],
       // Standaard decks hebben een index.html (map-link); gegenereerde shells
@@ -221,12 +221,12 @@ const FOLDER_ICON = '<svg class="folder-icon" viewBox="0 0 24 24" fill="none" st
 const CHEVRON = '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 
 function renderLeaf(item) {
-  const meta = [item.cohort, item.leerjaar && `leerjaar ${item.leerjaar}`, item.periode && `periode ${item.periode}`, item.auteur]
+  const meta = [item.cohort, item.leerjaar && `leerjaar ${item.leerjaar}`, item.periode && `periode ${item.periode}`, item.module && `module ${item.module}`, item.auteur]
     .filter(Boolean)
     .map((part) => `<span class="meta-item">${escapeHtml(part)}</span>`)
     .join('');
   const tags = item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('');
-  const search = [item.name, item.path, item.cohort, item.auteur, item.leerjaar, item.periode, ...item.tags]
+  const search = [item.name, item.path, item.cohort, item.auteur, item.leerjaar, item.periode, item.module && `module ${item.module}`, ...item.tags]
     .filter(Boolean).join(' ').toLowerCase();
   const metaBlock = meta || tags ? `\n            <div class="meta">${meta}${tags}</div>` : '';
   let pdfLink = '';
@@ -245,7 +245,7 @@ function renderLeaf(item) {
     ? `\n            <a class="btn btn-secondary" href="./admin/?deck=${encodeURIComponent(`presentations/${item.path}/${item.mdFile}`)}">Bewerken</a>`
     : '';
   return `
-        <div class="leaf" data-search="${escapeHtml(search)}">
+        <div class="leaf" data-search="${escapeHtml(search)}" data-module="${escapeHtml(item.module)}" data-periode="${escapeHtml(item.periode)}" data-vak="${escapeHtml(item.vak)}">
           <div class="leaf-main">
             <span class="leaf-title" data-title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>${metaBlock}
           </div>
@@ -297,29 +297,34 @@ const clientJs = `
     el.appendChild(document.createTextNode(text.slice(idx + term.length)));
   }
 
-  function restore() {
-    leaves.forEach(function (leaf) {
-      leaf.hidden = false;
-      var t = leaf.querySelector('.leaf-title');
-      highlight(t, t.getAttribute('data-title'), '');
+  var selects = Array.prototype.slice.call(document.querySelectorAll('select[data-filter]'));
+  var resetBtn = document.getElementById('f-reset');
+
+  function filtersActive() {
+    return selects.some(function (sel) { return sel.value !== ''; });
+  }
+
+  function passesFilters(leaf) {
+    return selects.every(function (sel) {
+      return sel.value === '' || leaf.getAttribute('data-' + sel.getAttribute('data-filter')) === sel.value;
     });
-    folders.forEach(function (folder) { folder.hidden = false; });
-    stats.textContent = totalLabel;
   }
 
   function apply() {
     var value = input.value;
     searchBox.classList.toggle('has-value', value.length > 0);
     var term = value.trim().toLowerCase();
-    if (!term) { restore(); return; }
+    var filtered = filtersActive();
+    resetBtn.hidden = !filtered;
     var matches = 0;
     leaves.forEach(function (leaf) {
-      var hit = (leaf.getAttribute('data-search') || '').indexOf(term) !== -1;
+      var hit = passesFilters(leaf) && (!term || (leaf.getAttribute('data-search') || '').indexOf(term) !== -1);
       leaf.hidden = !hit;
       var t = leaf.querySelector('.leaf-title');
       highlight(t, t.getAttribute('data-title'), hit ? term : '');
       if (!hit) return;
       matches += 1;
+      if (!term && !filtered) return;
       var parent = leaf.parentElement;
       while (parent && parent !== tree) {
         if (parent.tagName === 'DETAILS') { parent.hidden = false; parent.open = true; }
@@ -327,12 +332,13 @@ const clientJs = `
       }
     });
     folders.forEach(function (folder) {
-      folder.hidden = !folder.querySelector('.leaf:not([hidden])');
+      folder.hidden = (term || filtered) ? !folder.querySelector('.leaf:not([hidden])') : false;
     });
-    stats.textContent = matches === 1 ? '1 resultaat' : matches + ' resultaten';
+    stats.textContent = (term || filtered) ? (matches === 1 ? '1 resultaat' : matches + ' resultaten') : totalLabel;
   }
 
-  // Zoekterm in de URL (?q=…) zodat een zoekopdracht deelbaar en herlaadbaar is.
+  // Zoekterm en filters in de URL (?q=…&module=2&periode=1&vak=Beroeps) zodat een
+  // gefilterd overzicht deelbaar en herlaadbaar is.
   var canSync = !!(window.history && history.replaceState && window.URL && window.URLSearchParams);
 
   function syncUrl() {
@@ -341,14 +347,33 @@ const clientJs = `
     var term = input.value.trim();
     if (term) url.searchParams.set('q', term);
     else url.searchParams.delete('q');
+    selects.forEach(function (sel) {
+      var key = sel.getAttribute('data-filter');
+      if (sel.value) url.searchParams.set(key, sel.value);
+      else url.searchParams.delete(key);
+    });
     if (url.href !== location.href) history.replaceState(history.state, '', url.href);
   }
 
   function loadFromUrl() {
     if (!canSync) return;
-    input.value = new URLSearchParams(location.search).get('q') || '';
+    var params = new URLSearchParams(location.search);
+    input.value = params.get('q') || '';
+    selects.forEach(function (sel) {
+      var wanted = params.get(sel.getAttribute('data-filter')) || '';
+      sel.value = Array.prototype.some.call(sel.options, function (o) { return o.value === wanted; }) ? wanted : '';
+    });
     apply();
   }
+
+  selects.forEach(function (sel) {
+    sel.addEventListener('change', function () { apply(); syncUrl(); });
+  });
+  resetBtn.addEventListener('click', function () {
+    selects.forEach(function (sel) { sel.value = ''; });
+    apply();
+    syncUrl();
+  });
 
   input.addEventListener('input', function () {
     apply();
@@ -395,6 +420,12 @@ const totalPresentations = presentations.length;
 const totalFolders = countFolders(tree);
 const summary = `${totalPresentations} presentatie${totalPresentations === 1 ? '' : 's'} · ${totalFolders} map${totalFolders === 1 ? '' : 'pen'}`;
 
+/** `<option>`-lijst voor een filter: "Alle" + de unieke, gesorteerde waarden. */
+function filterOptions(values, label) {
+  const unique = [...new Set(values.filter((v) => v !== '' && v != null).map(String))].sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }));
+  return ['<option value="">Alle</option>', ...unique.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(label(v))}</option>`)].join('');
+}
+
 const empty = '<p class="empty">Nog geen presentaties gevonden onder <code>presentations/</code>.</p>';
 
 const css = `
@@ -419,6 +450,10 @@ const css = `
     .search .clear{position:absolute;right:8px;width:26px;height:26px;display:none;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--subtle);color:var(--ink-soft);font-size:16px;line-height:1;cursor:pointer}
     .search.has-value .clear{display:flex}
     .search .clear:hover{background:var(--lime);color:var(--ink)}
+    .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+    .filters label{display:inline-flex;align-items:center;gap:8px}
+    .filters select{font:inherit;font-size:13px;padding:7px 28px 7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--white);color:var(--ink)}
+    .filters .f-reset{font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--subtle);color:var(--ink-soft);cursor:pointer}
     .actions{display:flex;gap:8px}
     .actions button{font:inherit;font-size:13px;font-weight:600;padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:var(--white);color:var(--ink-soft);cursor:pointer}
     .actions button:hover{border-color:var(--green);color:var(--green-dk)}
@@ -492,6 +527,12 @@ ${css}  </style>
           <button type="button" data-action="collapse">Alles inklappen</button>
         </div>
       </div>
+      <div class="filters" role="group" aria-label="Filter presentaties">
+        <label>Periode <select id="f-periode" data-filter="periode">${filterOptions(presentations.map((p) => p.periode), (v) => `Periode ${v}`)}</select></label>
+        <label>Module <select id="f-module" data-filter="module">${filterOptions(presentations.map((p) => p.module), (v) => `Module ${v}`)}</select></label>
+        <label>Vak <select id="f-vak" data-filter="vak">${filterOptions(presentations.map((p) => p.vak), (v) => v)}</select></label>
+        <button type="button" id="f-reset" class="f-reset" hidden>Filters wissen</button>
+      </div>
       <p class="stats" id="stats" data-total="${summary}" aria-live="polite">${summary}</p>
       <details class="help">
         <summary>Hoe gebruik je deze presentaties?</summary>
@@ -550,6 +591,7 @@ const manifest = {
     html: p.htmlFile ? `presentations/${p.path}/${p.htmlFile}` : null,
     cohort: p.cohort,
     leerjaar: p.leerjaar,
+    module: p.module,
     periode: p.periode,
     auteur: p.auteur,
     tags: p.tags,
