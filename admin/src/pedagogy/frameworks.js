@@ -10,7 +10,7 @@
  * (Gagné, Mayer, Assertion-Evidence, ABT, Sparkline) en `reveal-slide-builder`.
  * Een start-model is altijd vrijblijvend: daarna is alles vrij te wijzigen.
  */
-import { escapeHtml, SUBJECT_PREFIXES } from '../ui/util.js';
+import { escapeHtml, SUBJECT_PREFIXES, parseModule, periodeForModule } from '../ui/util.js';
 import { timerHtml, footerHtml, evidenceRowHtml, workedRowHtml, quizCardsHtml } from '../blocks/templates.js';
 
 export const FRAMEWORKS = [
@@ -78,12 +78,15 @@ const content = ({ kicker, title, blocks = [], footer }) => [
 function frontmatter(data) {
   const q = (s) => String(s == null ? '' : s).replace(/"/g, '\\"');
   const tags = (data.tags || []).map((t) => `"${q(t)}"`).join(', ');
+  const module = parseModule(data.module);
+  const periode = module != null ? periodeForModule(module) : data.periode;
   return [
     '<!-- frontmatter',
     `title: "${q(data.title)}"`,
     `cohort: "${q(data.cohort || '2026-2027')}"`,
     `leerjaar: ${data.leerjaar}`,
-    `periode: ${data.periode}`,
+    ...(module != null ? [`module: ${module}`] : []),
+    `periode: ${periode}`,
     `auteur: "${q(data.auteur)}"`,
     `tags: [${tags}]`,
     '-->',
@@ -337,7 +340,7 @@ const BUILDERS = { vrij, gagne, abt, sparkline, agile };
 
 /**
  * Bouwt de complete `slides.md` voor een nieuw deck.
- * @param {{ title:string, prefix:string, cohort?:string, leerjaar:string|number, periode:string|number, auteur?:string, tags?:string[] }} data
+ * @param {{ title:string, prefix:string, cohort?:string, leerjaar:string|number, module?:string|number, periode?:string|number, auteur?:string, tags?:string[] }} data
  * @param {string} frameworkId  'vrij' | 'gagne' | 'abt' | 'sparkline' | 'agile'
  */
 export function buildDeckMarkdown(data, frameworkId = 'vrij') {

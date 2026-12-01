@@ -32,7 +32,7 @@ gedeelde GLR-huisstijl (`shared/css/glr-theme.css`).
 Elke presentatie is een map onder `presentations/` met:
 
 ```
-presentations/<cohort>/<jaar>/<vak>/<module>/<presentatie>/
+presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<presentatie>/
 ├── index.html        # wrapper die reveal.js + glr-theme + slides.md inlaadt
 ├── slides.md         # de inhoud (met YAML-frontmatter)
 └── assets/           # presentatiespecifieke afbeeldingen/diagrammen
@@ -46,7 +46,7 @@ Gebruik de templates in `templates/` (`slides.md` en `index.html`) als startpunt
   (verticaal, voor verdiepingen, uitwerkingen en codevoorbeelden).
 - Elke `slides.md` opent met een frontmatter-blok tussen de HTML-comment-markers
   `<!-- frontmatter` en `-->` met de verplichte velden `title`, `cohort`,
-  `leerjaar`, `periode`, `auteur` en `tags`.
+  `leerjaar`, `module`, `periode`, `auteur` en `tags`.
 - Geen losse HTML voor opmaak; gebruik de GLR-utilities (zie hieronder).
 - Splits nooit een concept over meerdere niveaus tegelijk; maximaal één concept
   of programmeerconstructie per slide.
@@ -63,6 +63,7 @@ frontmatter verward. De YAML tussen de markers is 100% valide.
 title: "Asynchrone JavaScript & Promises"
 cohort: "2026-2027"
 leerjaar: 1
+module: 3
 periode: 2
 auteur: "Docententeam CSD"
 tags: ["JavaScript", "Frontend", "Async", "API"]
@@ -186,7 +187,7 @@ aangeleverd via `shared/`; je hoeft per presentatie niets extra te installeren.
    opdracht → reflectie).
 3. Kopieer de templates uit `templates/` naar de nieuwe presentatiemap.
 4. Schrijf `slides.md` volgens de regels hierboven.
-5. Werk de frontmatter bij (titel, cohort, leerjaar, periode, tags).
+5. Werk de frontmatter bij (titel, cohort, leerjaar, module, periode, tags). Een schooljaar heeft 4 modules en 2 periodes: module 1–2 = periode 1, module 3–4 = periode 2. De map `module-<m>` en de `periode` volgen uit `module`.
 6. Controleer met de checklist hieronder en bekijk de presentatie lokaal
    (`npm run serve`, of open `index.html` in de browser).
 7. Genereer indien nodig een PDF: `npm run export:pdf`.

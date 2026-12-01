@@ -458,7 +458,13 @@ export class PropertiesPanel {
     d.appendChild(simpleField('text', { label: 'Titel', value: fm.get('title') || '' }, set('title')));
     d.appendChild(simpleField('text', { label: 'Cohort', value: fm.get('cohort') || '' }, set('cohort')));
     d.appendChild(simpleField('text', { label: 'Leerjaar', value: String(fm.get('leerjaar') ?? '') }, set('leerjaar', true)));
-    d.appendChild(simpleField('text', { label: 'Periode', value: String(fm.get('periode') ?? '') }, set('periode', true)));
+    d.appendChild(simpleField('text', { label: 'Module (1–4)', value: String(fm.get('module') ?? '') }, (v) => {
+      const m = /^[1-4]$/.test(v.trim()) ? Number(v.trim()) : null;
+      this.api.setFrontmatter('module', m ?? v);
+      if (m != null) this.api.setFrontmatter('periode', m <= 2 ? 1 : 2);
+      refreshLoc();
+    }));
+    d.appendChild(h('p', 'insp-help', `Periode: ${fm.get('periode') ?? '—'} (volgt uit de module: 1–2 = periode 1, 3–4 = periode 2).`));
     d.appendChild(simpleField('text', { label: 'Auteur', value: fm.get('auteur') || '' }, set('auteur')));
     const tags = fm.get('tags');
     d.appendChild(simpleField('text', { label: 'Tags (komma)', value: Array.isArray(tags) ? tags.join(', ') : String(tags || '') }, (v) => this.api.setFrontmatter('tags', v.split(',').map((s) => s.trim()).filter(Boolean))));
