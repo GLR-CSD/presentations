@@ -261,7 +261,7 @@ function checkBody(body, where) {
 
 /* ---- (g) slide-templates: round-trip + elk onderdeel heeft een formulier ---- */
 {
-  ok(SLIDE_TEMPLATES.length === 13, '13 templates (9 basis + 4 afbeelding)');
+  ok(SLIDE_TEMPLATES.length === 14, '14 templates (9 basis + 4 afbeelding + lesplanning)');
   ok(new Set(SLIDE_TEMPLATES.map((t) => t.kind)).size === SLIDE_TEMPLATES.length, 'template-kinds uniek');
   for (const tpl of SLIDE_TEMPLATES) checkBody(slideTemplateBody(tpl.kind, { number: 7, footerText: 'Vak · Test' }), `template ${tpl.kind}`);
   const kinds = Object.fromEntries(SLIDE_TEMPLATES.map((t) => [t.kind, slideTemplateBody(t.kind)]));
