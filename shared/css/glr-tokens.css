@@ -1,0 +1,62 @@
+/* =====================================================================
+   GLR-huisstijl op de Drukproef-structuur (decks, portaal, Studio).
+   Kleuren en logo komen van glr.nl: zwart, wit, GLR-groen #8FE507.
+   Groen = "waar we nu naar kijken": altijd een vlak/kader met zwarte tekst.
+   Contrast: zwart op wit 21:1, #666 op wit 5.7:1, zwart op groen #8FE507 14:1,
+   groen op zwart 14:1. Groen nooit als tekst op wit (1.6:1).
+   ===================================================================== */
+
+@font-face{font-family:'Archivo';src:url('../fonts/archivo-latin-wdth-normal.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url('../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url('../fonts/atkinson-hyperlegible-next-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url('../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url('../fonts/atkinson-hyperlegible-next-latin-600-italic.woff2') format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url('../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url('../fonts/atkinson-hyperlegible-next-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Mono';src:url('../fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Mono';src:url('../fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  /* GLR-huisstijl (glr.nl): zwart, wit, GLR-groen */
+  --sheet:#FFFFFF;
+  --stock:#F0F2F4;
+  --key:#000000;
+  --key-soft:#444444;
+  --key-mute:#666666;       /* 5.7:1 op wit */
+  --rule:#E0E0E0;
+  --rule-soft:#E0E0E0;
+  --film:#000000;
+  --film-soft:#1A1A1A;
+
+  /* GLR-groen: ALLEEN als vlak (zwarte tekst erop), lijn of kader.
+     Nooit als tekstkleur op wit (1.6:1). Op zwart wel tekst (11:1). */
+  --glr-green:#8FE507;
+  --mark:#8FE507;
+  --mark-ink:#000000;
+  --mark-wash:#E9F9C7;
+
+  /* typografie: Archivo expanded 800 als stand-in voor Sequel 100 Black */
+  --font-display:'Archivo','Arial Black',system-ui,sans-serif;
+  --font-body:'Atkinson Hyperlegible Next','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'Atkinson Hyperlegible Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* legacy aliassen */
+  --canvas:var(--sheet);
+  --ink:var(--key);
+  --ink-soft:var(--key-soft);
+  --muted:var(--key-mute);
+  --subtle:#F0F2F4;
+  --border:var(--rule);
+  --white:#FFFFFF;
+  --lime:#8FE507;
+  --green:#8FE507;
+  --green-dk:#000000;
+  --ultramarine:#000000;
+}
+
+/* koppen: breed en zwaar, zoals glr.nl */
+h1,h2,h3,h4,.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-stretch:100%}
+
+/* groene chevron (glr.nl): lijst-marker en pijl */
+.glr-chev{display:inline-block;width:.5em;height:.94em;background:var(--glr-green);
+  clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%)}

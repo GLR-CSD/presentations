@@ -14,12 +14,14 @@ export function buildHtmlShell({ prefix, mdFile, title }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} — GLR CSD</title>
 <meta name="author" content="GLR CSD">
+<link rel="icon" type="image/svg+xml" href="${prefix}shared/img/glr-logo-green.svg">
 
 <!-- Automatisch gegenereerd door scripts/build-index.js. Laadt de inhoud uit
      ${mdFile} met de reveal.js markdown-plugin en de gedeelde GLR-huisstijl. -->
 
 <link rel="stylesheet" href="${prefix}shared/vendor/reveal/reveal.css">
 <link rel="stylesheet" href="${prefix}shared/vendor/reveal/plugin/highlight/monokai.css">
+<link rel="stylesheet" href="${prefix}shared/css/glr-tokens.css">
 <link rel="stylesheet" href="${prefix}shared/css/glr-theme.css">
 <link rel="stylesheet" href="${prefix}shared/css/glr-lesplanning.css">
 <link rel="stylesheet" href="${prefix}shared/vendor/chalkboard/style.css">
@@ -65,7 +67,7 @@ export function buildHtmlShell({ prefix, mdFile, title }) {
     transition: 'slide',
     backgroundTransition: 'fade',
     katex: { local: '${prefix}shared/vendor/katex' },
-    chalkboard: {},
+    chalkboard: { color: ['#000000', '#8FE507'] },
     customcontrols: {
       collapseIcon: '▾',
       expandIcon: '▴',
