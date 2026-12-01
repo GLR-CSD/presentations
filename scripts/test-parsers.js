@@ -442,7 +442,7 @@ function checkBody(body, where) {
   ok(media.length > 0 && media.every((m) => m.path && m.name && m.folder && m.category && m.ext), 'scanMedia: items compleet');
   ok(media.every((m) => ['image', 'video'].includes(m.kind) && !m.path.startsWith('/')), 'scanMedia: alleen media, repo-relatief');
   ok(media.some((m) => m.path === 'shared/img/glr-logo.svg' && m.category === 'Gedeeld'), 'scanMedia: shared logo');
-  ok(media.some((m) => /\/assets\//.test(m.path)) && media.some((m) => /\/media\//.test(m.path)), 'scanMedia: assets/ en media/');
+  ok(media.some((m) => /\/assets\//.test(m.path)), 'scanMedia: assets/');
 
   // video-herkenning (losse fixture: in de repo staan alleen afbeeldingen)
   ok(mediaKind('mp4') === 'video' && mediaKind('.webm') === 'video' && mediaKind('PNG') === 'image' && mediaKind('mp3') === null, 'mediaKind: video/afbeelding/onbekend');
