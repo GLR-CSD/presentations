@@ -794,3 +794,35 @@ body {
 
 /* Toegankelijkheid: invoervelden en knoppen hebben een rand van >= 3:1 (WCAG 1.4.11) */
 .form-row input,.form-row select,.form-row textarea,.auth-field__control,.explorer__search,.insp-field input,.insp-field select,.insp-field textarea{border-color:#767676}
+
+
+/* =====================================================================
+   RESPONSIEF: de Studio past altijd binnen het scherm.
+   Het raster had geen kolomdefinitie, waardoor de brede topbalk de hele app
+   breder dan het venster maakte en het rechterpaneel afsneed.
+   ===================================================================== */
+.studio{grid-template-columns:minmax(0,1fr);width:100%;max-width:100vw;overflow:hidden}
+.studio>*{min-width:0}
+.studio-body{grid-template-columns:clamp(150px,15vw,230px) minmax(0,1fr) clamp(250px,24vw,320px)}
+.studio-topbar{container-type:inline-size;container-name:topbar;overflow:hidden;gap:12px}
+.studio-actions,.studio-modes,.studio-history,.studio-brand{flex-shrink:0}
+.studio-actions{flex-wrap:nowrap}
+.topbtn{flex:1 1 120px}
+.studio-status,#status-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-inspector,.studio-sorter{min-width:0}
+
+@container topbar (max-width:1500px){
+  .studio-btn--ai span,#new-deck-btn span,#clone-deck-btn span,.studio-btn--present kbd{display:none}
+}
+@container topbar (max-width:1180px){
+  .studio-brand{font-size:0;gap:0}
+  .studio-btn--present span{display:none}
+  .studio-modes button{padding:6px 10px}
+}
+@container topbar (max-width:900px){
+  .studio-history{display:none}
+  .studio-deckname{display:none}
+}
+@media (max-width:900px){
+  .studio-body{grid-template-columns:140px minmax(0,1fr) 240px}
+}
