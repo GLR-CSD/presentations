@@ -11,7 +11,8 @@ tags: ["Beroeps", "Kickoff", "Projectplan", "Design Handoff", "Mobile-First", "T
 
 <div class="bar" style="margin-top:110px"></div>
 <p class="kicker kicker--lime">Beroeps 2 · Module 2 · Kickoff</p>
-<h1 class="title title--xl" style="color:#fff">Het concept staat. Jullie maken het waar.</h1>
+<h1 class="title title--xl" style="color:#fff">Van bestaand projectplan
+naar werkende applicatie</h1>
 <p class="lede" style="color:#EDEDED;font-size:30px">Vier opdrachtgevers zoeken een team. Vandaag kies je welke.</p>
 <div class="footer"><span>Beroeps 2 · Kickoff module 2</span><span class="num">01</span></div>
 
@@ -25,10 +26,10 @@ Note: Welkom bij week 1 van de vernieuwde module Beroeps 2: Mobile-First Design 
 
 <div class="row">
   <div class="col">
-    <div class="defbox"><span class="k">Wat was</span><p>Zelf een concept bedenken en een projectplan schrijven. Een groot deel van de 8 weken ging op aan het idee.</p></div>
+    <div class="defbox"><span class="k">Voorgaande projecten</span><p>Zelf een concept bedenken en een projectplan schrijven. Een groot deel van de 8 weken ging op aan het idee.</p></div>
   </div>
   <div class="col">
-    <div class="defbox"><span class="k">Wat kan zijn</span><p>Je krijgt een <strong>UX-to-Dev handoff</strong>: onderzoek, eisen en een klikbaar prototype. Jij bouwt het echt.</p></div>
+    <div class="defbox"><span class="k">Dit project</span><p>Je krijgt een <strong>UX-to-Dev handoff</strong>: onderzoek, eisen en een klikbaar prototype. Jij bouwt het echt.</p></div>
   </div>
 </div>
 
@@ -42,10 +43,10 @@ Note: Gagné 1, aandacht trekken (sparkline: wat is, wat kan zijn). Vraag: wat k
 
 ## Aan het einde van deze les kun je …
 
-1. vier projectplannen vergelijken op **spoor** en **Must-eisen**;
+1. vier projectplannen vergelijken op **spoor** en **Must-haves**;
 2. als team een **onderbouwde keuze** maken;
 3. je groepje <span class="highlight">professioneel aanmelden</span> bij een opdrachtgever;
-4. de vier **hoedersrollen** verdelen en uitleggen wat je rol inhoudt.
+4. de vier **eindverantwoordelijkheden** verdelen en uitleggen wat je rol inhoudt.
 
 <div class="footer"><span>Beroeps 2 · Kickoff module 2</span><span class="num">03</span></div>
 
@@ -364,25 +365,27 @@ Note: Gagné 6. Teams lezen minstens de debriefing en de MoSCoW-tabel van meer d
 
 <p class="kicker">Aanmelden · professioneel mailen</p>
 
-## Meld je groepje aan met één duidelijke mail aan loos@glr.nl
+## Meld je groepje aan met een email aan loos@glr.nl
 
 <div class="row">
-  <div class="col">
+  <div class="col code-sm">
     <div class="terminal-window">
       <div class="terminal-window__bar"><span class="dot"></span><span class="dot"></span><span class="dot dot--lime"></span><span class="title">Nieuwe mail</span></div>
-      <pre><code>Aan: loos@glr.nl
-Onderwerp: Aanmelding &lt;project&gt; – &lt;klas&gt;
-
-Gekozen project: &lt;project&gt;
+      <pre style="line-height:1.3"><code class="language-plaintext" style="padding-top:14px;padding-bottom:14px">Aan: loos@glr.nl
+Onderwerp: Aanmelding &lt;project&gt; – &lt;klas&gt;&#10;
+Geachte opdrachtgever,&#10;
+Wij melden ons team aan voor het project &lt;project&gt;.&#10;
 Team:
 - &lt;naam&gt; (&lt;studentnr&gt;, GitHub: &lt;gebruikersnaam&gt;)
 - &lt;naam&gt; (&lt;studentnr&gt;, GitHub: &lt;gebruikersnaam&gt;)
-- &lt;naam&gt; (&lt;studentnr&gt;, GitHub: &lt;gebruikersnaam&gt;)
-Waarom dit project: &lt;één zin&gt;</code></pre>
+- &lt;naam&gt; (&lt;studentnr&gt;, GitHub: &lt;gebruikersnaam&gt;)&#10;
+Waarom dit project: &lt;één zin&gt;&#10;
+Met vriendelijke groet,
+&lt;naam&gt;, namens het team</code></pre>
     </div>
   </div>
   <div class="col vcenter">
-    <div class="callout"><span class="dot"></span><div><h3>Deadline: einde van de les</h3><p>Eén mail per team. Je GitHub-gebruikersnaam heb je nodig voor CODEOWNERS.</p></div></div>
+    <div class="callout"><span class="dot"></span><div><h3>Deadline: einde van de les</h3><p>Eén mail per team. Bij 4 personen: voeg een regel toe. Je GitHub-gebruikersnaam heb je nodig voor CODEOWNERS.</p></div></div>
   </div>
 </div>
 
