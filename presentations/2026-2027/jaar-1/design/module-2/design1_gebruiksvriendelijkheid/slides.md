@@ -101,7 +101,7 @@ Note: Dit zijn de periodedoelen uit het leerplan. Vandaag werken we vooral aan h
 <div class="cards" style="margin-top:34px">
 <div class="card"><span class="k">10 min</span><h3>Uitleg</h3><p>UI en UX</p></div>
 <div class="card"><span class="k">10 min</span><h3>Spel</h3><p>User Inyerface</p></div>
-<div class="card card--accent"><span class="k">30 min</span><h3>Opdracht 1 &amp; 2</h3><p>De slechtste volumeslider</p></div>
+<div class="card card--accent"><span class="k">30 min</span><h3>Opdracht 1 &amp; Opdracht 2</h3><p>De slechtste volumeslider</p></div>
 <div class="card"><span class="k">10 min</span><h3>Uitleg</h3><p>Design Thinking</p></div>
 <div class="card card--accent"><span class="k">Rest</span><h3>Opdracht 3</h3><p>Muziekplayer voor slechtzienden</p></div>
 <div class="card"><span class="k">5 min</span><h3>Afsluiting</h3><p>Exit-ticket</p></div>
@@ -251,7 +251,7 @@ Note: Dit is de omslag van het verhaal: tot nu toe wat goed is, nu wat slecht is
 <div class="listrow fragment"><span class="n">Hoe</span><div>
 <p class="body">Schrijf <strong>elke truc</strong> op die jou tegenwerkt.</p></div></div>
 </div>
-<p style="margin-top:22px"><a href="https://userinyerface.com/" target="_blank" rel="noopener">userinyerface.com &rarr;</a></p>
+<p class="fragment" style="margin-top:22px"><a href="https://userinyerface.com/" target="_blank" rel="noopener">userinyerface.com &rarr;</a></p>
 </div>
 <div class="col" style="flex:1 1 42%">
 <div class="timer" data-timer="10:00" role="group" aria-label="Spel-timer 10 minuten">
@@ -271,7 +271,7 @@ Note: Dit is de omslag van het verhaal: tot nu toe wat goed is, nu wat slecht is
 </div>
 <div class="footer"><span>Grafisch Vormgeven &middot; Gebruiksvriendelijkheid</span><span class="num">13</span></div>
 
-Note: Soms is het goed om te kijken wat juist gebruiksonvriendelijk is, om meer te begrijpen wat je nodig hebt voor een gebruiksvriendelijke website. Dit spel is daar een leuke manier voor. Start de timer en laat studenten individueel spelen. Het gaat niet om winnen: het gaat om de tricks die ze tegenkomen. Die schrijven ze op papier of in een notitie-app op. Wie het einde haalt mag een buur helpen te ontdekken waar die vastliep. Controleer vooraf of de site in het schoolnetwerk laadt.
+Note: Soms is het goed om te kijken wat juist gebruiksonvriendelijk is, om meer te begrijpen wat je nodig hebt voor een gebruiksvriendelijke website. Dit spel is daar een leuke manier voor. Eerst komen de twee instructies (wat en hoe) per klik, pas als laatste stap verschijnt de link. Zo openen studenten het spel niet voordat ze de instructies hebben gelezen. Laat de link pas zien als iedereen de instructies heeft gehoord, en start dan de timer. Het gaat niet om winnen: het gaat om de tricks die ze tegenkomen. Die schrijven ze op papier of in een notitie-app op. Wie het einde haalt mag een buur helpen te ontdekken waar die vastliep. Controleer vooraf of de site in het schoolnetwerk laadt.
 
 ---
 
