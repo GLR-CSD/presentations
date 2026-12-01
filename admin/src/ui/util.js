@@ -22,6 +22,8 @@ export function slugify(value) {
 /** `jaar-1` → "Jaar 1", `2026-2027` blijft, `design1_logos` → "Design1 logos". */
 export function prettifySegment(segment) {
   if (/^\d{4}\s*[–-]\s*\d{4}$/.test(segment)) return segment;
+  const mod = String(segment).match(/^module-(\d)$/);
+  if (mod) return `Module ${mod[1]}`;
   const cleaned = String(segment).replace(/^[0-9]+[-_]/, '').replace(/[-_]+/g, ' ').trim();
   return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : segment;
 }
@@ -38,6 +40,7 @@ export const SUBJECT_PREFIXES = [
   { value: 'mvi-k09', label: 'mvi-k09 — Keuzedeel MVI', subject: 'MVI' },
   { value: 'webxr', label: 'webxr — WebXR', subject: 'WebXR' },
   { value: 'immersive-design', label: 'immersive-design — Immersive Design', subject: 'Immersive Design' },
+  { value: 'orientatieklas', label: 'orientatieklas — Oriëntatieklas', subject: 'Oriëntatieklas' },
   { value: 'custom', label: 'custom — Aangepaste prefix', subject: '' },
 ];
 
@@ -56,6 +59,7 @@ const SUBJECT_MATCHERS = [
   { re: /^mvi/, label: 'MVI' },
   { re: /^webxr/, label: 'WebXR' },
   { re: /^immersive/, label: 'Immersive Design' },
+  { re: /^orientatieklas/, label: 'Oriëntatieklas' },
 ];
 
 /** Vakgebied-label op basis van de map-prefix. */
@@ -71,32 +75,63 @@ export function entryLeerjaar(entry) {
   return ['1', '2', '3'].includes(lj) ? `Leerjaar ${lj}` : 'Overig';
 }
 
-/** Periode-label (`Periode 1`) of "Overig". */
+/** Geldig modulenummer (1–4) of `null`. Een schooljaar heeft 4 modules. */
+export function parseModule(value) {
+  const m = String(value == null ? '' : value).trim();
+  return ['1', '2', '3', '4'].includes(m) ? Number(m) : null;
+}
+
+/** Periode bij een module: module 1–2 → periode 1, module 3–4 → periode 2 (2 periodes per schooljaar). */
+export function periodeForModule(module) {
+  const m = parseModule(module);
+  return m == null ? null : (m <= 2 ? 1 : 2);
+}
+
+/** Module van een deck-entry: `module` uit de frontmatter, anders `module-<n>` uit het pad. */
+export function entryModule(entry) {
+  const fromFm = parseModule(entry.module);
+  if (fromFm != null) return fromFm;
+  const hit = String(entry.md || entry.html || '').match(/(?:^|\/)module-([1-4])(?:\/|$)/);
+  return hit ? Number(hit[1]) : null;
+}
+
+/** Module-label (`Module 1`) of "Overig". */
+export function entryModuleLabel(entry) {
+  const m = entryModule(entry);
+  return m == null ? 'Overig' : `Module ${m}`;
+}
+
+/** Periode-label (`Periode 1`) of "Overig"; volgt uit de module, anders uit `periode` (1–2). */
 export function entryPeriode(entry) {
-  const p = String(entry.periode == null ? '' : entry.periode).trim();
-  return ['1', '2', '3', '4'].includes(p) ? `Periode ${p}` : 'Overig';
+  const m = entryModule(entry);
+  const p = m != null ? periodeForModule(m) : String(entry.periode == null ? '' : entry.periode).trim();
+  return ['1', '2'].includes(String(p)) ? `Periode ${p}` : 'Overig';
 }
 
 /**
- * Doelmap voor een deck op basis van cohort, leerjaar en slug-prefix:
- * `presentations/<cohort>/jaar-<n>/<vak>/<slug>` (mvi-k09: `<cohort>/vmbo/keuzevak-mvi-k09`).
+ * Doelmap voor een deck op basis van cohort, leerjaar, module en slug-prefix:
+ * `presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<slug>`.
+ * Uitzonderingen: mvi-k09 → `<cohort>/vmbo/keuzevak-mvi-k09/module-<m>`,
+ * oriëntatieklas → `<cohort>/orientatieklas/csd/module-<m>` (beide zonder leerjaar).
  * Geeft `null` terug als de locatie niet uit de gegevens af te leiden is
- * (onbekende prefix, ongeldig cohort of leerjaar): dan blijft het deck waar het staat.
+ * (onbekende prefix, ongeldig cohort, leerjaar of module): dan blijft het deck waar het staat.
  */
-export function deckFolder({ cohort, leerjaar, slug }) {
+export function deckFolder({ cohort, leerjaar, module, slug }) {
   const c = String(cohort || '').trim();
   const lj = String(leerjaar == null ? '' : leerjaar).trim();
   const s = String(slug || '').trim();
-  if (!/^\d{4}-\d{4}$/.test(c) || !SLUG_RE.test(s)) return null;
+  const m = parseModule(module);
+  if (!/^\d{4}-\d{4}$/.test(c) || !SLUG_RE.test(s) || m == null) return null;
   const prefix = s.split('_')[0];
-  if (/^mvi/.test(prefix)) return `presentations/${c}/vmbo/keuzevak-mvi-k09/${s}`;
+  if (/^mvi/.test(prefix)) return `presentations/${c}/vmbo/keuzevak-mvi-k09/module-${m}/${s}`;
+  if (/^orientatieklas/.test(prefix)) return `presentations/${c}/orientatieklas/csd/module-${m}/${s}`;
   if (!['1', '2', '3'].includes(lj)) return null;
   let vak = null;
   if (/^beroeps/.test(prefix)) vak = 'beroeps';
   else if (/^design/.test(prefix)) vak = 'design';
   else if (/^interface/.test(prefix)) vak = 'interface';
   else if (/^(webxr|immersive)/.test(prefix)) vak = 'minor-immersive-design';
-  return vak ? `presentations/${c}/jaar-${lj}/${vak}/${s}` : null;
+  return vak ? `presentations/${c}/jaar-${lj}/${vak}/module-${m}/${s}` : null;
 }
 
 /**

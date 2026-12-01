@@ -60,7 +60,7 @@ const withInput = path.join(tmp, 'met-input');
 const withoutInput = path.join(tmp, 'zonder-input');
 for (const dir of [withInput, withoutInput]) {
   fs.mkdirSync(path.join(dir, 'presentations/design1_logos'), { recursive: true });
-  fs.copyFileSync(path.join(root, 'presentations/2026-2027/jaar-1/design/design1_logos/slides.md'), path.join(dir, 'presentations/design1_logos/slides.md'));
+  fs.copyFileSync(path.join(root, 'presentations/2026-2027/jaar-1/design/module-1/design1_logos/slides.md'), path.join(dir, 'presentations/design1_logos/slides.md'));
 }
 fs.mkdirSync(path.join(withInput, 'input'));
 fs.writeFileSync(path.join(withInput, 'input/lesplan.md'), '# Lesplan\n\nKleurenleer: warm en koel.\n');
@@ -154,27 +154,29 @@ try {
   ok((await call(client, 'read_input_document', { name: 'raar.xyz' })).isError, 'onbekend type = nette fout');
 
   // Deck-flow
-  const created = await call(client, 'create_presentation', { title: 'Kleur Basis', prefix: 'design1', framework: 'gagne', leerjaar: 1, periode: 2, tags: ['Design'] });
-  const P = 'presentations/2026-2027/jaar-1/design/design1_kleur-basis/slides.md';
+  const created = await call(client, 'create_presentation', { title: 'Kleur Basis', prefix: 'design1', framework: 'gagne', leerjaar: 1, module: 2, tags: ['Design'] });
+  const P = 'presentations/2026-2027/jaar-1/design/module-2/design1_kleur-basis/slides.md';
   ok(!created.isError && created.structuredContent.slides === 9, `create_presentation gagne = 9 slides (${text(created).slice(0, 60)})`);
-  ok(fs.existsSync(path.join(withInput, 'presentations/2026-2027/jaar-1/design/design1_kleur-basis/index.html')), 'index.html-shell aangemaakt');
-  ok((await call(client, 'create_presentation', { title: 'Kleur Basis', prefix: 'design1' })).isError, 'overschrijven standaard geweigerd');
-  ok(!(await call(client, 'create_presentation', { title: 'Werk', prefix: 'webxr', framework: 'standup' })).isError, 'framework-alias standup werkt');
+  ok(fs.existsSync(path.join(withInput, 'presentations/2026-2027/jaar-1/design/module-2/design1_kleur-basis/index.html')), 'index.html-shell aangemaakt');
+  ok((await call(client, 'create_presentation', { title: 'Kleur Basis', prefix: 'design1', leerjaar: 1, module: 2 })).isError, 'overschrijven standaard geweigerd');
+  const noModule = await call(client, 'create_presentation', { title: 'Zonder Module', prefix: 'design1', leerjaar: 1 });
+  ok(noModule.isError && /module/i.test(text(noModule)), 'create zonder module bij bekende prefix geweigerd');
+  ok(!(await call(client, 'create_presentation', { title: 'Werk', prefix: 'webxr', framework: 'standup', module: 2 })).isError, 'framework-alias standup werkt');
   // Verplaatsen: aangemaakt deck staat al goed; afleiden uit frontmatter, expliciete map, botsing, traversal.
-  const shell = path.join(withInput, 'presentations/2026-2027/jaar-1/design/design1_kleur-basis/index.html');
-  ok(fs.readFileSync(shell, 'utf8').includes('"../../../../../shared/'), 'shell-prefix diep genoeg (5x ../)');
+  const shell = path.join(withInput, 'presentations/2026-2027/jaar-1/design/module-2/design1_kleur-basis/index.html');
+  ok(fs.readFileSync(shell, 'utf8').includes('"../../../../../../shared/'), 'shell-prefix diep genoeg (6x ../)');
   ok((await call(client, 'move_presentation', { path: P })).isError, 'verplaatsen naar dezelfde map geweigerd');
   const flatDir = path.join(withInput, 'presentations/design1_flat');
   fs.mkdirSync(path.join(flatDir, 'assets'), { recursive: true });
-  fs.writeFileSync(path.join(flatDir, 'slides.md'), '<!-- frontmatter\ntitle: "Flat"\ncohort: "2026-2027"\nleerjaar: 1\n-->\n\n## Een\n');
+  fs.writeFileSync(path.join(flatDir, 'slides.md'), '<!-- frontmatter\ntitle: "Flat"\ncohort: "2026-2027"\nleerjaar: 1\nmodule: 2\n-->\n\n## Een\n');
   fs.writeFileSync(path.join(flatDir, 'assets/a.txt'), 'x');
   fs.writeFileSync(path.join(flatDir, 'index.html'), buildHtmlShell({ prefix: '../../', mdFile: 'slides.md', title: 'Flat' }).replace('</head>', '<style>.eigen{color:red}</style></head>'));
   const mv = await call(client, 'move_presentation', { path: 'presentations/design1_flat' });
-  const NEW = 'presentations/2026-2027/jaar-1/design/design1_flat';
+  const NEW = 'presentations/2026-2027/jaar-1/design/module-2/design1_flat';
   ok(!mv.isError && mv.structuredContent.path === `${NEW}/slides.md`, `move afgeleid uit frontmatter (${text(mv).slice(0, 80)})`);
   ok(!fs.existsSync(flatDir) && fs.existsSync(path.join(withInput, NEW, 'assets/a.txt')), 'map inclusief assets verplaatst');
   const movedHtml = fs.readFileSync(path.join(withInput, NEW, 'index.html'), 'utf8');
-  ok(movedHtml.includes('"../../../../../shared/') && !movedHtml.includes('"../../shared/') && movedHtml.includes('.eigen{color:red}'), 'prefix herschreven, eigen stijl behouden');
+  ok(movedHtml.includes('"../../../../../../shared/') && !movedHtml.includes('"../../shared/') && movedHtml.includes('.eigen{color:red}'), 'prefix herschreven, eigen stijl behouden');
   fs.mkdirSync(path.join(withInput, 'presentations/botst'), { recursive: true });
   fs.writeFileSync(path.join(withInput, 'presentations/botst/slides.md'), '## x\n');
   ok((await call(client, 'move_presentation', { path: 'presentations/botst', folder: NEW })).isError, 'verplaatsen naar bestaande map geweigerd');
@@ -183,17 +185,17 @@ try {
   // Klonen: origineel intact, kopie met assets, nieuwe frontmatter, juiste prefix; botsing en traversal geweigerd.
   const origMd = fs.readFileSync(path.join(withInput, NEW, 'slides.md'), 'utf8');
   const cl = await call(client, 'clone_presentation', { path: `${NEW}/slides.md`, slug: 'design1_flat-jan', auteur: 'Jan', leerjaar: 2 });
-  const CLONE = 'presentations/2026-2027/jaar-2/design/design1_flat-jan';
+  const CLONE = 'presentations/2026-2027/jaar-2/design/module-2/design1_flat-jan';
   ok(!cl.isError && cl.structuredContent.path === `${CLONE}/slides.md`, `clone afgeleid uit cohort/leerjaar/slug (${text(cl).slice(0, 80)})`);
   ok(fs.readFileSync(path.join(withInput, NEW, 'slides.md'), 'utf8') === origMd && fs.existsSync(path.join(withInput, NEW, 'assets/a.txt')), 'origineel ongewijzigd na clone');
   ok(fs.existsSync(path.join(withInput, CLONE, 'assets/a.txt')), 'clone bevat assets');
   const cloneFm = parseDeck(fs.readFileSync(path.join(withInput, CLONE, 'slides.md'), 'utf8')).frontmatter.toObject();
   ok(cloneFm.auteur === 'Jan' && cloneFm.title === 'Flat (kopie)' && cloneFm.gekloond_van === `${NEW}/slides.md`, 'clone-frontmatter: auteur, titel, gekloond_van');
-  ok(fs.readFileSync(path.join(withInput, CLONE, 'index.html'), 'utf8').includes('"../../../../../shared/'), 'clone: shell-prefix passend bij nieuwe diepte');
+  ok(fs.readFileSync(path.join(withInput, CLONE, 'index.html'), 'utf8').includes('"../../../../../../shared/'), 'clone: shell-prefix passend bij nieuwe diepte');
   ok((await call(client, 'clone_presentation', { path: `${NEW}/slides.md`, slug: 'design1_flat-jan', auteur: 'Jan', leerjaar: 2 })).isError, 'clone naar bestaande map geweigerd');
   ok((await call(client, 'clone_presentation', { path: `${NEW}/slides.md`, slug: 'Slecht Slug', auteur: 'Jan' })).isError, 'clone met ongeldige slug geweigerd');
   ok((await call(client, 'clone_presentation', { path: `${NEW}/slides.md`, slug: 'x', auteur: 'Jan', folder: 'presentations/../buiten' })).isError, 'clone: traversal geweigerd');
-  ok(parseDeck(fs.readFileSync(path.join(withInput, 'presentations/2026-2027/jaar-1/minor-immersive-design/webxr_werk/slides.md'), 'utf8')).slides.length === 4, 'standup = agile (4 slides)');
+  ok(parseDeck(fs.readFileSync(path.join(withInput, 'presentations/2026-2027/jaar-1/minor-immersive-design/module-2/webxr_werk/slides.md'), 'utf8')).slides.length === 4, 'standup = agile (4 slides)');
   const own = await call(client, 'create_presentation', { title: 'Eigen AI', prefix: 'custom', markdown: 'Hier je deck:\n```markdown\n<!-- frontmatter\ntitle: "Eigen AI"\nleerjaar: 1\n-->\n\n## Een\n\n---\n\n## Twee\n```' });
   ok(!own.isError && own.structuredContent.slides === 2, 'create_presentation met eigen (gefencede) markdown');
   ok((await call(client, 'create_presentation', { title: 'Kapot', markdown: '## geen frontmatter' })).isError, 'ongeldige markdown geweigerd');
@@ -290,7 +292,7 @@ try {
   fs.writeFileSync(photoSrc, pngBytes);
   const clipSrc = path.join(tmp, 'clip.webm');
   fs.writeFileSync(clipSrc, Buffer.from('webm-dummy-bytes'));
-  const deckDirRel = 'presentations/2026-2027/jaar-1/design/design1_kleur-basis';
+  const deckDirRel = 'presentations/2026-2027/jaar-1/design/module-2/design1_kleur-basis';
 
   const add1 = await call(client, 'add_media_file', { path: P, source: photoSrc, alt: 'Testfoto' });
   ok(!add1.isError, `add_media_file foto (${text(add1)})`);
@@ -352,7 +354,7 @@ try {
   ok(chk.isError && text(chk).includes('GITHUB_TOKEN'), 'build-status zonder token = heldere fout');
   const lgd = await call(client, 'list_github_decks', {});
   ok(lgd.isError && text(lgd).includes('GITHUB_TOKEN'), 'list_github_decks zonder token = heldere fout');
-  const mgm = await call(client, 'move_presentation_on_github', { path: P, folder: 'presentations/2026-2027/jaar-1/design/design1_verplaatst' });
+  const mgm = await call(client, 'move_presentation_on_github', { path: P, folder: 'presentations/2026-2027/jaar-1/design/module-2/design1_verplaatst' });
   ok(mgm.isError && text(mgm).includes('GITHUB_TOKEN'), 'move_presentation_on_github zonder token = heldere fout');
   const cgm = await call(client, 'clone_presentation_on_github', { path: P, slug: 'design1_kopie', auteur: 'Jan' });
   ok(cgm.isError && text(cgm).includes('GITHUB_TOKEN'), 'clone_presentation_on_github zonder token = heldere fout');

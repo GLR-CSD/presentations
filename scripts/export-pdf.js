@@ -47,7 +47,7 @@ for (const deck of decks) {
   const rel = path.relative(root, deck);
   console.log(`\n▸ PDF genereren voor: ${rel}`);
 
-  // De decks verwijzen met een relatief pad (../../../../../shared/...) naar de
+  // De decks verwijzen met een relatief pad (../../../../../../shared/...) naar de
   // gedeelde map. Daarom mounten we de hele repo-root op /slides, zodat die
   // verwijzing binnen de container klopt.
   const relPath = path.relative(root, deck).split(path.sep).join('/');

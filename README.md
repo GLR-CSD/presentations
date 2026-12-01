@@ -20,7 +20,7 @@ Zie voor de volledige architectuur en richtlijnen:
 │   ├── src/                        # Broncode (ESM-modules: parser, editor, preview, opslag)
 │   └── vendor/                     # Gebundelde Studio + libs (gegenereerd met `npm run vendor`)
 ├── input/                          # Lokale staging voor brondocumenten (niet in Git)
-├── presentations/                  # De presentaties, per cohort/jaar/vak
+├── presentations/                  # De presentaties, per cohort/jaar/vak/module
 ├── shared/                         # Gedeelde assets
 │   ├── css/glr-theme.css           # GLR-huisstijl (kleuren, typografie, utilities)
 │   ├── fonts/                      # Space Grotesk + Hanken Grotesk (.ttf)
@@ -63,22 +63,29 @@ Open daarna een presentatie via de server, bijvoorbeeld
 3. Kopieer de templates uit
    [`.agents/skills/reveal-slide-builder/templates/`](.agents/skills/reveal-slide-builder/templates)
    naar een nieuwe map onder
-   `presentations/<cohort>/<jaar>/<vak>/<presentatie>/`.
-4. Werk de YAML-frontmatter bij (titel, cohort, leerjaar, periode, tags) en
+   `presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<presentatie>/`.
+4. Werk de YAML-frontmatter bij (titel, cohort, leerjaar, module, tags) en
    bekijk het resultaat met `npm run serve`.
 
 > **Diepte van presentatiemappen.** De gedeelde wrapper `index.html` verwijst met
-> `../../../../../shared/` naar de gedeelde map — dat werkt zolang een
-> presentatie 5 niveaus onder de repo-root staat
-> (`presentations/<cohort>/<jaar>/<vak>/<presentatie>/`). Nest je dieper of
+> `../../../../../../shared/` naar de gedeelde map — dat werkt zolang een
+> presentatie 6 niveaus onder de repo-root staat
+> (`presentations/<cohort>/jaar-<n>/<vak>/module-<m>/<presentatie>/`). Nest je dieper of
 > ondieper, pas dan het aantal `../` in `index.html` aan.
 
+> **Modules en periodes.** Een schooljaar heeft 4 modules en 2 periodes: module 1–2
+> = periode 1, module 3–4 = periode 2. Het veld `module` (1–4) in de frontmatter is
+> leidend; `periode` wordt daaruit afgeleid. Op de portaalpagina filter je met de
+> keuzelijsten **Periode**, **Module** en **Vak** (ook deelbaar via de URL, bijv.
+> `?module=2`); in de Studio kies je *Per leerjaar*, *Per module* of *Per vakgebied*.
+
 > **Presentaties verplaatsen.** De map volgt uit de frontmatter:
-> `presentations/<cohort>/jaar-<leerjaar>/<vak>/<slug>/`, waarbij het vak uit de
+> `presentations/<cohort>/jaar-<leerjaar>/<vak>/module-<module>/<slug>/`, waarbij het vak uit de
 > slug-prefix komt (`beroeps1_…` → `beroeps`, `design1_…` → `design`,
 > `interface1_…` → `interface`, `webxr_`/`immersive-design_` →
-> `minor-immersive-design`, `mvi-k09_…` → `vmbo/keuzevak-mvi-k09`). Nieuwe decks
-> (Studio-wizard en MCP) worden direct daar aangemaakt. Pas je cohort of leerjaar
+> `minor-immersive-design`, `mvi-k09_…` → `vmbo/keuzevak-mvi-k09`,
+> `orientatieklas_…` → `orientatieklas/csd`; die twee hebben geen `jaar-<n>`). Nieuwe decks
+> (Studio-wizard en MCP) worden direct daar aangemaakt. Pas je cohort, leerjaar of module
 > aan en staat het deck niet meer op de juiste plek, dan toont de Studio onder
 > *Lesgegevens* een knop **Verplaatsen** (één atomaire commit op `main`, assets
 > inbegrepen, `../`-prefix in `index.html` wordt herschreven). Lokaal kan dat met

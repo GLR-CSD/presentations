@@ -7,7 +7,7 @@
  */
 import { openModal } from './modal.js';
 import { icon } from './icons.js';
-import { escapeHtml, SUBJECT_PREFIXES } from './util.js';
+import { escapeHtml, SUBJECT_PREFIXES, periodeForModule } from './util.js';
 import { FRAMEWORKS, frameworkById } from '../pedagogy/frameworks.js';
 import { buildLessonPrompt, extractDeckMarkdown, LLM_TARGETS } from '../pedagogy/ai-prompt.js';
 
@@ -133,7 +133,7 @@ export function openAiAssistant(ctx) {
   titleEl.placeholder = 'bijv. Introductie Databases';
   const prefixEl = selectOf(SUBJECT_PREFIXES.map((p) => ({ value: p.value, label: p.label })), 'beroeps1');
   const leerjaarEl = selectOf([1, 2, 3].map((n) => ({ value: n, label: `Leerjaar ${n}` })), 1);
-  const periodeEl = selectOf([1, 2, 3, 4].map((n) => ({ value: n, label: `Periode ${n}` })), 1);
+  const moduleEl = selectOf([1, 2, 3, 4].map((n) => ({ value: n, label: `Module ${n} (periode ${periodeForModule(n)})` })), 2);
 
   const grid = h('div', 'ai-grid');
   const fwRow = row('Didactisch model', frameworkEl);
@@ -141,7 +141,7 @@ export function openAiAssistant(ctx) {
   fwRow.classList.add('form-row--wide');
   const titleRow = row('Onderwerp / titel *', titleEl);
   titleRow.classList.add('form-row--wide');
-  grid.append(titleRow, fwRow, row('Vak / Module prefix', prefixEl), row('Leerjaar', leerjaarEl), row('Periode', periodeEl));
+  grid.append(titleRow, fwRow, row('Vak / Module prefix', prefixEl), row('Leerjaar', leerjaarEl), row('Module', moduleEl));
 
   const copyBtn = h('button', 'studio-btn studio-btn--primary', `${icon('copy', 15)}<span>1. Kopieer Prompt naar Klembord</span>`);
   copyBtn.type = 'button';
@@ -156,7 +156,7 @@ export function openAiAssistant(ctx) {
   }
   const promptData = () => ({
     frameworkId: frameworkEl.value, title: titleEl.value.trim(), prefix: prefixEl.value,
-    leerjaar: leerjaarEl.value, periode: periodeEl.value, sourceText: sourceEl.value,
+    leerjaar: leerjaarEl.value, module: moduleEl.value, sourceText: sourceEl.value,
   });
   copyBtn.addEventListener('click', async () => {
     if (!titleEl.value.trim()) { copyMsg.className = 'ai-msg ai-msg--err'; copyMsg.textContent = 'Vul eerst een onderwerp / titel in.'; titleEl.focus(); return; }

@@ -5,7 +5,7 @@
  */
 import { openModal } from './modal.js';
 import { icon } from './icons.js';
-import { escapeHtml, slugify, SLUG_RE, deckFolder } from './util.js';
+import { escapeHtml, slugify, SLUG_RE, deckFolder, entryModule, periodeForModule } from './util.js';
 
 function row(label, control, hint = '') {
   const el = document.createElement('label');
@@ -45,15 +45,15 @@ function select(options, value) {
 }
 
 /**
- * Doelmap van de kopie: volgt cohort/leerjaar/slug (zoals nieuwe decks);
+ * Doelmap van de kopie: volgt cohort/leerjaar/module/slug (zoals nieuwe decks);
  * anders dezelfde bovenliggende map als het origineel.
  */
-export function cloneTargetDir({ cohort, leerjaar, slug, sourceDir }) {
-  return deckFolder({ cohort, leerjaar, slug }) || `${sourceDir.replace(/\/[^/]*$/, '')}/${slug}`;
+export function cloneTargetDir({ cohort, leerjaar, module, slug, sourceDir }) {
+  return deckFolder({ cohort, leerjaar, module, slug }) || `${sourceDir.replace(/\/[^/]*$/, '')}/${slug}`;
 }
 
 /**
- * @param {{ source: {dir:string, slug:string, title:string, cohort:string, leerjaar:number|string, periode:number|string},
+ * @param {{ source: {dir:string, slug:string, title:string, cohort:string, leerjaar:number|string, module:number|string},
  *           manifest: object, onSubmit: (data: object) => void }} ctx
  */
 export function openCloneDeckDialog({ source, manifest, onSubmit }) {
@@ -71,7 +71,7 @@ export function openCloneDeckDialog({ source, manifest, onSubmit }) {
   const slugEl = input('', { mono: true });
   const cohortEl = input(source.cohort || '');
   const leerjaarEl = select([['1', 'Leerjaar 1'], ['2', 'Leerjaar 2'], ['3', 'Leerjaar 3']], source.leerjaar || 1);
-  const periodeEl = select([['1', 'Periode 1'], ['2', 'Periode 2'], ['3', 'Periode 3'], ['4', 'Periode 4']], source.periode || 1);
+  const moduleEl = select([1, 2, 3, 4].map((n) => [String(n), `Module ${n} (periode ${periodeForModule(n)})`]), entryModule({ module: source.module, md: `${source.dir}/slides.md` }) || 1);
 
   let slugTouched = false;
   const regenerateSlug = () => {
@@ -81,7 +81,7 @@ export function openCloneDeckDialog({ source, manifest, onSubmit }) {
   regenerateSlug();
   auteurEl.addEventListener('input', () => { if (!slugTouched) regenerateSlug(); update(); });
   slugEl.addEventListener('input', () => { slugTouched = true; update(); });
-  [titleEl, cohortEl, leerjaarEl, periodeEl].forEach((el) => el.addEventListener('input', update));
+  [titleEl, cohortEl, leerjaarEl, moduleEl].forEach((el) => el.addEventListener('input', update));
 
   const grid = document.createElement('div');
   grid.className = 'deck-form__grid';
@@ -91,7 +91,7 @@ export function openCloneDeckDialog({ source, manifest, onSubmit }) {
     row('Mapnaam / Slug *', slugEl, 'Wordt de mapnaam van jouw kopie.'),
     row('Cohort', cohortEl),
     row('Leerjaar', leerjaarEl),
-    row('Periode', periodeEl),
+    row('Module', moduleEl),
   );
 
   const status = document.createElement('p');
@@ -118,7 +118,7 @@ export function openCloneDeckDialog({ source, manifest, onSubmit }) {
       slug: slugEl.value.trim(),
       cohort: cohortEl.value.trim(),
       leerjaar: leerjaarEl.value,
-      periode: periodeEl.value,
+      module: moduleEl.value,
     };
   }
 

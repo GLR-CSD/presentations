@@ -130,7 +130,7 @@ export class Workspace {
         out.push({
           path: path.relative(this.root, full).split(path.sep).join('/'),
           title: fm.title || path.basename(path.dirname(full)),
-          cohort: fm.cohort || '', leerjaar: fm.leerjaar ?? '', periode: fm.periode ?? '',
+          cohort: fm.cohort || '', leerjaar: fm.leerjaar ?? '', module: fm.module ?? '', periode: fm.periode ?? '',
           auteur: fm.auteur || '', tags: Array.isArray(fm.tags) ? fm.tags : [],
           slides: deck.slides.length,
         });
