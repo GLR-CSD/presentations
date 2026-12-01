@@ -21,6 +21,7 @@ export function buildHtmlShell({ prefix, mdFile, title }) {
 <link rel="stylesheet" href="${prefix}shared/vendor/reveal/reveal.css">
 <link rel="stylesheet" href="${prefix}shared/vendor/reveal/plugin/highlight/monokai.css">
 <link rel="stylesheet" href="${prefix}shared/css/glr-theme.css">
+<link rel="stylesheet" href="${prefix}shared/css/glr-lesplanning.css">
 <link rel="stylesheet" href="${prefix}shared/vendor/chalkboard/style.css">
 <link rel="stylesheet" href="${prefix}shared/vendor/customcontrols/style.css">
 </head>

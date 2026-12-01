@@ -26,6 +26,7 @@ export const SLIDE_TEMPLATES = [
   { kind: 'imagebig', label: 'Grote afbeelding', hint: 'Titel + afbeelding die de ruimte vult', icon: 'image' },
   { kind: 'imagegrid', label: 'Afbeeldingenraster', hint: 'Vier afbeeldingen in een 2×2-raster', icon: 'layout-grid' },
   { kind: 'bgimage', label: 'Achtergrondafbeelding', hint: 'Beeldvullende achtergrond met titel', icon: 'hero' },
+  { kind: 'lesplanning', label: 'Lesplanning-slide', hint: 'Eyebrow + kop + lead + twee zones (lesplanning-stijl)', icon: 'file-text' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -219,6 +220,21 @@ export function slideTemplateBody(kind, { number = 1, footerText = 'Vak · Onder
         workedRowHtml(),
         '',
         footer,
+      ].join('\n');
+    case 'lesplanning':
+      return [
+        '<!-- .slide: class="lp" -->',
+        '',
+        '<div class="lp-eyebrow">Vak · Onderwerp</div>',
+        '',
+        '## Kop van de slide',
+        '',
+        '<p class="lp-lead">Korte inleidende zin met <strong>nadruk</strong> op wat telt.</p>',
+        '',
+        '<div class="lp-grid-2 lp-mt-m">',
+        '  <div class="lp-zone"><div class="lp-zt">Al gedaan</div><p class="lp-zb">Wat is er al klaar?</p></div>',
+        '  <div class="lp-zone lp-zone--blue"><div class="lp-zt">Vandaag</div><p class="lp-zb">Wat gaan we nu doen?</p></div>',
+        '</div>',
       ].join('\n');
     case 'quiz':
       return [
