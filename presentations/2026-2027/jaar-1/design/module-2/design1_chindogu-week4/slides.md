@@ -133,7 +133,7 @@ Note: Loop het programma kort langs. De tijden tellen op tot 120 minuten. De wer
 <p class="small fragment" style="margin-top:24px">Welke regel breekt dit? Regel 5: een Chindōgu is niet te koop.</p>
 <div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">08</span></div>
 
-Note: Ik doe voor: I Am Rich was een iPhone-app uit augustus 2008 van Armin Heinrich. De app kostte $999,99 en toonde alleen een rode edelsteen. Volgens berichten kochten acht mensen hem voordat Apple hem uit de App Store haalde. De maker noemde het een grap en kunst. Daarmee is het een goed voorbeeld van het patroon en van regel 5. Bronnen: MacRumors, Wikipedia 'I Am Rich'. Niet alle bronnen noemen dezelfde verwijderdatum.
+Note: Ik doe voor (slide 8, voorbeeld I Am Rich). I Am Rich was een iPhone-app van de Duitse ontwikkelaar Armin Heinrich. Hij maakte hem als grap nadat hij iPhone-gebruikers had zien klagen over apps boven $0,99. De app werd op 5 augustus 2008 in de App Store gezet voor $999,99 (de hoogste prijs die Apple toestond), toonde alleen een gloeiende rode edelsteen en een mantra ('I am rich, I deserve it...') en deed verder niets. Acht mensen kochten hem, minstens één per ongeluk. Apple haalde de app binnen een dag zonder uitleg uit de App Store. Heinrich noemde het kunst. Koppel aan de drie stappen: probleem (laten zien dat je rijk bent), oplossing (rode edelsteen), nieuw probleem (duur en nutteloos). Regel 5 (niet te koop) breekt dit expliciet: Chindōgu worden niet verkocht, deze app wel. Let op: bronnen noemen verschillende verwijderdata (binnen 24 uur, 6 of 7 augustus). Zeg daarom 'binnen een dag' en noem geen exacte datum. Bronnen: Wikipedia 'I Am Rich', MacRumors.
 
 ---
 
