@@ -18,7 +18,7 @@ tags: ["Design1","Kleurenleer","Kleur","Palet","Kleurenwiel","Figma"]
 <h1 class="title title--xl" style="color:#fff">Kleurenleer</h1>
 <p class="lede" style="color:#EDEDED;font-size:30px">Les 1 &mdash; kleur als ontwerpbeslissing</p>
 <p class="body" style="color:#BDBDBD;max-width:640px">Van kleurgevoel naar onderbouwd kleurgebruik.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">01</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">01</span></div>
 </div>
 
 Note: Welkom bij Kleurenleer les 1. In deze les ontdek je hoe kleur je ontwerp een sfeer, betekenis en herkenbaarheid geeft — en hoe je kleur bewust inzet in plaats van op gevoel. Laat de titel staan terwijl studenten binnenkomen en start daarna met de afspraken.
@@ -34,7 +34,7 @@ Note: Welkom bij Kleurenleer les 1. In deze les ontdek je hoe kleur je ontwerp e
 Het is een ontwerpbeslissing met een boodschap &mdash;<br>
 <strong style="color:#A6E22E">en jij bepaalt die boodschap.</strong></p>
 <p class="body" style="margin-top:34px;color:#BDBDBD">Eens of oneens? Noem een game, app of merk waar jij de kleur meteen herkent.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">02</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">02</span></div>
 
 Note: Open met deze stelling en laat hem even inwerken. Vraag: kun je een merk of game noemen waarvan je de kleur meteen herkent? Bijna iedereen denkt aan Coca-Cola, Spotify of een game als Minecraft. Daarmee staat de kern van de les: kleur is een bewuste ontwerpkeuze, geen toeval en geen kwestie van smaak.
 
@@ -54,7 +54,7 @@ Note: Open met deze stelling en laat hem even inwerken. Vraag: kun je een merk o
 <h3>Meld het als je wegloopt</h3>
 <p>Laat even weten als je het lokaal verlaat.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">03</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">03</span></div>
 
 Note: Dit zijn onze vaste afspraken. Houd ze kort: telefoon weg, alleen water drinken en meld het als je het lokaal verlaat. Zo blijft de aandacht bij het ontwerpen en kun je veilig werken.
 
@@ -72,7 +72,7 @@ Note: Dit zijn onze vaste afspraken. Houd ze kort: telefoon weg, alleen water dr
 <div class="card"><span class="k">Rest</span><h3>Opdracht 3</h3><p>Kleur &amp; vorm als taal</p></div>
 </div>
 <p class="small" style="margin-top:26px">&plusmn; 60 minuten &middot; de opdrachten maak je individueel in Figma &middot; opdracht 3 mag je afmaken tot het einde van de les.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">04</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">04</span></div>
 
 Note: Loop het programma kort langs. Benadruk dat de uitleg telkens kort is en dat het meeste leren gebeurt tijdens de opdrachten. De tijden zijn richtlijnen.
 
@@ -100,7 +100,7 @@ Note: Loop het programma kort langs. Benadruk dat de uitleg telkens kort is en d
 <figcaption>Onderzoeken, kiezen, onderbouwen.</figcaption>
 </figure>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">05</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">05</span></div>
 
 Note: Dit zijn de periodeleerdoelen. Vandaag werken we vooral aan de tweede bulet: kleuren kiezen die passen bij een gewenst gevoel of sfeer — en kunnen uitleggen waarom. Benadruk dat onderbouwen net zo belangrijk is als de keuze zelf.
 
@@ -122,7 +122,7 @@ Note: Dit zijn de periodeleerdoelen. Vandaag werken we vooral aan de tweede bule
 <h3>Je keuze uitleggen</h3>
 <p>Uitleggen waarom je kleuren passen bij het gewenste gevoel of de sfeer.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">06</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">06</span></div>
 
 Note: Lees de lesdoelen voor en koppel ze aan de opdrachten: bij opdracht 1 onderzoek je kleuren in films en games, bij opdracht 2 combineer je kleuren met het kleurenwiel, bij opdracht 3 zet je kleur en vorm bewust in om een woord te verbeelden. Dit bouwt voort op de vorige les over Gestalt (vormen groeperen).
 
@@ -137,7 +137,7 @@ Note: Lees de lesdoelen voor en koppel ze aan de opdrachten: bij opdracht 1 onde
 <div class="swatch fragment" style="background:#1DB954;color:#111"><span class="hex">#1DB954</span><span class="q">?</span></div>
 <div class="swatch fragment" style="background:#FF00BF;color:#fff"><span class="hex">#FF00BF</span><span class="q">?</span></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">07</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">07</span></div>
 
 Note: Antwoorden: blauw = PayPal, rood = Netflix, groen = Spotify, magenta = Lyft. Laat studenten eerst in tweetallen overleggen (2 min) en daarna herstemmen. Juist omdat deze merken bijna alleen kleur en vorm nodig hebben, blijkt hoe sterk kleur je geheugen en herkenning stuurt.
 
@@ -158,7 +158,7 @@ referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <p style="margin-top:14px"><a href="https://www.youtube.com/watch?v=_2LLXnUdUIc&amp;t=97s" target="_blank" rel="noopener">Bekijk op YouTube &rarr;</a></p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">08</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">08</span></div>
 
 Note: Samenvattend filmpje over kleurenleer (GCFLearnFree — "Beginning Graphic Design: Color"). Zet CC op "Dutch" voor Nederlandse ondertiteling. Start op 1:37 (eigen startpunt uit de originele presentatie). Vraag na het kijken: welke functies van kleur kwamen langs?
 
@@ -185,7 +185,7 @@ Note: Samenvattend filmpje over kleurenleer (GCFLearnFree — "Beginning Graphic
 </figure>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">09</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">09</span></div>
 
 Note: Kleur heeft veel invloed op hoe een ontwerp overkomt. Met kleur trek je aandacht, bepaal je sfeer en versterk je een boodschap. Denk aan een game, website of logo: de gekozen kleuren bepalen voor een groot deel de uitstraling. Als ontwerper kies je kleuren daarom niet alleen omdat je ze mooi vindt — je kijkt naar het doel, de doelgroep en de gewenste uitstraling.
 
@@ -197,7 +197,7 @@ Note: Kleur heeft veel invloed op hoe een ontwerp overkomt. Met kleur trek je aa
 <figure class="fig-fill" style="margin-top:24px">
 <img src="assets/image5.png" alt="Kleurpaletten van merken: PayPal, Netflix, Mastercard, Spotify, BP en Lyft">
 </figure>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">10</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">10</span></div>
 
 Note: Merken en bedrijven gebruiken kleur bewust om herkenbaar te zijn en een bepaalde uitstraling te creëren. Soms hoef je alleen een kleur of kleurencombinatie te zien en weet je al welk merk erbij hoort. Vraag: welke kleuren komen bij jullie naar boven als ik IKEA noem? Of NS, KLM, Albert Heijn? Herhaal dat kleur een strategische keuze is, geen toeval.
 
@@ -212,7 +212,7 @@ Note: Merken en bedrijven gebruiken kleur bewust om herkenbaar te zijn en een be
 <p class="kicker kicker--lime">Voorbeeld 1 &middot; Film</p>
 <h1 class="title" style="font-size:60px;color:#fff;max-width:840px">Welk gevoel roepen deze kleuren op?</h1>
 <p class="lede" style="color:#E4E4E4;font-size:28px">Bespreek met je buur: bij welke film hoort dit beeld?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">11</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">11</span></div>
 </div>
 
 Note: Laat dit beeld even zien vóór je iets zegt. Vraag: welke film is dit, en welk gevoel roepen de kleuren op? (Wicked, 2024.) Je ziet meteen het groen van Elphaba en het roze van Glinda. De volgende slide zoomt in op dat kleurenpalet.
@@ -250,7 +250,7 @@ Note: Laat dit beeld even zien vóór je iets zegt. Vraag: welke film is dit, en
 <h3>Kleur als karakter</h3><p>Elphaba (groen) en Glinda (roze) herken je direct aan hun kleur.</p></div></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">12</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">12</span></div>
 
 Note: Films sturen emotie met kleur. In Wicked (2024) krijgt elk personage één eigen kleur: Elphaba groen, Glinda roze. Die twee staan tegenover elkaar op het kleurenwiel — maximaal contrast — dus de strijd tussen de twee karakters is al zichtbaar vóór er iets gezegd wordt. Bij opdracht 1 doe je hetzelfde: haal de dominante kleuren uit een scène of game en benoem het gevoel.
 
@@ -265,7 +265,7 @@ Note: Films sturen emotie met kleur. In Wicked (2024) krijgt elk personage één
 <p class="kicker kicker--lime">Voorbeeld 2 &middot; Film</p>
 <h1 class="title" style="font-size:60px;color:#fff;max-width:840px">Welk gevoel roepen deze kleuren op?</h1>
 <p class="lede" style="color:#E4E4E4;font-size:28px">Bespreek met je buur: bij welke film hoort dit beeld?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">13</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">13</span></div>
 </div>
 
 Note: (Dune: Part Two, 2024.) Alles is warm oranje en zandkleur. Vraag welk gevoel dat oproept: hitte, gevaar, avontuur. De volgende slide vergelijkt dit warme palet met het koude, bijna zwart-witte palet van de Harkonnen-wereld.
@@ -305,7 +305,7 @@ Note: (Dune: Part Two, 2024.) Alles is warm oranje en zandkleur. Vraag welk gevo
 <h3>Kleur als genre-taal</h3><p>Warm zand = avontuur; kil grijs = dreiging en macht.</p></div></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">14</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">14</span></div>
 
 Note: Dune: Part Two (2024) laat zien hoe ver kleur kan gaan. Arrakis is warm zand en goud licht; de thuiswereld van de Harkonnen (Giedi Prime) is bijna volledig zwart-wit, kil en onpersoonlijk. Zo geeft één film twee compleet verschillende sferen. Vraag: welk gevoel geeft een warme scène tegenover een koude? Kleur werkt hier als taal voor genre en emotie.
 
@@ -320,7 +320,7 @@ Note: Dune: Part Two (2024) laat zien hoe ver kleur kan gaan. Arrakis is warm za
 <p class="kicker kicker--lime">Voorbeeld 3 &middot; Game</p>
 <h1 class="title" style="font-size:60px;color:#fff;max-width:840px">Welk gevoel roepen deze kleuren op?</h1>
 <p class="lede" style="color:#E4E4E4;font-size:28px">Bespreek met je buur: bij welke game hoort dit beeld?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">15</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">15</span></div>
 </div>
 
 Note: (Minecraft — de Nether.) Vraag: welke game is dit, en welk gevoel geeft deze rode, hete wereld? Gevaar en actie. De volgende slide zet dit warme Nether-palet naast het koude sneeuw- en ijsbioom.
@@ -360,7 +360,7 @@ Note: (Minecraft — de Nether.) Vraag: welke game is dit, en welk gevoel geeft 
 <h3>Kleur stuurt je gevoel</h3><p>Rood en oranje = spanning; blauw en wit = ontspanning.</p></div></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">16</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">16</span></div>
 
 Note: Games gebruiken kleur net zo bewust als films. Neem Minecraft: de Nether is warm rood en oranje (gevaar, hitte en actie), terwijl een sneeuw- en ijslandschap koel blauw en wit is (rust en stilte). Zelfde spel, compleet andere sfeer. Vraag studenten welke game-wereld bij hen een bepaald gevoel oproept en waarom. Dit is de aanloop naar opdracht 1.
 
@@ -395,7 +395,7 @@ Note: Games gebruiken kleur net zo bewust als films. Neem Minecraft: de Nether i
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">17</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">17</span></div>
 
 Note: Nu gaan de studenten aan de slag met opdracht 1. Start de timer (20 minuten) en loop rond. Let erop dat ze per voorbeeld echt dominant kleuren benoemen — niet alle kleuren die er toevallig in zitten. Vraag bij een gevonden palet: welk gevoel roept dit op, en past dat bij de scène?
 
@@ -413,7 +413,7 @@ Note: Nu gaan de studenten aan de slag met opdracht 1. Start de timer (20 minute
 <div class="harm fragment"><span class="harm-wheel" data-hues="0,3,6,9"></span><div class="harm-txt fragment"><h3>Vierkant</h3><p>Vier kleuren, gelijke afstand &mdash; evenwichtig.</p></div></div>
 <div class="harm fragment"><span class="harm-wheel" data-shades="1"></span><div class="harm-txt fragment"><h3>Monochromatisch</h3><p>E&eacute;n tint in verschillende helderheden &mdash; heel rustig.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">18</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">18</span></div>
 
 Note: Het kleurenwiel is een hulpmiddel, geen wet. De positie van kleuren op het wiel bepaalt de harmonie: complementair (tegenover elkaar) geeft maximaal contrast; split-complementair gebruikt één kleur plus de twee buren van zijn tegenpool; analoog (buren) voelt rustig en samenhangend; triadisch (drie kleuren gelijkmatig verdeeld) is levendig; tetradisch werkt met twee complementaire paren; vierkant zet vier kleuren op gelijke afstand. Monochromatisch is geen hoek op het wiel maar één tint in meerdere helderheden: heel rustig en zakelijk. Primaire kleuren (rood, geel, blauw) kun je niet mengen; secundaire en tertiaire kleuren ontstaan door te mengen. Bij opdracht 2 kies je bewust een combinatie per gewenst gevoel.
 
@@ -447,7 +447,7 @@ Note: Het kleurenwiel is een hulpmiddel, geen wet. De positie van kleuren op het
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">19</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">19</span></div>
 
 Note: Start de timer (30 minuten) en laat studenten de vier combinaties in Figma maken. Loop rond en vraag bij elke combinatie naar de onderbouwing: waarom past deze combinatie bij "warm" of bij "rust en harmonie"? Let op dat combinatie 1 (veel contrast) echt opvalt en combinatie 3 (rust) juist niet schreeuwt. Dit sluit direct aan op de lesdoelen 2 en 3.
 
@@ -470,7 +470,7 @@ Note: Start de timer (30 minuten) en laat studenten de vier combinaties in Figma
 <h3>Gedrag</h3><p>Geel geeft energie; in een rode ruimte lopen emoties sneller op.</p></div></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">20</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">20</span></div>
 
 Note: Kleuren roepen emoties en gevoelens op: van blijdschap tot onrust, van ontspanning tot enthousiasme. Kleur kan ook informatie doorgeven zonder woorden — denk aan de rode en blauwe stip op een waterkraan, of aan een verkeerslicht als waarschuwing. Kleur beïnvloedt zelfs je stemming en gedrag: je krijgt energie van een gele kamer, terwijl het in een donkere kamer moeilijk is om opgewekt te blijven. In een blauwe kamer gaat de verwarming sneller hoger; in een rode ruimte raken gemoederen sneller verhit. De kunst is dat jouw kleurkeuze precies die associatie oproept die jij je publiek wilt meegeven.
 
@@ -497,7 +497,7 @@ Note: Kleuren roepen emoties en gevoelens op: van blijdschap tot onrust, van ont
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">21</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">21</span></div>
 
 Note: Student gaat aan de slag met opdracht 3. De woordenlijst staat in de lesstof (opdracht2.pdf). Benadruk dat kleur en vorm samen het woord moeten versterken: een woord als "zwaar" vraag om andere kleuren en vormen dan "speels". Inleveren gebeurt via Teams assignment.
 
@@ -512,7 +512,7 @@ Note: Student gaat aan de slag met opdracht 3. De woordenlijst staat in de lesst
 <li class="fragment">Maak een mapje <strong>&ldquo;kleuren&rdquo;</strong> en zet daar al je codebestanden in &mdash; zie het voorbeeld in <em>design1/kleurenleer</em>.</li>
 <li class="fragment">Tijd: tot het einde van de les.</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">22</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">22</span></div>
 
 Note: Voor studenten die eerder klaar zijn: de code-uitdaging. De uitleg over FileZilla staat in de lesstof en kun je desgewenst klassikaal even doornemen voordat studenten bestanden uploaden.
 
@@ -528,6 +528,6 @@ Note: Voor studenten die eerder klaar zijn: de code-uitdaging. De uitleg over Fi
 <li class="fragment" style="color:#E4E4E4">Hoe kan kleur een emotie overbrengen?</li>
 <li class="fragment" style="color:#E4E4E4">Hoe kunnen kleuren elkaar versterken of juist tegenwerken?</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">23</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">23</span></div>
 
 Note: Sluit klassikaal af met deze drie vragen. Laat studenten kort antwoorden en verwijs terug naar de leerdoelen: kleuren onderzoeken, combineren, kiezen en uitleggen. Koppel het aan de opdrachten die ze net hebben gemaakt: welk palet paste bij welk gevoel, en waarom?

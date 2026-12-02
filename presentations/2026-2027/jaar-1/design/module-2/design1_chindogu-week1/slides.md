@@ -17,7 +17,7 @@ tags: ["Design1","Chindōgu","Out of the box","Infographic","Figma"]
 <p class="kicker kicker--lime">Design &middot; Jaar 1 &middot; GLR Media Creative</p>
 <h1 class="title title--xl" style="color:#fff">Chindōgu &middot; week 1</h1>
 <p class="lede" style="color:#EDEDED;font-size:30px">Wat is een Chindōgu en wanneer is het een goede?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">01</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">01</span></div>
 </div>
 
 Note: Welkom bij het Chindōgu-project. Laat de titel staan terwijl studenten binnenkomen. De rode draad van alle weken: een Chindōgu lost een probleem op, maar maakt een nieuw probleem. Vandaag leren studenten dat patroon herkennen en beoordelen ze zelf voorbeelden met 10 regels. De les duurt 120 minuten, met een pauze van 10 minuten na het eerste deel.
@@ -35,7 +35,7 @@ Note: Welkom bij het Chindōgu-project. Laat de titel staan terwijl studenten bi
 <p class="lede">Denk 30 seconden na.<br><strong>Vertel je buur: welk probleem lost dit op? En welk nieuw probleem krijg je ervoor terug?</strong></p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">02</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">02</span></div>
 
 Note: Activeer voorkennis en nieuwsgierigheid. 30 seconden stil denken, 30 seconden delen. Vraag 2 of 3 studenten naar hun antwoord en schrijf hun woorden op het bord. Je gebruikt deze foto zo opnieuw als voorbeeld hoe je een Chindōgu beoordeelt.
 
@@ -52,7 +52,7 @@ Note: Activeer voorkennis en nieuwsgierigheid. 30 seconden stil denken, 30 secon
 <p class="body">Je kunt je mening onderbouwen met <strong>3 argumenten</strong> in een infographic.</p></div></div>
 </div>
 <p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">03</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">03</span></div>
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen (begrijpen), beoordelen met regels (analyseren) en onderbouwen (evalueren). Druk op de pijl omlaag voor de succescriteria en de projectdoelen.
 
@@ -69,7 +69,7 @@ Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen (begrijpe
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">Je infographic heeft <strong>3 argumenten per plaatje</strong> en een conclusie.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">04</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">04</span></div>
 
 Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' is en kunnen zichzelf controleren. Lees ze kort voor of laat een student ze voorlezen.
 
@@ -87,7 +87,7 @@ Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' 
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">Je zet met <strong>minimale middelen</strong> een conceptdesign op om een idee zichtbaar te maken.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">05</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">05</span></div>
 
 Note: Dit zijn de leerdoelen van het hele project. Vandaag werken we aan het onderbouwen van keuzes en het in beeld brengen van het denkproces. Overslaan kan met de pijl naar rechts.
 
@@ -104,7 +104,7 @@ Note: Dit zijn de leerdoelen van het hele project. Vandaag werken we aan het ond
 <div class="card"><span class="k">10 min</span><h3>Afsluiting</h3><p>Procesboek en exit-ticket</p></div>
 </div>
 <p class="small" style="margin-top:26px">Je werkt de opdracht uit in tweetallen en levert hem in op Teams.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">06</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">06</span></div>
 
 Note: Loop het programma kort langs. De tijden zijn richtlijnen en tellen op tot 120 minuten. Het meeste leren gebeurt in de opdracht; houd de uitleg kort.
 
@@ -120,7 +120,7 @@ Note: Loop het programma kort langs. De tijden zijn richtlijnen en tellen op tot
 <div class="card"><span class="k">Week 5</span><h3>Pitch maken</h3></div>
 <div class="card"><span class="k">Week 6</span><h3>Opleveren en presenteren</h3></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">07</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">07</span></div>
 
 Note: Laat het hele project in één blik zien: 6 weken. Vandaag is week 1. Week 3 is het museumbezoek. In week 6 leveren de studenten op en presenteren ze. Druk op de pijl omlaag voor de beoordeling.
 
@@ -143,7 +143,7 @@ Note: Laat het hele project in één blik zien: 6 weken. Vandaag is week 1. Week
 <p>Je maakt met weinig middelen je idee zichtbaar.</p></div></div>
 </div>
 <p class="small" style="margin-top:18px">Per onderdeel zijn er drie niveaus: onvoldoende, voldoende en goed.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">08</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">08</span></div>
 
 Note: Pak de rubric uit de lesstof erbij en neem hem samen met de studenten door. Leg nadruk op criterium 3 (proces in beeld): daarom maken we vanaf vandaag elke les een procesboek met foto's en één zin. Het screenshot uit de oude presentatie is niet overgenomen omdat het onleesbaar was op het scherm.
 
@@ -164,7 +164,7 @@ Note: Pak de rubric uit de lesstof erbij en neem hem samen met de studenten door
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">09</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">09</span></div>
 
 Note: Uitleg wat Chindōgu is. Het woord komt uit het Japans: 'vreemd gereedschap'. Dit is het vaste patroon van het hele project: probleem, oplossing, nieuw probleem. Laat de drie stappen per klik verschijnen en vraag eerst aan de klas wat het nieuwe probleem zou zijn. Optioneel: toon het fragment uit de video 'The Complex Contradictions of Chindogu' (zit in de oorspronkelijke pptx, 9 minuten, niet in deze repo).
 
@@ -188,7 +188,7 @@ Note: Uitleg wat Chindōgu is. Het woord komt uit het Japans: 'vreemd gereedscha
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">10</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">10</span></div>
 
 Note: Dit is het uitgewerkte voorbeeld (I do): jij denkt hardop en laat zien hoe een goed argument eruitziet: regel noemen, uitleggen waarom, conclusie. Lees het model voor en laat studenten per klik de drie argumenten volgen. Benadruk dat 'ik vind van wel' geen argument is. Studenten gebruiken straks precies dit model in hun infographic. De antwoorden zijn voorbeelden; er is ruimte voor eigen redenen.
 
@@ -221,7 +221,7 @@ Note: Dit is het uitgewerkte voorbeeld (I do): jij denkt hardop en laat zien hoe
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">11</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">11</span></div>
 
 Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Individueel stemmen met handen. 3) Start de timer en laat studenten met een buur die iets anders koos hun redenering uitleggen. 4) Stem opnieuw en klik dan om het antwoord te laten oplichten. Antwoord B. Afleider A is de gewone betekenis van 'uitvinding' en klopt niet: een Chindōgu is juist niet echt bruikbaar. Afleider C is een veelgemaakte fout: grappig is niet genoeg (regel 6) en zonder echt probleem is het geen Chindōgu. Koppel terug aan de boter-stift.
 
@@ -234,7 +234,7 @@ Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Indivi
 <div class="card fragment"><span class="k">Wat het niet is</span><h3>Niet bruikbaar of te koop</h3><p>1 &middot; Niet echt bruikbaar.<br>5 &middot; Niet te koop.<br>9 &middot; Niet te patenteren.</p></div>
 <div class="card fragment"><span class="k">Hoe het moet zijn</span><h3>Rebels en eerlijk</h3><p>3 &middot; Rebels.<br>6 &middot; Niet alleen grappig.<br>7 &middot; Geen boodschap.<br>8 &middot; Nooit taboe.<br>10 &middot; Voor iedereen.</p></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">12</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">12</span></div>
 
 Note: Een lijst van 10 regels onthoud je niet in één keer; in drie groepen wel (chunking). Loop de groepen één per klik langs en geef bij elke regel een voorbeeld uit de slippers, de boter-stift en de baby-dweil. Regel 3: de uitvinding durft tegen het gewone in te gaan. Regel 9: niemand claimt het idee, het is voor iedereen. Regel 10: zonder vooroordeel, dus niet gericht tegen of voor een groep. Bron: de 10 regels van Kenji Kawakami (International Chindogu Society); de bron-pptx had de nummering van de tweede helft een plek te laag, dit is hersteld.
 
@@ -251,7 +251,7 @@ Note: Een lijst van 10 regels onthoud je niet in één keer; in drie groepen wel
 <p class="lede">Stem: <strong>Ja</strong>, <strong>Nee</strong> of <strong>Twijfel</strong>. Noem één regel.</p><div class="defbox fragment"><span class="k">Mogelijk antwoord</span><p>Ja: de vloer wordt schoon (probleem), maar je baby is nu je dweil (nieuw probleem). Het is rebels (regel 3) en niet echt bruikbaar (regel 1).</p></div><p class="rulestrip"><strong>De 10 regels:</strong> 1 niet bruikbaar &middot; 2 bestaat echt &middot; 3 rebels &middot; 4 dagelijks leven &middot; 5 niet te koop &middot; 6 niet alleen grappig &middot; 7 geen boodschap &middot; 8 niet taboe &middot; 9 geen patent &middot; 10 voor iedereen</p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">13</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">13</span></div>
 
 Note: Wij-doen-samen. Laat studenten eerst stemmen met hun hand (Ja, Nee, Twijfel), vraag dan wie een regel noemt. Prijs argumenten met 'want': 'ja, want regel 3'. Dit is dezelfde denkbeweging als in de opdracht, maar nu met jouw begeleiding. Laat het mogelijke antwoord pas verschijnen als er 2 of 3 studenten iets hebben gezegd.
 
@@ -284,7 +284,7 @@ Note: Wij-doen-samen. Laat studenten eerst stemmen met hun hand (Ja, Nee, Twijfe
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">14</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">14</span></div>
 
 Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Individueel stemmen met handen. 3) Start de timer en laat studenten met een buur die iets anders koos hun redenering uitleggen. 4) Stem opnieuw en klik dan om het antwoord te laten oplichten. Antwoord C. Veel studenten kiezen A of B omdat ze één regel zoeken. Maar een product dat echt bruikbaar is én te koop, breekt beide regels, en is dus geen Chindōgu. Dit oefent het combineren van regels; dat hebben ze nodig in de infographic.
 
@@ -321,7 +321,7 @@ Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Indivi
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">15</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">15</span></div>
 
 Note: Dit is de zelfstandige fase (jij doet): studenten beoordelen de drie plaatjes die nog niet zijn besproken. Geef geen antwoorden voordat ze klaar zijn; de nabespreking volgt volgende week. Start de timer en loop rond. Vraag per tweetal: welke regel gebruik je en waarom? Wie snel klaar is, zoekt een vierde plaatje. Druk op de pijl omlaag voor de plaatjes, een voorbeeld en de succescriteria.
 
@@ -334,7 +334,7 @@ Note: Dit is de zelfstandige fase (jij doet): studenten beoordelen de drie plaat
 <figure class="col shotwrap" style="flex:1 1 33%"><div class="shot"><img src="assets/babykooi.jpg" alt="Zwart-wit foto van een baby in een metalen kooi die buiten aan het raam van een gebouw hangt"></div><figcaption>2. Babykooi aan het raam</figcaption></figure>
 <figure class="col shotwrap" style="flex:1 1 33%"><div class="shot"><img src="assets/gieter.png" alt="Een lichtblauwe gieter waarvan de tuit aan de kant van de handgreep zit"></div><figcaption>3. Gieter met omgekeerde tuit</figcaption></figure>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">16</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">16</span></div>
 
 Note: De drie plaatjes die studenten beoordelen. Ze staan ook in de lesstof. Achtergrond voor jou (niet voor de studenten, deze bespreek je volgende week): de babykooi was een echt gepatenteerd product (Emma Read, US-patent uit 1923) dat in de jaren dertig in Londen werd gebruikt; de gieter komt uit 'The Uncomfortable' van Katerina Kamprani, bewust onhandige voorwerpen die geen probleem oplossen.
 
@@ -351,7 +351,7 @@ Note: De drie plaatjes die studenten beoordelen. Ze staan ook in de lesstof. Ach
 <ul class="check" style="margin-top:18px"><li class="fragment">Een duidelijke <strong>titel</strong></li><li class="fragment">Korte blokken met <strong>beeld en iconen</strong></li><li class="fragment">Een heldere <strong>conclusie</strong></li></ul>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">17</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">17</span></div>
 
 Note: Voorbeeld van een infographic (Engelstalig). Het gaat om de opbouw: titel, korte blokken, beeld, conclusie. Hun infographic laat vooral hun argumenten bij de 3 plaatjes zien.
 
@@ -368,7 +368,7 @@ Note: Voorbeeld van een infographic (Engelstalig). Het gaat om de opbouw: titel,
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">De infographic heeft een <strong>titel, beeld en weinig tekst</strong>.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">18</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">18</span></div>
 
 Note: Gebruik deze criteria als zelfcontrole voor studenten en als beoordeling. Ze sluiten aan op de rubric (onderbouwen, proces in beeld).
 
@@ -407,7 +407,7 @@ Note: Gebruik deze criteria als zelfcontrole voor studenten en als beoordeling. 
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">19</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">19</span></div>
 
 Note: Introduceer het procesboek: een vaste routine van 5 minuten aan het eind van elke les. Het is het bewijs voor rubric-criterium 3 (creatief proces in beeld brengen) en wordt in week 5 gebruikt in de pitch. De foto kan een screenshot van de infographic zijn. Laat de timer lopen en loop rond.
 
@@ -424,7 +424,7 @@ Note: Introduceer het procesboek: een vaste routine van 5 minuten aan het eind v
 <li class="fragment" style="color:#E4E4E4">Bedenk een voorwerp bij je thuis dat een Chindōgu kan worden. Welk nieuw probleem maakt het?</li>
 </ul>
 <p class="lede fragment" style="margin-top:22px;font-size:26px;color:#E4E4E4"><strong style="color:#A6E22E">Doel-check:</strong> duim omhoog, opzij of omlaag bij elk lesdoel.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">20</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">20</span></div>
 
 Note: Drie vragen: begrip (1), onthouden (2) en transfer (3). Laat studenten eerst zelf opschrijven (1 minuut), bijvoorbeeld op een post-it of in Teams, zodat jij kunt zien wie het nog niet snapt. Sluit af met de doel-check: duim omhoog, opzij of omlaag per lesdoel. Begin de volgende les met wat de meeste duimen omlaag kreeg.
 
@@ -441,6 +441,6 @@ Note: Drie vragen: begrip (1), onthouden (2) en transfer (3). Laat studenten eer
 <li class="fragment" style="color:#E4E4E4">Je <strong>procesboek</strong> bewaar je elke les.</li>
 </ul>
 <p class="lede" style="margin-top:28px;font-size:28px;color:#E4E4E4"><strong style="color:#A6E22E">Vervolgstap:</strong> maak je infographic af en lever hem in op Teams. Volgende week: de design cyclus en je eigen analoge Chindōgu.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 1</span><span class="num">21</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">21</span></div>
 
 Note: Vat samen in drie kernpunten en benoem de vervolgstap. Wie de infographic niet af heeft, rondt hem af voor de volgende les. Sluit af met een compliment voor het beste argument dat je vandaag hoorde.

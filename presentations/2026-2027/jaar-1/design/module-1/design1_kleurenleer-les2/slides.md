@@ -18,7 +18,7 @@ tags: ["Design1","Kleurenleer","Kleur","Palet","Kleurenwiel","Figma"]
 <h1 class="title title--xl" style="color:#fff">Kleurenleer</h1>
 <p class="lede" style="color:#EDEDED;font-size:30px">Les 2 &mdash; sfeer in beeld: het moodboard</p>
 <p class="body" style="color:#BDBDBD;max-width:660px">Je kiest één kleur en gaat die buiten zoeken. Van losse foto's naar één onderbouwd sfeerbeeld.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">01</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">01</span></div>
 </div>
 
 Note: Welkom bij Kleurenleer les 2. Vorige les ging over kleur als ontwerpbeslissing: kleurenwiel, harmonieën en kleur kiezen bij een gevoel. Vandaag zetten we die theorie om in beeld. Studenten kiezen één eigen kleur, gaan daarmee naar buiten om foto's te maken en bouwen daarna in Figma een moodboard. Laat de titel staan terwijl studenten binnenkomen; herinner ze eraan dat ze een opgeladen telefoon of camera nodig hebben.
@@ -34,7 +34,7 @@ Note: Welkom bij Kleurenleer les 2. Vorige les ging over kleur als ontwerpbeslis
 Voordat iemand jouw werk begrijpt, <em>voelt</em> hij al een sfeer.<br>
 <strong style="color:#A6E22E">Een moodboard is hoe je die sfeer ontwerpt.</strong></p>
 <p class="body" style="margin-top:34px;color:#BDBDBD">Noem een merk, game of film waarbij je het gevoel meteen herkent &mdash; nog voordat je iets leest.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">02</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">02</span></div>
 
 Note: Open met deze stelling en laat hem even inwerken. Vraag om voorbeelden: Spotify (groen, muziek), IKEA (blauw-geel, betaalbaar thuis), een horrorfilm (koud, donker, weinig kleur). Bijna iedereen voelt de sfeer eerder dan dat hij hem kan uitleggen. Dat is precies wat een moodboard doet: je maakt dat gevoel bewust en zichtbaar, zodat je er ontwerpbeslissingen op kunt baseren.
 
@@ -57,7 +57,7 @@ Note: Open met deze stelling en laat hem even inwerken. Vraag om voorbeelden: Sp
 <h3>Tijdens &lsquo;naar buiten&rsquo; blijf je in de buurt</h3>
 <p>Je blijft met je groepje in de omgeving van de school, zodat we je kunnen bereiken.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">03</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">03</span></div>
 
 Note: Dit zijn de vaste afspraken. Houd ze kort: telefoon weg (behalve als fototoestel tijdens de buitenopdracht), alleen water drinken, melden als je wegloopt. De vierde afspraak is extra belangrijk vandaag: studenten verlaten het lokaal. Vul hem aan met de afspraken van jouw locatie (bijvoorbeeld welke uitgang, hoe laat precies terug, en wat te doen bij slecht weer).
 
@@ -85,7 +85,7 @@ Note: Dit zijn de vaste afspraken. Houd ze kort: telefoon weg (behalve als fotot
 <h3>Terug in de klas</h3>
 <p>Foto's verzamelen en je moodboard maken in Figma.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">04</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">04</span></div>
 </div>
 
 Note: Loop het programma kort door en benadruk de verdeling: eerst theorie, dan het grootste deel van de les buiten, daarna bouwen in Figma. Vertel meteen dat de opdracht buiten 1 uur duurt (60 minuten) en maak voor die tijd concrete afspraken over het terugkommoment. Koppel dat moment aan de timer op de opdrachtdia.
@@ -101,7 +101,7 @@ Note: Loop het programma kort door en benadruk de verdeling: eerst theorie, dan 
 <li class="fragment">De student <strong>kiest typografie</strong> die past bij een gewenste emotie of sfeer en legt uit waarom deze typografie is gekozen.</li>
 <li class="fragment">De student <strong>bedenkt verschillende idee&euml;n</strong>, onderzoekt verschillende mogelijkheden en maakt een <strong>onderbouwde keuze</strong>.</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">05</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">05</span></div>
 
 Note: Dit zijn de periode-doelen. Wijs vooral op het woord ‘onderbouwen’: een keuze zonder uitleg is geen ontwerpbeslissing. Vandaag oefenen studenten dat door bij hun kleur te onderzoeken welke sfeer die oproept en waarom. Laat de dia kort staan; de concrete lesdoelen staan op de volgende dia.
 
@@ -116,7 +116,7 @@ Note: Dit zijn de periode-doelen. Wijs vooral op het woord ‘onderbouwen’: ee
 <li class="fragment">Je <strong>kiest</strong> een passend kleurenpalet bij een gegeven gevoel, emotie of sfeer.</li>
 <li class="fragment">Je <strong>legt uit waarom</strong> de gekozen kleuren passen bij het gewenste gevoel of de gewenste sfeer.</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">06</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">06</span></div>
 
 Note: Herhaal de lesdoelen in eigen woorden en koppel ze aan de opdracht: buiten zoeken studenten beelden bij hun kleur (onderzoeken), in Figma combineren ze die beelden met kleurvlakken (combineren en kiezen) en bij de reflectie leggen ze uit waarom die kleur bij hun sfeer past (uitleggen). Vertel dat de reflectie onderdeel is van het inleverwerk.
 
@@ -138,7 +138,7 @@ Waarom is kleur belangrijk in design?</p>
 <div class="harm fragment"><span class="harm-wheel" data-hues="0,4,8"></span><div class="harm-txt fragment"><h3>Triadisch</h3><p>Drie kleuren, gelijk verdeeld &mdash; levendig.</p></div></div>
 <div class="harm fragment"><span class="harm-wheel" data-shades="1"></span><div class="harm-txt fragment"><h3>Monochromatisch</h3><p>&Eacute;&eacute;n tint in verschillende helderheden &mdash; heel rustig.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">07</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">07</span></div>
 
 Note: Activeer de voorkennis met de twee startvragen. Laat studenten in tweetallen van 30 seconden antwoorden en haal daarna klassikaal op: het kleurenwiel ordent kleuren en laat zien welke kleuren elkaar versterken of juist tegenwerken; kleur is belangrijk in design omdat het sfeer, betekenis en herkenbaarheid geeft. De vier mini-wielen onderaan tonen de harmonieën van les 1 — klik ze één voor één aan en laat studenten de naam noemen. Vandaag gebruiken ze die kennis om bij hun eigen kleur een palet te kiezen.
 
@@ -156,7 +156,7 @@ Note: Activeer de voorkennis met de twee startvragen. Laat studenten in tweetall
 <div class="card card--accent fragment"><span class="k">Waarvoor?</span><h3>Een tussenstap, geen eindwerk</h3>
 <p>Je verzamelt en onderzoekt beeld v&oacute;&oacute;rdat je gaat ontwerpen. Zo maak je gerichtere keuzes.</p></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">08</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">08</span></div>
 
 Note: Lees de definitie rustig voor en ontleed hem: het gaat niet om mooie plaatjes, maar om ‘samen een sfeer uitdrukken’. Benadruk dat een moodboard een tussenstap is in je ontwerpproces: je onderzoekt eerst de sfeer en maakt daarna pas keuzes voor vorm, kleur en typografie. Vraag studenten: wat staat er volgens jou zeker op een moodboard? Zo komt het verschil tussen een prikbord met losse foto's en een echt sfeerbeeld vanzelf naar boven.
 
@@ -180,7 +180,7 @@ Note: Lees de definitie rustig voor en ontleed hem: het gaat niet om mooie plaat
 <p>Je onderzoekt je kleur (1), kiest een richting (2) en legt je sfeer uit aan je groepje &eacute;n aan je docent (3).</p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">09</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">09</span></div>
 
 Note: Loop de drie functies langs en geef bij elke functie een voorbeeld uit de praktijk: een vormgever die een sfeer wil testen bij een klant, een game-studio die de look van een level bepaalt, een webdesigner die kleur en typografie afstemt. Benadruk dat functie 3 vaak wordt onderschat: met een moodboard bespaar je een hoop woorden en voorkom je misverstanden.
 
@@ -194,7 +194,7 @@ Note: Loop de drie functies langs en geef bij elke functie een voorbeeld uit de 
 <h2 class="title" style="font-size:44px">Eén sfeer, veel beeld</h2>
 <p class="body" style="margin-top:18px;color:#C9C9C9">Surfen, zout water en frisse blues met &eacute;&eacute;n warme oranjetint. Alles op dit bord &mdash; tot het lettertype aan toe &mdash; wijst dezelfde kant op.</p>
 <p class="split__cap">Moodboard voor een branding- en websiteproject.<br>Welke sfeer voel jij?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">10</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">10</span></div>
 </div>
 <div class="split__img">
 <img src="assets/moodboard-1.png" alt="Moodboard met kust- en surfbeelden, een kleurstrook van mintgroen via blauw naar oranje, en typografieproeven in een vet schreefloos lettertype.">
@@ -213,7 +213,7 @@ Note: Laat het bord even op zich inwerken en vraag: welke sfeer voel je? Verwach
 <h2 class="title" style="font-size:44px">Warm en ambachtelijk</h2>
 <p class="body" style="margin-top:18px;color:#C9C9C9">Koper, bruin, leer en wol. Kleur, materiaal, fotografie &eacute;n typografie vertellen hier samen &eacute;&eacute;n verhaal over ambacht.</p>
 <p class="split__cap">Moodboard voor een merkidentiteit.<br>Welke woorden passen hierbij?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">11</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">11</span></div>
 </div>
 <div class="split__img">
 <img src="assets/moodboard-2.jpeg" alt="Merk-moodboard in bruin- en kopertinten met foto's van hout, leer en distilleerapparatuur, kleurvlakken in een raster, materiaalproeven en twee lettertypeschriftproeven.">
@@ -232,7 +232,7 @@ Note: Vraag eerst om sfeerwoorden en schrijf ze desnoods op het bord: warm, amba
 <h2 class="title" style="font-size:40px">Zo ziet het er in Figma uit</h2>
 <p class="body" style="margin-top:18px;color:#C9C9C9">Beelden, kleurvlakken met hex-codes en zelfs een geluidsbestand: alles op &eacute;&eacute;n canvas.</p>
 <p class="split__cap">Screenshot van een moodboard in Figma.<br>Hier werk jij straks ook in.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">12</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">12</span></div>
 </div>
 <div class="split__img">
 <img src="assets/moodboard-3.png" alt="Screenshot van een Figma-canvas met een moodboard over de oceaan: foto's van vissen, koraal en een schip, een screenshot van een website, een geluidsbestand en losse kleurvlakken met hex-codes.">
@@ -260,7 +260,7 @@ Note: Dit is het gereedschap van vandaag. Laat zien dat een moodboard in Figma n
 <div class="tile" style="background:#111111;color:#FFFFFF"><b>Zwart</b><span>kracht &middot; contrast</span><em>111111</em></div>
 <div class="tile" style="background:#FFFFFF;color:#111111;border:1px solid #E5E7EB"><b>Wit</b><span>ruimte &middot; leegte</span><em>FFFFFF</em></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">13</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">13</span></div>
 
 Note: Laat studenten in hun groepje overleggen en een kleur kiezen; zorg dat binnen een groepje alle kleuren verschillend zijn. Schrijf of typ de keuzes meteen op, dan kun je straks gericht rondlopen. Wijs op de woorden onder de kleurnamen: dat zijn associaties, geen wetten — dezelfde kleur kan bij een ander merk of publiek iets anders oproepen. Vraag een paar studenten waarom ze hun kleur kozen; dat is al oefenen met onderbouwen.
 
@@ -276,7 +276,7 @@ Note: Laat studenten in hun groepje overleggen en een kleur kiezen; zorg dat bin
 <li class="fragment">Maak <strong>meer dan nodig</strong>: minstens 12 foto's, zodat je alle vijf de hoeken kunt raken (zie de volgende dia). Dan kun je straks echt kiezen.</li>
 <li class="fragment">Denk aan <strong>privacy</strong>: fotografeer geen mensen die dat niet willen &mdash; vraag het eerst of zoek een detail.</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">14</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">14</span></div>
 
 Note: Neem deze tips door voordat je de opdracht geeft, zodat de eisen bekend zijn voordat de groepjes naar buiten gaan. De belangrijkste twee: je kleur moet het onderwerp zijn (niet een toevallig detail) en variatie in grootte en licht maakt je moodboard straks sterker. Vertel er meteen bij dat je minstens 12 foto's maakt: dan houd je genoeg over om straks vijf sterke beelden te kiezen. Noem ook de privacy-afspraak expliciet: geen portretten van onbekenden zonder toestemming, en gebruik liever details of silhouetten. Kondig aan dat de volgende dia de eisen aan je foto's geeft.
 
@@ -305,7 +305,7 @@ Note: Neem deze tips door voordat je de opdracht geeft, zodat de eisen bekend zi
 </div>
 </div>
 <p class="small" style="margin-top:14px">Let op: vijf foto's van vijf verschillende auto's is nog steeds één hoek. Wissel onderwerp <em>&eacute;n</em> categorie af.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">15</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">15</span></div>
 
 Note: Dit is de diversiteitseis bij de foto-opdracht: vijf foto's, vijf verschillende categorieën. Leg uit waarom die regel er is: zonder deze eis levert een student vijf keer bijna hetzelfde beeld in (vijf auto's, vijf fietsen) en dan vertelt het moodboard niets over de breedte van de kleur. Laat studenten eerst zelf twee hoeken aanwijzen die ze lastig vinden; daar letten ze buiten extra op. Herhaal dat de regel geldt voor de vijf foto's die ze kiezen, niet voor alle foto's die ze maken: schieten mogen ze alles, als ze de hoeken maar raken.
 
@@ -342,7 +342,7 @@ Note: Dit is de diversiteitseis bij de foto-opdracht: vijf foto's, vijf verschil
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">16</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">16</span></div>
 
 Note: Dit is de kernopdracht. Start de timer (1 uur) op het moment dat de groepjes naar buiten gaan. Noem hardop de tijd waarop ze terug moeten zijn en herhaal de afspraak dat ze in de buurt van de school blijven. Loop zelf een ronde of wissel af met een collega, zodat je groepjes tegenkomt en kunt bijsturen: zie je vooral overzichtsfoto's, vraag dan om close-ups. Vraag onderweg welke van de vijf hoeken ze al hebben — dat maakt de eis concreet. Groepjes die snel klaar zijn, kun je aanmoedigen om hun kleur in verschillende lichtomstandigheden te zoeken.
 
@@ -365,7 +365,7 @@ Note: Dit is de kernopdracht. Start de timer (1 uur) op het moment dat de groepj
 <figcaption><b>Oranje</b> &mdash; warm, herfstig en energiek. Opvallend tussen groen en grijs.</figcaption>
 </figure>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">17</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">17</span></div>
 
 Note: Dit zijn voorbeelden van kleurenonderzoeken: per kleur zie je hoe verschillend dezelfde kleur eruit kan zien — van koud tot warm, van groot tot detail. Wijs op het geel: het valt meteen op tussen grijs en steen. Bij blauw zie je juist één tint in heel veel helderheden (monochromatisch). Vraag studenten welke collage het meest bij hun eigen kleur in de buurt komt. Gebruik de dia ook als opwarmer: welke kleur ontbreekt hier, en hoe zou die collage er dan uitzien?
 
@@ -391,7 +391,7 @@ Note: Dit zijn voorbeelden van kleurenonderzoeken: per kleur zie je hoe verschil
 <p>Je hebt je foto's nodig (minstens 12), het Figma-template uit de lesstof en de hex-code van jouw kleur.</p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">18</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">18</span></div>
 
 Note: Start dit deel pas als alle groepjes terug zijn. Laat studenten eerst hun foto's verzamelen (bijvoorbeeld in OneDrive of op de computer in de klas) voordat ze Figma openen. Loop rond en vraag bij stap 2 waarom ze een foto weglaten: dat is dezelfde vaardigheid als kleur kiezen en onderbouwen. Let erop dat de vijf gekozen foto's ook echt uit vijf verschillende hoeken komen (de 5-hoeken regel) — dat is meestal de plek waar het misgaat. Verwijs naar de voorbeelden op dia 10–12 als iemand niet weet hoe een moodboard eruit mag zien.
 
@@ -414,7 +414,7 @@ Note: Start dit deel pas als alle groepjes terug zijn. Laat studenten eerst hun 
 <h3>Maak de sfeer expliciet</h3>
 <p>Zet er <strong>drie sfeerwoorden</strong> of een korte quote bij &mdash; daarmee leg je je keuze uit.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">19</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">19</span></div>
 
 Note: Loop de stappen samen door terwijl de groepjes op hun scherm meekijken. Wijs op het detail dat studenten vaak vergeten: de kleurvlakken met hex-code en de sfeerwoorden. Die twee maken van een fotocollage een onderbouwd moodboard — precies wat de leerdoelen vragen. Hulp nodig? Kijk mee op het scherm: de meeste problemen zitten in het frame of in foto's die niet geüpload zijn.
 
@@ -432,7 +432,7 @@ Note: Loop de stappen samen door terwijl de groepjes op hun scherm meekijken. Wi
 <li class="fragment" style="color:#E4E4E4">Welke twee foto's versterken die sfeer het meest? Leg uit waarom.</li>
 <li class="fragment" style="color:#E4E4E4">Welke foto past er juist <em>niet</em> bij, en waarom niet?</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">20</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">20</span></div>
 
 Note: Dit is de onderbouwing bij de opdracht en tegelijk het bewijs voor de leerdoelen. Laat studenten eerst een paar minuten in stilte hun eigen antwoorden opschrijven en bespreek daarna in het groepje. Vraag door op vage antwoorden (‘het is gewoon mooi’): welke associatie, welk gevoel, welk beeld? Wijs erop dat antwoorden als ‘energiek’, ‘rustig’ of ‘duur’ pas bruikbaar zijn als je ook zegt waarom.
 
@@ -452,7 +452,7 @@ Note: Dit is de onderbouwing bij de opdracht en tegelijk het bewijs voor de leer
 <p>Dan bekijken we elkaars moodboards en bespreken we de keuzes.</p></div>
 </div>
 <p class="small" style="margin-top:24px">Tip: ook je reflectie-antwoorden van dia 20 horen bij je inleverwerk.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">21</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">21</span></div>
 
 Note: Herhaal de inleverafspraken en noem de exacte deadline van jouw klas (pas de tekst op de dia aan als die afwijkt). Let op de twee dingen die vaak misgaan: studenten leveren een Figma-link in in plaats van een export, of ze vergeten hun naam. Vertel dat de reflectie-antwoorden meetellen bij de beoordeling, zodat het geen losse opmerkingen blijven.
 
@@ -468,7 +468,7 @@ Note: Herhaal de inleverafspraken en noem de exacte deadline van jouw klas (pas 
 <li class="fragment" style="color:#E4E4E4">Welke kleur zag je ineens overal toen je er eenmaal op lette?</li>
 <li class="fragment" style="color:#E4E4E4">Wat neem je mee naar je volgende ontwerp?</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">22</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">22</span></div>
 
 Note: Sluit klassikaal af met deze drie vragen en laat een paar studenten kort antwoorden. Verwijs terug naar de leerdoelen: kleuren onderzoeken, combineren, kiezen en uitleggen. Maak de brug naar de volgende les: daar bekijken we elkaars moodboards en gebruiken we jullie kleuronderzoek bij het ontwerpen van vorm en typografie.
 
@@ -483,7 +483,7 @@ Note: Sluit klassikaal af met deze drie vragen en laat een paar studenten kort a
 <p class="kicker kicker--lime">Klaar?</p>
 <h1 class="title" style="font-size:62px;max-width:880px">Bedankt &mdash; en succes met je moodboard.</h1>
 <p class="body" style="margin-top:18px;color:#BDBDBD;max-width:660px">Vragen? Loop langs of stuur een bericht in Teams.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Kleurenleer</span><span class="num">23</span></div>
+<div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">23</span></div>
 </div>
 
 Note: Sluit af en blijf nog even beschikbaar voor vragen. Studenten die eerder klaar zijn met hun moodboard kunnen hun kleuronderzoek verdiepen: nog een reeks foto's maken, of een tweede kleur onderzoeken die goed bij hun eerste kleur past (denk aan de harmonieën van het kleurenwiel).
