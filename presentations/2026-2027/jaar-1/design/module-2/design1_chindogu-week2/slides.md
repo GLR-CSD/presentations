@@ -17,7 +17,7 @@ tags: ["Design1","Chindōgu","Design Thinking","Design cyclus","Crazy 8s","Analo
 <p class="kicker kicker--lime">Design &middot; Jaar 1 &middot; GLR Media Creative</p>
 <h1 class="title title--xl" style="color:#fff">Chindōgu &middot; week 2</h1>
 <p class="lede" style="color:#EDEDED;font-size:30px">Design cyclus en je eigen analoge Chindōgu</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">01</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">01</span></div>
 </div>
 
 Note: Welkom bij week 2. Laat de titel staan terwijl studenten binnenkomen. Vandaag leren studenten werken met de design cyclus en maken ze zelf een analoge Chindōgu. De les duurt 120 minuten met 10 minuten pauze.
@@ -31,7 +31,7 @@ Note: Welkom bij week 2. Laat de titel staan terwijl studenten binnenkomen. Vand
 <h1 class="title" style="font-size:56px;max-width:980px">Wat weet je nog van vorige week?</h1>
 <p class="lede" style="font-size:32px;color:#E4E4E4">
 <strong style="color:#A6E22E">Vertel het aan je buur.</strong><br>1. Wat is een Chindōgu?<br>2. Noem twee van de 10 regels.<br>3. Welk patroon heeft elke Chindōgu?</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">02</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">02</span></div>
 
 Note: Retrieval practice: laat studenten eerst zonder hulp ophalen wat ze vorige week leerden, dan pas bespreken. 1 minuut in tweetallen, daarna klassikaal. Antwoorden: een uitvinding die een probleem oplost en een nieuw probleem maakt; bijvoorbeeld regel 1 en regel 5; probleem, oplossing, nieuw probleem.
 
@@ -43,7 +43,7 @@ Note: Retrieval practice: laat studenten eerst zonder hulp ophalen wat ze vorige
 <figure class="col shotwrap" style="flex:1 1 50%"><div class="shot"><img src="assets/babykooi.jpg" alt="Zwart-wit foto van een baby in een metalen kooi die buiten aan het raam van een gebouw hangt"></div><figcaption>Babykooi: serieus bedoeld voor gebruik (regel 1).</figcaption></figure>
 <figure class="col shotwrap fragment" style="flex:1 1 50%"><div class="shot"><img src="assets/gieter.png" alt="Een lichtblauwe gieter waarvan de tuit aan de kant van de handgreep zit"></div><figcaption>Gieter: bewust onhandig, maar lost geen probleem op.</figcaption></figure>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">03</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">03</span></div>
 
 Note: Nabespreking van de twee non-voorbeelden uit de infographic. Vraag eerst wie wat gevonden heeft. Feiten voor jou: de babykooi was echt een gepatenteerd product (Emma Read, US-patent 1923), in de jaren dertig in Londen gebruikt: serieus bedoeld, dus regel 1 breekt. De gieter komt uit 'The Uncomfortable' van Katerina Kamprani: bewust onhandige voorwerpen. Het lost geen probleem op, en een Chindōgu begint altijd met een echt probleem. De kat-selfiestick bespreek je met de klas; er is geen vast antwoord. Bronnen: Wikipedia 'Baby cage'; Snopes; 99% Invisible 'Uncomfortable by Design'.
 
@@ -60,7 +60,7 @@ Note: Nabespreking van de twee non-voorbeelden uit de infographic. Vraag eerst w
 <p class="body">Je maakt een <strong>analoge Chindōgu</strong> van een bestaand voorwerp.</p></div></div>
 </div>
 <p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">04</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">04</span></div>
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: noemen (onthouden), toepassen en maken (creëren). Druk op de pijl omlaag voor succescriteria en projectdoelen.
 
@@ -77,7 +77,7 @@ Note: Lees de drie doelen voor, één per klik. Ze lopen op: noemen (onthouden),
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">Je Chindōgu heeft een <strong>probleem en een nieuw probleem</strong>.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">05</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">05</span></div>
 
 Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' is en kunnen zichzelf controleren. Lees ze kort voor of laat een student ze voorlezen.
 
@@ -95,7 +95,7 @@ Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' 
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">Je zet met <strong>minimale middelen</strong> een conceptdesign op om een idee zichtbaar te maken.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">06</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">06</span></div>
 
 Note: De vier projectdoelen uit de rubric. Vandaag werken we vooral aan Design Thinking en het zichtbaar maken van het idee met minimale middelen.
 
@@ -112,7 +112,7 @@ Note: De vier projectdoelen uit de rubric. Vandaag werken we vooral aan Design T
 <div class="card card--accent"><span class="k">10 min</span><h3>Feedback</h3><p>Laat je ontwerp zien</p></div>
 <div class="card"><span class="k">10 min</span><h3>Afsluiting</h3><p>Procesboek en exit</p></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">07</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">07</span></div>
 
 Note: Loop het programma kort langs. De tijden tellen op tot 120 minuten. De opdracht krijgt de meeste tijd.
 
@@ -130,7 +130,7 @@ Note: Loop het programma kort langs. De tijden tellen op tot 120 minuten. De opd
 <div class="callout fragment"><span class="dot"></span><div><h3>Alle ideeën mogen</h3><p>Hoe gekker, hoe beter. Beoordelen doe je later.</p></div></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">08</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">08</span></div>
 
 Note: Introduceer out of the box denken. Laat de studenten eerst kijken naar de bril en vraag welk probleem hier wordt opgelost. Een Chindōgu bedenken is precies dit: een onverwachte oplossing voor een gewoon probleem. Laat de twee blokken per klik verschijnen.
 
@@ -153,7 +153,7 @@ Note: Introduceer out of the box denken. Laat de studenten eerst kijken naar de 
 </div>
 </div>
 <p class="small" style="margin-top:18px">Je mag terug naar een eerdere stap. Dat is de bedoeling.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">09</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">09</span></div>
 
 Note: Loop de drie fases één per klik langs, met de zes stappen. De Engelse namen staan tussen haakjes omdat je ze in de praktijk tegenkomt. Benadruk dat de cyclus geen rechte lijn is: na testen ga je vaak terug naar bedenken of maken. De fases komen overeen met Understand, Explore en Materialize uit het Engelstalige schema (bron: oorspronkelijke pptx, Design Thinking 101). Het oorspronkelijke schema staat op de volgende slide.
 
@@ -165,7 +165,7 @@ Note: Loop de drie fases één per klik langs, met de zes stappen. De Engelse na
 <img src="assets/design-cyclus.png" alt="Schema van de design cyclus in zes gekleurde cirkels: Empathize, Define, Ideate, Prototype, Test en Implement, verdeeld over drie fases Understand, Explore en Materialize">
 <figcaption>Zo zie je de cyclus ook in andere bronnen.</figcaption>
 </figure>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">10</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">10</span></div>
 
 Note: Alleen tonen als studenten het Engelse schema willen zien of ergens anders tegenkomen. Je kunt deze slide overslaan.
 
@@ -201,7 +201,7 @@ Note: Alleen tonen als studenten het Engelse schema willen zien of ergens anders
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">11</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">11</span></div>
 
 Note: Uitgewerkt voorbeeld (I do): loop de helm-Chindōgu stap voor stap door de cyclus, per klik één stap. Dit is een voorbeeld van hoe het kan gaan, geen historische feiten over deze helm. Stel bij elke stap de vraag die op de vorige slide stond. Het nieuwe probleem komt pas bij stap 5 en 6 echt naar boven: daarom is testen zo belangrijk.
 
@@ -234,7 +234,7 @@ Note: Uitgewerkt voorbeeld (I do): loop de helm-Chindōgu stap voor stap door de
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">12</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">12</span></div>
 
 Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Individueel stemmen met handen. 3) Start de timer en laat studenten met een buur die iets anders koos hun redenering uitleggen. 4) Stem opnieuw en klik dan om het antwoord te laten oplichten. Antwoord B: Testen. Afleider C is een veelgemaakte fout: 'Realiseren' klinkt als 'het uitproberen', maar daar is het idee al klaar om echt te maken. Vraag door: wat doe je met wat je ziet? Je past je prototype aan en test opnieuw.
 
@@ -252,7 +252,7 @@ Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Indivi
 <div class="callout fragment"><span class="dot"></span><div><h3>Neem een bestaand voorwerp</h3><p>Pas het aan zodat het een probleem oplost en een nieuw probleem maakt.</p></div></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">13</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">13</span></div>
 
 Note: Verhelder het woord analoog: een voorwerp dat je kunt vastpakken, tegenover een digitale app (dat komt in week 4). Vraag: welke voorwerpen liggen in dit lokaal die je kunt aanpassen?
 
@@ -290,7 +290,7 @@ Note: Verhelder het woord analoog: een voorwerp dat je kunt vastpakken, tegenove
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">14</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">14</span></div>
 
 Note: Crazy 8s komt uit de Design Sprint-methode (Jake Knapp, Google Ventures): 8 ideeën in 8 minuten dwingt je voorbij het eerste idee, dat vaak het minst bijzonder is. Het is de concrete techniek voor 'out of the box'. Laat studenten schetsen of woorden gebruiken; tekenvaardigheid maakt niet uit. Start de timer pas als iedereen de A4 heeft gevouwen. Vraag aan het einde: wie koos een idee uit vak 5 of later?
 
@@ -327,7 +327,7 @@ Note: Crazy 8s komt uit de Design Sprint-methode (Jake Knapp, Google Ventures): 
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">15</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">15</span></div>
 
 Note: Studenten maken groepjes van twee en kiezen een bestaand voorwerp uit hun tas of het lokaal. De uitgebreide opdracht met stappenplan staat in de lesstof. Loop rond en vraag per stap: wie heeft dit probleem, en hoe weet je dat? Druk op de pijl omlaag voor een stappenplan.
 
@@ -355,7 +355,7 @@ Note: Studenten maken groepjes van twee en kiezen een bestaand voorwerp uit hun 
 <h3>Verbeteren</h3>
 <p>Pas aan en test opnieuw.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">16</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">16</span></div>
 
 Note: Dit stappenplan is een hulpmiddel naast de opdracht uit de lesstof. Het koppelt elke stap van de design cyclus aan wat studenten concreet doen. Laat het staan tijdens het werken of print het uit.
 
@@ -393,7 +393,7 @@ Note: Dit stappenplan is een hulpmiddel naast de opdracht uit de lesstof. Het ko
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">17</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">17</span></div>
 
 Note: Laat elk tweetal hun Chindōgu aan een ander groepje laten zien. Het kijkende groepje gebruikt de drie zinsstarters. Wissel na 5 minuten van rol. Dit is stap 5 (testen) van de cyclus. Laat tweetallen opschrijven wat ze willen aanpassen.
 
@@ -432,7 +432,7 @@ Note: Laat elk tweetal hun Chindōgu aan een ander groepje laten zien. Het kijke
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">18</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">18</span></div>
 
 Note: Het procesboek van deze week: foto van het Crazy 8s-blad en van het prototype, plus één zin over je keuze. Dit is het bewijs voor rubric-criterium 3. Laat de timer lopen en loop rond.
 
@@ -449,7 +449,7 @@ Note: Het procesboek van deze week: foto van het Crazy 8s-blad en van het protot
 <li class="fragment" style="color:#E4E4E4">Welk nieuw probleem maakt jouw Chindōgu, en wat doe je daar mee?</li>
 </ul>
 <p class="lede fragment" style="margin-top:22px;font-size:26px;color:#E4E4E4"><strong style="color:#A6E22E">Doel-check:</strong> duim omhoog, opzij of omlaag bij elk lesdoel.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">19</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">19</span></div>
 
 Note: Vraag 1 haalt kennis op, vraag 2 laat ze reflecteren op hun keuze (ook een projectdoel) en vraag 3 is een transfervraag naar hun eigen ontwerp. Laat studenten eerst zelf opschrijven (1 minuut), bijvoorbeeld op een post-it of in Teams, zodat jij kunt zien wie het nog niet snapt. Sluit af met de doel-check: duim omhoog, opzij of omlaag per lesdoel. Begin de volgende les met wat de meeste duimen omlaag kreeg.
 
@@ -466,6 +466,6 @@ Note: Vraag 1 haalt kennis op, vraag 2 laat ze reflecteren op hun keuze (ook een
 <li class="fragment" style="color:#E4E4E4">Een <strong>analoge</strong> Chindōgu kun je vastpakken.</li>
 </ul>
 <p class="lede" style="margin-top:28px;font-size:28px;color:#E4E4E4"><strong style="color:#A6E22E">Vervolgstap:</strong> rond je analoge Chindōgu af en bewaar je procesboek. Volgende week: het museumbezoek.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 2</span><span class="num">20</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">20</span></div>
 
 Note: Vat samen in drie kernpunten. Vertel kort wat er in week 3 gebeurt (museumbezoek) en geef praktische informatie. Sluit af met een compliment voor het ontwerp met het slimste nieuwe probleem.

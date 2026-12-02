@@ -17,7 +17,7 @@ tags: ["Design1","Chindōgu","Digitaal","Design cyclus","Eindopdracht"]
 <p class="kicker kicker--lime">Design &middot; Jaar 1 &middot; GLR Media Creative</p>
 <h1 class="title title--xl" style="color:#fff">Chindōgu &middot; week 4</h1>
 <p class="lede" style="color:#EDEDED;font-size:30px">Een digitale Chindōgu: een app of website die iets oplost en een nieuw probleem maakt</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">01</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">01</span></div>
 </div>
 
 Note: Welkom bij week 4. Laat de titel staan. Vandaag gaan we van analoog naar digitaal: dezelfde regels, nu op een scherm. Vanaf vandaag werken studenten aan hun eindopdracht. De les duurt 120 minuten met 10 minuten pauze.
@@ -31,7 +31,7 @@ Note: Welkom bij week 4. Laat de titel staan. Vandaag gaan we van analoog naar d
 <h1 class="title" style="font-size:56px;max-width:980px">Welk voorwerp in het museum was bijna een Chindōgu?</h1>
 <p class="lede" style="font-size:32px;color:#E4E4E4">
 Denk 30 seconden na.<br><strong style="color:#A6E22E">Vertel je buur: welke regel mist er nog?</strong></p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">02</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">02</span></div>
 
 Note: Transfer: laat studenten wat ze vorige week leerden toepassen op iets wat ze zelf zagen. Houd de vraag algemeen; studenten kiezen zelf een voorwerp uit het museum. Neem 2 of 3 antwoorden klassikaal en vraag steeds naar de regel. Dit activeert de 10 regels voor vandaag.
 
@@ -47,7 +47,7 @@ Note: Transfer: laat studenten wat ze vorige week leerden toepassen op iets wat 
 <div class="listrow fragment"><span class="n">3</span><div>
 <p class="body">Welk <strong>nieuw probleem</strong> maakt jouw analoge Chindōgu?</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">03</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">03</span></div>
 
 Note: Retrieval practice na de week van het museum (spaced repetition). Geef 1 minuut stil schrijven, dan 1 minuut vergelijken met de buur en dan klassikaal. Antwoorden voor vraag 2: begrijpen, verkennen, uitwerken (of Understand, Explore, Materialize).
 
@@ -64,7 +64,7 @@ Note: Retrieval practice na de week van het museum (spaced repetition). Geef 1 m
 <p class="body">Je maakt een <strong>conceptdesign</strong> van je eigen digitale Chindōgu.</p></div></div>
 </div>
 <p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">04</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">04</span></div>
 
 Note: Lees de drie doelen voor. Ze lopen op van uitleggen via analyseren naar ontwerpen. Druk op de pijl omlaag voor succescriteria en projectdoelen.
 
@@ -83,7 +83,7 @@ Note: Lees de drie doelen voor. Ze lopen op van uitleggen via analyseren naar on
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">Je <strong>proces</strong> is vastgelegd in je procesboek.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">05</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">05</span></div>
 
 Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' is en kunnen zichzelf controleren. Lees ze kort voor of laat een student ze voorlezen.
 
@@ -101,7 +101,7 @@ Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' 
 <div class="listrow fragment"><span class="n">&#10003;</span><div>
 <p class="body">Je zet met <strong>minimale middelen</strong> een conceptdesign op om een idee zichtbaar te maken.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">06</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">06</span></div>
 
 Note: De projectdoelen van het hele project. Vandaag werken ze aan Design Thinking, minimale middelen en het in beeld brengen van hun proces.
 
@@ -117,7 +117,7 @@ Note: De projectdoelen van het hele project. Vandaag werken ze aan Design Thinki
 <div class="card card--accent"><span class="k">65 min</span><h3>Werktijd</h3><p>Eindopdracht ontwerpen</p></div>
 <div class="card"><span class="k">10 min</span><h3>Afsluiting</h3><p>Procesboek en exit</p></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">07</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">07</span></div>
 
 Note: Loop het programma kort langs. De tijden tellen op tot 120 minuten. De werktijd voor de eindopdracht is het belangrijkste deel.
 
@@ -131,9 +131,9 @@ Note: Loop het programma kort langs. De tijden tellen op tot 120 minuten. De wer
 <div class="st new fragment"><span class="k">Nieuw probleem</span><p>Hij kostte $999 en kon niets anders.</p></div>
 </div>
 <p class="small fragment" style="margin-top:24px">Welke regel breekt dit? Regel 5: een Chindōgu is niet te koop.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">08</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">08</span></div>
 
-Note: Ik doe voor: I Am Rich was een iPhone-app uit augustus 2008 van Armin Heinrich. De app kostte $999,99 en toonde alleen een rode edelsteen. Volgens berichten kochten acht mensen hem voordat Apple hem uit de App Store haalde. De maker noemde het een grap en kunst. Daarmee is het een goed voorbeeld van het patroon en van regel 5. Bronnen: MacRumors, Wikipedia 'I Am Rich'. Niet alle bronnen noemen dezelfde verwijderdatum.
+Note: Ik doe voor (slide 8, voorbeeld I Am Rich). I Am Rich was een iPhone-app van de Duitse ontwikkelaar Armin Heinrich. Hij maakte hem als grap nadat hij iPhone-gebruikers had zien klagen over apps boven $0,99. De app werd op 5 augustus 2008 in de App Store gezet voor $999,99 (de hoogste prijs die Apple toestond), toonde alleen een gloeiende rode edelsteen en een mantra ('I am rich, I deserve it...') en deed verder niets. Acht mensen kochten hem, minstens één per ongeluk. Apple haalde de app binnen een dag zonder uitleg uit de App Store. Heinrich noemde het kunst. Koppel aan de drie stappen: probleem (laten zien dat je rijk bent), oplossing (rode edelsteen), nieuw probleem (duur en nutteloos). Regel 5 (niet te koop) breekt dit expliciet: Chindōgu worden niet verkocht, deze app wel. Let op: bronnen noemen verschillende verwijderdata (binnen 24 uur, 6 of 7 augustus). Zeg daarom 'binnen een dag' en noem geen exacte datum. Bronnen: Wikipedia 'I Am Rich', MacRumors.
 
 ---
 
@@ -145,7 +145,7 @@ Note: Ik doe voor: I Am Rich was een iPhone-app uit augustus 2008 van Armin Hein
 <div class="st new fragment"><span class="k">Nieuw probleem</span><p>De site is nutteloos en je verliest tijd.</p></div>
 </div>
 <p class="fragment" style="margin-top:24px"><a href="https://theuselessweb.com" target="_blank" rel="noopener">theuselessweb.com &rarr;</a></p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">09</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">09</span></div>
 
 Note: Wij doen samen: laat studenten eerst zelf een probleem en nieuw probleem noemen voordat je de drie stappen laat verschijnen. The Useless Web is een site van Tim Holman uit 2012: één knop stuurt je naar een willekeurige, bijzondere of nutteloze website. Open de link alleen als je vooraf hebt gecontroleerd dat de site in het schoolnetwerk laadt en dat de gekozen sites schoolgeschikt zijn; de sites zijn willekeurig. Bron: tholman.com.
 
@@ -162,7 +162,7 @@ Note: Wij doen samen: laat studenten eerst zelf een probleem en nieuw probleem n
 <p class="lede">Bespreek met je buur. Noem ook <strong>één regel</strong>.</p><p class="small" style="margin-top:14px">Druk op &darr; voor twee voorbeelden meer.</p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">10</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">10</span></div>
 
 Note: Jij-doet-het-zelf, in tweetallen. Mogelijk antwoord: het lost verveling op, maar het nieuwe probleem is dat je blijft klikken zonder dat het iets oplevert. Mogelijke regels: 6 (alleen grappig is niet genoeg) en 5 (is hij te koop of niet?). Het gaat om het patroon, niet om het juiste antwoord.
 
@@ -179,7 +179,7 @@ Note: Jij-doet-het-zelf, in tweetallen. Mogelijk antwoord: het lost verveling op
 <p class="lede">Noem één regel die je gebruikt.</p>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">11</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">11</span></div>
 
 Note: Een widget die een ruimte op je telefoon nabootst. Mogelijk antwoord: het geeft een gezellig gevoel, maar het neemt schermruimte in en je kunt er niets mee doen. Vraag studenten naar widgets die ze zelf gebruiken.
 
@@ -196,7 +196,7 @@ Note: Een widget die een ruimte op je telefoon nabootst. Mogelijk antwoord: het 
 <p class="lede">Noem één regel die je gebruikt.</p><div class="defbox fragment"><span class="k">Mogelijk antwoord</span><p>Nee: hij is echt bruikbaar (regel 1). Je telefoon heeft al een zaklamp.</p></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">12</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">12</span></div>
 
 Note: Een zaklamp-app lost een echt probleem op en is echt bruikbaar, dus geen goede Chindōgu. Gebruik dit als contrastvoorbeeld: een gewone nuttige app tegenover I Am Rich.
 
@@ -229,7 +229,7 @@ Note: Een zaklamp-app lost een echt probleem op en is echt bruikbaar, dus geen g
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">13</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">13</span></div>
 
 Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Individueel stemmen met handen. 3) Start de timer en laat studenten met een buur die iets anders koos hun redenering uitleggen. 4) Stem opnieuw en klik dan om het antwoord te laten oplichten. Antwoord B. A is een veelgemaakte fout: een idee alleen is niet genoeg (regel 2). C klopt niet: een Chindōgu is nooit te koop (regel 5). Koppel dit aan het projectdoel 'conceptdesign met minimale middelen'.
 
@@ -251,7 +251,7 @@ Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Indivi
 <div class="stp"><b>6. Realiseren <small style="font-weight:400;font-size:14px;color:var(--key-mute)">(Implement)</small></b><span>Maak het echt en test opnieuw.</span></div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">14</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">14</span></div>
 
 Note: Laat zien dat de design cyclus hetzelfde is als in week 2. Vandaag zitten studenten in Bedenken en Maken (gemarkeerd). Testen doen ze volgende week bij het pitchen en feedback geven. Per fase één klik.
 
@@ -288,7 +288,7 @@ Note: Laat zien dat de design cyclus hetzelfde is als in week 2. Vandaag zitten 
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">15</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">15</span></div>
 
 Note: Dit is de start van de uitvoering van de eindopdracht. De volledige opdracht en eventuele groepsindeling staan in de lesstof; vul 'Wie' en inleverinstructies aan zoals jij hebt afgesproken. Start de timer en loop rond. Vraag per student: welk probleem lost het op, welk nieuw probleem maakt het, welke regel breekt het niet? Druk op de pijl omlaag voor startroutes en de controlelijst.
 
@@ -307,7 +307,7 @@ Note: Dit is de start van de uitvoering van de eindopdracht. De volledige opdrac
 <h3>Doe Crazy 8s opnieuw</h3>
 <p>8 ideeën in 8 minuten, kies er 1.</p></div></div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">16</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">16</span></div>
 
 Note: Scaffolding voor studenten die vastlopen. Ze mogen een route kiezen of combineren. Wie meteen een idee heeft, hoeft dit niet te gebruiken.
 
@@ -322,7 +322,7 @@ Note: Scaffolding voor studenten die vastlopen. Ze mogen een route kiezen of com
 <li class="fragment">Eén idee is uitgewerkt tot een <strong>conceptdesign</strong>.</li>
 <li class="fragment">Je <strong>proces</strong> is vastgelegd (foto's, schetsen, notities).</li>
 </ul>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">17</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">17</span></div>
 
 Note: Zelfcontrole voor studenten, gekoppeld aan de rubric: probleem en nieuw probleem (Chindōgu), meerdere ideeën (Design Thinking), conceptdesign (minimale middelen) en proces (in beeld brengen). Vraag halverwege de les om hun werk langs de lijst te leggen.
 
@@ -361,7 +361,7 @@ Note: Zelfcontrole voor studenten, gekoppeld aan de rubric: probleem en nieuw pr
 </div>
 </div>
 </div>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">18</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">18</span></div>
 
 Note: Het procesboek van deze week. Studenten maken een foto van hun schetsen en conceptdesign en schrijven één zin. Dit is bewijs voor rubric-criterium 3 en bouwt op voor de pitch in week 5.
 
@@ -378,7 +378,7 @@ Note: Het procesboek van deze week. Studenten maken een foto van hun schetsen en
 <li class="fragment" style="color:#E4E4E4">Welke stap van de design cyclus ga je de volgende les uitvoeren?</li>
 </ul>
 <p class="lede fragment" style="margin-top:22px;font-size:26px;color:#E4E4E4"><strong style="color:#A6E22E">Doel-check:</strong> duim omhoog, opzij of omlaag bij elk lesdoel.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">19</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">19</span></div>
 
 Note: Vraag 2 controleert of het concept klopt, vraag 3 laat ze plannen. Laat studenten eerst zelf opschrijven (1 minuut), bijvoorbeeld op een post-it of in Teams, zodat jij kunt zien wie het nog niet snapt. Sluit af met de doel-check: duim omhoog, opzij of omlaag per lesdoel. Begin de volgende les met wat de meeste duimen omlaag kreeg.
 
@@ -395,6 +395,6 @@ Note: Vraag 2 controleert of het concept klopt, vraag 3 laat ze plannen. Laat st
 <li class="fragment" style="color:#E4E4E4">Je legt je <strong>proces</strong> vast, want daar word je op beoordeeld.</li>
 </ul>
 <p class="lede" style="margin-top:28px;font-size:28px;color:#E4E4E4"><strong style="color:#A6E22E">Vervolgstap:</strong> werk je conceptdesign verder uit. Volgende les maak je een pitch.</p>
-<div class="footer"><span>Grafisch Vormgeven &middot; Chindōgu week 4</span><span class="num">20</span></div>
+<div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">20</span></div>
 
 Note: Vat samen in drie kernpunten en benoem de vervolgstap. De pitch van week 5 gaat over dit ontwerp, dus wat ze nu maken, presenteren ze straks.
