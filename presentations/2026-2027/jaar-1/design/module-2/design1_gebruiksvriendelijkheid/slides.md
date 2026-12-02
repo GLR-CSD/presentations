@@ -70,7 +70,6 @@ Note: Dit zijn onze vaste afspraken. Houd ze kort. Voor het spel en de opdrachte
 <div class="listrow fragment"><span class="n">04</span><div>
 <p class="body">Je kunt <strong>Design Thinking</strong> toepassen om een interface te ontwerpen.</p></div></div>
 </div>
-<p class="small" style="margin-top:22px">Druk op &darr; voor de periodedoelen waar deze les aan bijdraagt.</p>
 <div class="footer"><span>Design1 &middot; Gebruiksvriendelijkheid</span><span class="num">04</span></div>
 
 Note: Lees de vier doelen voor, één per klik. Ze lopen op in niveau: uitleggen (begrijpen), herkennen (analyseren), beargumenteren (evalueren) en ontwerpen (creëren). Aan het eind van de les komen we hier terug: kunnen ze het nu? Wil je de periodedoelen laten zien, druk dan op de pijl naar beneden voor de verticale slide.
@@ -305,7 +304,6 @@ Note: Dit is feedback en retrieval practice tegelijk. Per klik verschijnt één 
 <p class="kicker">Challenge &middot; voorbeeld 1</p>
 <h2 class="title title--sm">Bedenk de meest gebruiksonvriendelijke volumeslider ooit</h2>
 <p class="lede">Eerst vier voorbeelden. Welk kenmerk breekt elke slider?</p>
-<p class="small" style="margin-top:18px">Druk op &darr; voor het volgende voorbeeld.</p>
 </div>
 <figure class="col shotwrap" style="flex:1 1 56%">
 <div class="shot"><img src="assets/slider-1.gif" alt="Animatie van een volumeslider met een klein paars bolletje op een dunne lijn naast een luidsprekericoon; het bolletje is lastig te pakken en springt over de lijn"></div>

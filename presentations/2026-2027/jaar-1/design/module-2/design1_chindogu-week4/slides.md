@@ -63,7 +63,6 @@ Note: Retrieval practice na de week van het museum (spaced repetition). Geef 1 m
 <div class="listrow fragment"><span class="n">03</span><div>
 <p class="body">Je maakt een <strong>conceptdesign</strong> van je eigen digitale Chindōgu.</p></div></div>
 </div>
-<p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
 <div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">04</span></div>
 
 Note: Lees de drie doelen voor. Ze lopen op van uitleggen via analyseren naar ontwerpen. Druk op de pijl omlaag voor succescriteria en projectdoelen.
@@ -159,12 +158,12 @@ Note: Wij doen samen: laat studenten eerst zelf een probleem en nieuw probleem n
 <div class="col" style="flex:1 1 52%">
 <p class="kicker">Jij bent aan de beurt</p>
 <h2 class="title title--sm">Wat is hier het probleem en het nieuwe probleem?</h2>
-<p class="lede">Bespreek met je buur. Noem ook <strong>één regel</strong>.</p><p class="small" style="margin-top:14px">Druk op &darr; voor twee voorbeelden meer.</p>
+<p class="lede">Bespreek met je buur. Noem ook <strong>één regel</strong>.</p>
 </div>
 </div>
 <div class="footer"><span>Design1 &middot; Chindōgu week 4</span><span class="num">10</span></div>
 
-Note: Jij-doet-het-zelf, in tweetallen. Mogelijk antwoord: het lost verveling op, maar het nieuwe probleem is dat je blijft klikken zonder dat het iets oplevert. Mogelijke regels: 6 (alleen grappig is niet genoeg) en 5 (is hij te koop of niet?). Het gaat om het patroon, niet om het juiste antwoord.
+Note: Jij-doet-het-zelf, in tweetallen. Mogelijk antwoord: het lost verveling op, maar het nieuwe probleem is dat je blijft klikken zonder dat het iets oplevert. Mogelijke regels: 6 (alleen grappig is niet genoeg) en 5 (is hij te koop of niet?). Het gaat om het patroon, niet om het juiste antwoord. Druk op de pijl omlaag voor nog twee voorbeelden.
 
 --
 

@@ -47,7 +47,6 @@ Note: Activeer voorkennis. Laat studenten voorbeelden noemen: een influencer, ee
 <div class="listrow fragment"><span class="n">03</span><div>
 <p class="body">Je oefent je pitch en geeft een ander <strong>feedback</strong>.</p></div></div>
 </div>
-<p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
 <div class="footer"><span>Design1 &middot; Chindōgu week 5</span><span class="num">03</span></div>
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen, opbouwen en oefenen met feedback. Druk op de pijl omlaag voor succescriteria en projectdoelen.

@@ -51,7 +51,6 @@ Note: Activeer voorkennis en nieuwsgierigheid. 30 seconden stil denken, 30 secon
 <div class="listrow fragment"><span class="n">03</span><div>
 <p class="body">Je kunt je mening onderbouwen met <strong>3 argumenten</strong> in een infographic.</p></div></div>
 </div>
-<p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
 <div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">03</span></div>
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen (begrijpen), beoordelen met regels (analyseren) en onderbouwen (evalueren). Druk op de pijl omlaag voor de succescriteria en de projectdoelen.
@@ -178,12 +177,11 @@ Note: Uitleg wat Chindōgu is. Het woord komt uit het Japans: 'vreemd gereedscha
 </div>
 <div class="col vcenter">
 <div class="defbox defbox--sm" style="margin-top:0"><span class="k">Kijkvraag</span><p>Noem <strong>één Chindōgu</strong> uit de video en het <strong>nieuwe probleem</strong> dat hij maakt.</p></div>
-<p class="small" style="margin-top:16px">Ondertiteling: CC &rarr; Nederlands.<br>Werkt de video niet? <a href="https://www.youtube.com/watch?v=i_r6uZBQulo">Open op YouTube</a></p>
 </div>
 </div>
 <div class="footer"><span>Design1 &middot; Chindōgu week 1</span><span class="num">10</span></div>
 
-Note: Video 'The Complex Contradictions of Chindogu' (Today I Found Out, ongeveer 9 minuten, Engels). Zet ondertiteling aan. Geef de kijkvraag vooraf en laat studenten na afloop met hun buur antwoorden. Kort op tijd? Laat alleen de eerste 3 minuten zien.
+Note: Video 'The Complex Contradictions of Chindogu' (Today I Found Out, ongeveer 9 minuten, Engels). Zet de ondertiteling (CC) op Nederlands. Werkt de video niet? Open https://www.youtube.com/watch?v=i_r6uZBQulo. Geef de kijkvraag vooraf en laat studenten na afloop met hun buur antwoorden. Kort op tijd? Laat alleen de eerste 3 minuten zien.
 
 ---
 

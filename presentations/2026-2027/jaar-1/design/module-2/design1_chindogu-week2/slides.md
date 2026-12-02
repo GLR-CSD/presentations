@@ -59,7 +59,6 @@ Note: Nabespreking van de twee non-voorbeelden uit de infographic. Vraag eerst w
 <div class="listrow fragment"><span class="n">03</span><div>
 <p class="body">Je maakt een <strong>analoge Chindōgu</strong> van een bestaand voorwerp.</p></div></div>
 </div>
-<p class="small" style="margin-top:22px">Druk op &darr; voor succescriteria en projectdoelen.</p>
 <div class="footer"><span>Design1 &middot; Chindōgu week 2</span><span class="num">04</span></div>
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: noemen (onthouden), toepassen en maken (creëren). Druk op de pijl omlaag voor succescriteria en projectdoelen.
