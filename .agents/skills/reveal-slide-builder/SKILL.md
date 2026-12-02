@@ -48,6 +48,9 @@ Gebruik de templates in `templates/` (`slides.md` en `index.html`) als startpunt
   `<!-- frontmatter` en `-->` met de verplichte velden `title`, `cohort`,
   `leerjaar`, `module`, `periode`, `auteur` en `tags`.
 - Geen losse HTML voor opmaak; gebruik de GLR-utilities (zie hieronder).
+- Geen opmerkingen of bedieningsinstructies voor de docent op de slide zelf
+  (zoals "Druk op ↓ voor meer", "Werkt de video niet? Open op YouTube" of
+  "Zet CC op Nederlands"). Die horen in de sprekersnotities (`Note:`).
 - Splits nooit een concept over meerdere niveaus tegelijk; maximaal één concept
   of programmeerconstructie per slide.
 
@@ -204,3 +207,4 @@ aangeleverd via `shared/`; je hoeft per presentatie niets extra te installeren.
 - [ ] Contrast en tekstgrootte voldoen aan WCAG 2.1 AA.
 - [ ] Alle inhoudelijke beelden hebben beschrijvende `alt`-tekst.
 - [ ] Sprekersnotities (`<aside class="notes">`) toegevoegd waar zinvol.
+- [ ] Geen docent-opmerkingen (pijl-omlaag, video-fallback, CC-tip) op de slides; alleen in `Note:`.

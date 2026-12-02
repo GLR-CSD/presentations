@@ -145,7 +145,6 @@ Note: Antwoorden: blauw = PayPal, rood = Netflix, groen = Spotify, magenta = Lyf
 
 <p class="kicker">Samenvattend filmpje</p>
 <h2 class="title title--sm">Kleurenleer in het kort</h2>
-<p class="lede">Zet de ondertiteling (CC) op <strong>Dutch</strong> voor Nederlandse tekst.</p>
 <div class="row" style="margin-top:22px;align-items:stretch">
 <div class="embed col">
 <iframe src="https://www.youtube.com/embed/_2LLXnUdUIc?start=97&amp;rel=0"
@@ -155,12 +154,11 @@ referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="col" style="flex:0 0 300px">
 <figure><img src="assets/image3.jpeg" alt="Still uit de video over kleurenleer"></figure>
-<p style="margin-top:14px"><a href="https://www.youtube.com/watch?v=_2LLXnUdUIc&amp;t=97s" target="_blank" rel="noopener">Bekijk op YouTube &rarr;</a></p>
 </div>
 </div>
 <div class="footer"><span>Design1 &middot; Kleurenleer</span><span class="num">08</span></div>
 
-Note: Samenvattend filmpje over kleurenleer (GCFLearnFree — "Beginning Graphic Design: Color"). Zet CC op "Dutch" voor Nederlandse ondertiteling. Start op 1:37 (eigen startpunt uit de originele presentatie). Vraag na het kijken: welke functies van kleur kwamen langs?
+Note: Samenvattend filmpje over kleurenleer (GCFLearnFree — "Beginning Graphic Design: Color"). Zet CC op "Dutch" voor Nederlandse ondertiteling. Start op 1:37 (eigen startpunt uit de originele presentatie). Werkt de video niet? Open https://www.youtube.com/watch?v=_2LLXnUdUIc&t=97s. Vraag na het kijken: welke functies van kleur kwamen langs?
 
 ---
 

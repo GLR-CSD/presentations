@@ -137,13 +137,12 @@ Note: Gagné 3 — voorkennis activeren. Een minuut overleggen met je buur, daar
       <span class="k">Kijkvraag</span>
       <p>Noem <strong>twee manieren</strong> waarop typografie de lezer stuurt.</p>
     </div>
-    <p class="small" style="margin-top:16px">Ondertiteling: CC → Nederlands.<br>Werkt de video niet? <a href="https://www.youtube.com/watch?v=sByzHoiYFX0">Open op YouTube</a></p>
   </div>
 </div>
 
 <div class="footer"><span>Design1 · Typografie</span><span class="num">08</span></div>
 
-Note: Samenvattend filmpje over typografie. Zet CC op "Dutch" voor Nederlandse ondertiteling. Geef de kijkvraag vóór je start. Na afloop 2 à 3 antwoorden ophalen. Kern: bij typografie gaat het niet alleen om een lettertype dat er mooi uitziet en in je ontwerp past, maar om de juiste snaar raken: een boodschap overbrengen, een emotie versterken of sfeer creëren. Typografie verandert hoe mensen een tekst lezen en kan een actie benadrukken, bijvoorbeeld door verschillende lettertypes of groottes voor koppen en tussenkoppen.
+Note: Samenvattend filmpje over typografie. Zet CC op "Dutch" voor Nederlandse ondertiteling. Werkt de video niet? Open https://www.youtube.com/watch?v=sByzHoiYFX0. Geef de kijkvraag vóór je start. Na afloop 2 à 3 antwoorden ophalen. Kern: bij typografie gaat het niet alleen om een lettertype dat er mooi uitziet en in je ontwerp past, maar om de juiste snaar raken: een boodschap overbrengen, een emotie versterken of sfeer creëren. Typografie verandert hoe mensen een tekst lezen en kan een actie benadrukken, bijvoorbeeld door verschillende lettertypes of groottes voor koppen en tussenkoppen.
 
 ---
 
