@@ -244,6 +244,27 @@ erDiagram
 
 Note: 1-op-1 naslag voor groepen die hun ERD als tekst in Git willen beheren; wijzigingen na de pitch zijn dan zichtbaar in de diff en GitHub rendert het automatisch. Loop met de regel-focus door: diagramtype, tabel users, tabel items met FK, de relatie. Laat teams zelf reservations toevoegen met item_id FK en user_id FK (id PK, start_date, end_date, status) plus de relaties users ||--o{ reservations en items ||--o{ reservations: een goede check of ze het patroon snappen. Notatie: || is precies één, o{ is nul of meer, |{ is één of meer.
 
+--
+
+<p class="kicker">Verdieping · het resultaat van de Mermaid-code</p>
+
+## Dit diagram tekent GitHub automatisch uit de code op de vorige slide
+
+<svg viewBox="0 0 880 240" width="100%" style="max-height:290px;margin-top:14px" role="img" aria-label="Gerenderd ERD: tabel users (id PK, name, email) met een-op-veel relatie offers naar tabel items (id PK, user_id FK, title, photo_url)." font-family="Atkinson Hyperlegible Next, sans-serif">
+<title>Gerenderd Mermaid-ERD users en items</title>
+<g><rect x="20" y="30" width="270" height="142" fill="#F0F2F4" stroke="#111111" stroke-width="2"/><rect x="20" y="30" width="270" height="40" fill="#8FE507" stroke="#111111" stroke-width="2"/><text x="155" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#111111">users</text>
+<g font-size="19" fill="#444444"><text x="34" y="96">int</text><text x="100" y="96" fill="#111111">id</text><text x="276" y="96" text-anchor="end" font-weight="700" fill="#111111">PK</text><text x="34" y="130">string</text><text x="100" y="130" fill="#111111">name</text><text x="34" y="164">string</text><text x="100" y="164" fill="#111111">email</text></g></g>
+<g><rect x="560" y="30" width="300" height="176" fill="#F0F2F4" stroke="#111111" stroke-width="2"/><rect x="560" y="30" width="300" height="40" fill="#8FE507" stroke="#111111" stroke-width="2"/><text x="710" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#111111">items</text>
+<g font-size="19" fill="#444444"><text x="574" y="96">int</text><text x="640" y="96" fill="#111111">id</text><text x="846" y="96" text-anchor="end" font-weight="700" fill="#111111">PK</text><text x="574" y="130">int</text><text x="640" y="130" fill="#111111">user_id</text><text x="846" y="130" text-anchor="end" font-weight="700" fill="#111111">FK</text><text x="574" y="164">string</text><text x="640" y="164" fill="#111111">title</text><text x="574" y="198">string</text><text x="640" y="198" fill="#111111">photo_url</text></g></g>
+<g class="fragment" stroke="#111111" stroke-width="3" fill="none"><path d="M290 90 L518 90"/><path d="M300 76 L300 104"/><path d="M308 76 L308 104"/><path d="M560 90 L534 72"/><path d="M560 90 L534 108"/><circle cx="522" cy="90" r="7" fill="#FFFFFF"/><text x="425" y="76" text-anchor="middle" font-size="19" font-weight="700" fill="#111111" stroke="none">offers</text></g>
+</svg>
+
+<div class="callout"><span class="dot"></span><div><h3>Pas de code aan, en het diagram verandert mee</h3><p>Twee streepjes bij <code>users</code> = precies één. De drie pootjes bij <code>items</code> = nul of meer.</p></div></div>
+
+<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">08</span></div>
+
+Note: Visuele render van de Mermaid-code van de vorige slide; in GitHub verschijnt dit vanzelf in technisch-ontwerp.md. Dit is een nagetekende weergave, geen live render. Onthul de relatie met één klik en laat studenten de code terugvinden: users en items als blokken, de regel users ||--o{ items als lijn met label offers. Vraag: waar zie je dat een user nul of meer items kan hebben? (De drie pootjes bij items.) Waar staat de foreign key? (user_id in items, aan de veel-kant.)
+
 ---
 
 <!-- .slide: class="dark" data-background-color="#111111" -->
@@ -266,7 +287,7 @@ Note: 1-op-1 naslag voor groepen die hun ERD als tekst in Git willen beheren; wi
   </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">08</span></div>
+<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">09</span></div>
 
 Note: Zet deze slide op het reguliere pauzemoment van het lesrooster; er staan bewust geen vaste lesminuten op. Kijk voor de pauze op het bord welke teams nog niet zijn ingeschreven en loop daar na de pauze als eerste langs.
 
@@ -302,7 +323,7 @@ Note: Zet deze slide op het reguliere pauzemoment van het lesrooster; er staan b
   <p>Eerst nog een Voorwaardelijke Go afronden? Pas binnen 15 minuten het afgesproken punt aan in <code>/docs/</code>, laat het kort zien aan de opdrachtgever en maak daarna pas jullie bouw-branches aan.</p>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">09</span></div>
+<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">10</span></div>
 
 Note: 1-op-1 instructieslide voor teams met een Go; geen klassikale uitleg. Twee branches zodat een team van 3 tot 4 studenten direct parallel werkt in plaats van achter één laptop mee te kijken (B1-K1-W3). Laat de teams afspreken wie welk spoor pakt en dat beide sporen via een eigen Pull Request op main komen. Snelle teams: volledige MySQL-database met testdata werkend in een eerste Pull Request. Pijl omlaag: SQL-voorbeeld.
 
@@ -345,7 +366,7 @@ VALUES (1, 'Ladder 3 meter'),
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">10</span></div>
+<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">11</span></div>
 
 Note: Veelvoorkomende fouten in MySQL en DBngin: tabellen in de verkeerde volgorde aanmaken of vullen (foreign key-fout), een kolomnaam in de FOREIGN KEY die niet exact overeenkomt met de kolom, of een seed-rij die verwijst naar een user_id die nog niet bestaat. Gebruik geen gereserveerde woorden als kolomnaam: daarom start_date en end_date in reservations. Laat teams na het importeren controleren met SELECT * FROM items. De tabel reservations maken ze zelf, naar hetzelfde patroon: item_id en user_id elk met een FOREIGN KEY, plus start_date, end_date en status.
 
@@ -364,6 +385,6 @@ Note: Veelvoorkomende fouten in MySQL en DBngin: tabellen in de verkeerde volgor
 
 <p class="small" style="margin-top:14px"><strong>Volgende les:</strong> het goedgekeurde ontwerp omzetten naar GitHub Issues en een backlog.</p>
 
-<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">11</span></div>
+<div class="footer"><span>Beroeps 2 · Validatie &amp; pitch</span><span class="num">12</span></div>
 
 Note: Eindronde langs de tafels. Noteer met een foto of lijstje de groepen die nog op het bord stonden of een No-Go hadden, zodat zij volgende les als eersten pitchen. Laat ieder teamlid de reflectiezin hardop zeggen aan tafel; dat is de transfer naar de volgende pitch en naar de backlog-les, waarin het bevroren ontwerp wordt opgeknipt in issues.
