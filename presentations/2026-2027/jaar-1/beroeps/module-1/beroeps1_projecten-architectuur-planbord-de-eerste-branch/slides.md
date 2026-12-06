@@ -70,7 +70,7 @@ Gagné 3 · Voorkennis activeren (06–08 min). Haal de kennis uit INTERFACE1 (:
 Note:
 Gagné 4a · Inhoud presenteren (08–10 min). Leg uit dat Windows hoofdletterongevoelig is, maar een Linux-webserver niet. Over Ons.HTML geeft online direct een 404-fout.
 
---
+---
 
 <p class="kicker">Nieuwe stof · Assertion-Evidence (2/4)</p>
 
@@ -98,7 +98,7 @@ Gagné 4a · Inhoud presenteren (08–10 min). Leg uit dat Windows hoofdletteron
 Note:
 Gagné 4b · Inhoud presenteren (10–12 min). De terminal staat hier op volle breedte zodat de boomstructuur goed leesbaar is. Wijs op de strikte scheiding in de map css/ en leg kort uit wat .gitignore doet (systeembestanden van macOS/Windows negeren).
 
---
+---
 
 <p class="kicker">Nieuwe stof · Assertion-Evidence (3/4)</p>
 
@@ -122,7 +122,7 @@ Gagné 4b · Inhoud presenteren (10–12 min). De terminal staat hier op volle b
 Note:
 Gagné 4c · Inhoud presenteren (12–14 min). Leg uit dat iedereen dankzij global.css dezelfde header, footer en kleurvariabelen heeft, zonder elkaars paginacode te raken.
 
---
+---
 
 <p class="kicker">Nieuwe stof · Assertion-Evidence (4/4)</p>
 
@@ -167,7 +167,7 @@ Gagné 4d · Inhoud presenteren (14–16 min). Benadruk de gouden regel: na de g
 Note:
 Gagné 5a · Leerbegeleiding bieden (16–18 min). Loop met de pijltjes door blok 1-8 (:root in global.css) en blok 10-15 (hoe je de variabele aanroept in je eigen CSS-bestand).
 
---
+---
 
 <p class="kicker">Worked example · Stap 2 van 2</p>
 
@@ -223,7 +223,7 @@ Gagné 5b · Leerbegeleiding bieden (18–20 min). Vraag de klas waarom de volgo
 Note:
 Gagné 6a · Prestatie uitlokken (20–32 min). Start de timer van 12 minuten. Loop rond en controleer of elk teamlid een eigen pagina heeft en het planbord op Doing staat.
 
---
+---
 
 <p class="kicker">Zelfstandig toepassen · Deel 2 (P3-K1)</p>
 

@@ -67,7 +67,7 @@ Note: Retrieval practice na de week van het museum (spaced repetition). Geef 1 m
 
 Note: Lees de drie doelen voor. Ze lopen op van uitleggen via analyseren naar ontwerpen. Druk op de pijl omlaag voor succescriteria en projectdoelen.
 
---
+---
 
 <p class="kicker">Succescriteria</p>
 <h2 class="title title--sm">Zo weet je dat het gelukt is</h2>
@@ -86,7 +86,7 @@ Note: Lees de drie doelen voor. Ze lopen op van uitleggen via analyseren naar on
 
 Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' is en kunnen zichzelf controleren. Lees ze kort voor of laat een student ze voorlezen.
 
---
+---
 
 <p class="kicker">Projectdoelen</p>
 <h2 class="title title--sm">Hier werk je dit project naartoe</h2>
@@ -165,7 +165,7 @@ Note: Wij doen samen: laat studenten eerst zelf een probleem en nieuw probleem n
 
 Note: Jij-doet-het-zelf, in tweetallen. Mogelijk antwoord: het lost verveling op, maar het nieuwe probleem is dat je blijft klikken zonder dat het iets oplevert. Mogelijke regels: 6 (alleen grappig is niet genoeg) en 5 (is hij te koop of niet?). Het gaat om het patroon, niet om het juiste antwoord. Druk op de pijl omlaag voor nog twee voorbeelden.
 
---
+---
 
 <div class="row">
 <figure class="col shotwrap" style="flex:1 1 42%">
@@ -182,7 +182,7 @@ Note: Jij-doet-het-zelf, in tweetallen. Mogelijk antwoord: het lost verveling op
 
 Note: Een widget die een ruimte op je telefoon nabootst. Mogelijk antwoord: het geeft een gezellig gevoel, maar het neemt schermruimte in en je kunt er niets mee doen. Vraag studenten naar widgets die ze zelf gebruiken.
 
---
+---
 
 <div class="row">
 <figure class="col shotwrap" style="flex:1 1 36%">
@@ -293,7 +293,7 @@ Note: Dit is de start van de uitvoering van de eindopdracht. De volledige opdrac
 
 --
 
-<p class="kicker">Geen idee? Kies een startroute</p>
+<p class="kicker">Optioneel · Geen idee? Kies een startroute</p>
 <h2 class="title title--sm">Er zijn drie manieren om te beginnen</h2>
 <div class="rows" style="margin-top:22px">
 <div class="listrow fragment"><span class="n">A</span><div>
@@ -310,7 +310,7 @@ Note: Dit is de start van de uitvoering van de eindopdracht. De volledige opdrac
 
 Note: Scaffolding voor studenten die vastlopen. Ze mogen een route kiezen of combineren. Wie meteen een idee heeft, hoeft dit niet te gebruiken.
 
---
+---
 
 <p class="kicker">Controlelijst</p>
 <h2 class="title title--sm">Hier moet je eindopdracht aan voldoen</h2>

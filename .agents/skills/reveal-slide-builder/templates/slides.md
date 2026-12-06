@@ -70,11 +70,11 @@ Note: Loop stap voor stap door de code met de pijltjes (line-highlighting).
 
 --
 
-<p class="kicker">Verdieping</p>
+<p class="kicker">Verdieping · optioneel</p>
 
 ## Verdieping (verticale slide)
 
-Verticale slides (`--`) gebruik je voor uitwerkingen en verdieping binnen hetzelfde thema.
+Alleen voor optionele verdieping; verplichte stof hoort op de hoofdlijn (`---`).
 
 <div class="footer"><span>Vak · Onderwerp</span><span class="num">05</span></div>
 

@@ -51,7 +51,7 @@ Note: Activeer voorkennis. Laat studenten voorbeelden noemen: een influencer, ee
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen, opbouwen en oefenen met feedback. Druk op de pijl omlaag voor succescriteria en projectdoelen.
 
---
+---
 
 <p class="kicker">Succescriteria</p>
 <h2 class="title title--sm">Zo weet je dat het gelukt is</h2>
@@ -68,7 +68,7 @@ Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen, opbouwen
 
 Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' is en kunnen zichzelf controleren. Lees ze kort voor of laat een student ze voorlezen.
 
---
+---
 
 <p class="kicker">Projectdoelen</p>
 <h2 class="title title--sm">Hier werk je dit project naartoe</h2>
@@ -204,7 +204,7 @@ Note: Worked example: pitch zelf in één minuut de deurketting-Chindōgu, of la
 
 Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Individueel stemmen met handen. 3) Start de timer en laat studenten met een buur die iets anders koos hun redenering uitleggen. 4) Stem opnieuw en klik dan om het antwoord te laten oplichten. Antwoord B: begroeting, naam en een probleem dat de luisteraar herkent. A is redelijk (begroeting, naam, product), maar zonder probleem voor de klant. C is onzeker. Vraag studenten wat B beter maakt dan A. Je kunt 'Sam' vervangen door je eigen naam.
 
---
+---
 
 <p class="kicker">Overtuigend presenteren</p>
 <h2 class="title title--sm">Zo klink je overtuigend</h2>
@@ -217,7 +217,7 @@ Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Indivi
 
 Note: Drie korte tips, passend bij de rubric (de pitch sluit aan op de klant en wekt interesse en vertrouwen). Laat studenten één tip kiezen waar ze aan willen werken en opschrijven.
 
---
+---
 
 <p class="kicker">Beoordeling</p>
 <h2 class="title title--sm">Hier let de docent op bij je pitch</h2>

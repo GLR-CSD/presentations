@@ -74,7 +74,7 @@ Note: Dit zijn onze vaste afspraken. Houd ze kort. Voor het spel en de opdrachte
 
 Note: Lees de vier doelen voor, één per klik. Ze lopen op in niveau: uitleggen (begrijpen), herkennen (analyseren), beargumenteren (evalueren) en ontwerpen (creëren). Aan het eind van de les komen we hier terug: kunnen ze het nu? Wil je de periodedoelen laten zien, druk dan op de pijl naar beneden voor de verticale slide.
 
---
+---
 
 <p class="kicker">Periodedoelen</p>
 <h2 class="title title--sm">Hier werk je deze periode naartoe</h2>
@@ -314,7 +314,7 @@ Note: Dit is feedback en retrieval practice tegelijk. Per klik verschijnt één 
 
 Note: Introduceer de challenge en laat meteen het eerste voorbeeld afspelen. Stel steeds dezelfde vraag: welk kenmerk breekt deze slider? Mogelijk antwoord: het bolletje is heel klein en springt, dus je kunt het volume niet gericht instellen (toegankelijkheid en efficiëntie). Kijk de animatie vooraf even zelf na, zodat je weet wat je laat zien. Ga met de pijl omlaag door de drie andere voorbeelden.
 
---
+---
 
 <p class="kicker">Challenge &middot; voorbeeld 2</p>
 <h2 class="title title--sm">Welk kenmerk breekt deze slider?</h2>
@@ -326,7 +326,7 @@ Note: Introduceer de challenge en laat meteen het eerste voorbeeld afspelen. Ste
 
 Note: Laat studenten eerst zelf een kenmerk noemen en klik daarna pas verder. Mogelijk antwoord: het kader draait en beweegt en het getal springt, dus je kunt het volume niet voorspellen of gericht instellen (efficiëntie en consistentie). Vraag: wat zou er veranderen als het kader gewoon stil bleef staan?
 
---
+---
 
 <p class="kicker">Challenge &middot; voorbeeld 3</p>
 <h2 class="title title--sm">Welk kenmerk breekt deze slider?</h2>
@@ -338,7 +338,7 @@ Note: Laat studenten eerst zelf een kenmerk noemen en klik daarna pas verder. Mo
 
 Note: Hier is het volume gekoppeld aan een spel met een steen en een bezem. Mogelijk antwoord: voor één simpele actie heb je veel handelingen nodig (efficiëntie) en het is niet duidelijk hoe je de bediening gebruikt (navigatie). Vraag studenten of dit ergens in het echt voorkomt: instellingen die je alleen na een lang pad bereikt.
 
---
+---
 
 <p class="kicker">Challenge &middot; voorbeeld 4</p>
 <h2 class="title title--sm">Welk kenmerk breekt deze slider?</h2>
@@ -468,7 +468,7 @@ Note: Design Thinking betekent denken als een ontwerper. Het is een creatieve ma
 
 Note: Loop de vijf stappen langs, één per klik. Koppel elke stap aan de les van vandaag: bij het spel zag je wat er misgaat als je de gebruiker vergeet (empathie), de volumeslider-concepten waren een vorm van ideeën genereren, en het pitchen aan je buur was al een eerste test. Benadruk dat het geen rechte lijn is: na het testen ga je vaak terug naar eerdere stappen. Druk op de pijl omlaag voor een voorbeeld van prototypen.
 
---
+---
 
 <p class="kicker">Prototypen</p>
 <h2 class="title title--sm">Een prototype begint klein: van schets tot wireframe</h2>
@@ -567,7 +567,7 @@ Note: Maak een interface voor slechtziende gebruikers: denk aan voorbeelden van 
 
 Note: Studenten maken groepjes van twee en ontwerpen samen de startpagina van een muziekplayer-app voor slechtziende gebruikers. Ze passen de vijf stappen van Design Thinking toe, in volgorde, zoals op de slide. De opdracht met een template staat in de lesstof. Loop rond en vraag per stap: wie is je gebruiker precies, en hoe weet je dat? Plan de feedbackronde ongeveer 5 minuten voor het einde van de les. Druk op de pijl omlaag voor de feedbackregels.
 
---
+---
 
 <div class="row">
 <div class="col" style="flex:1 1 58%">

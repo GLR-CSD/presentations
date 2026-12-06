@@ -42,8 +42,13 @@ Gebruik de templates in `templates/` (`slides.md` en `index.html`) als startpunt
 
 ## Vaste syntaxregels
 
-- Slides scheiden met `---` (horizontaal, voor hoofdthema's) en `--`
-  (verticaal, voor verdiepingen, uitwerkingen en codevoorbeelden).
+- Slides scheiden met `---` (horizontaal) en `--` (verticaal).
+- Alles wat elke leerling moet zien staat op de hoofdlijn (`---`, →). Gebruik
+  `--` (↓) alleen voor inhoud die je mag overslaan: optionele verdieping, extra
+  hulp voor wie vastloopt of een bronvermelding. De kicker van zo'n sub-slide
+  begint met `Verdieping ·` of `Optioneel ·`. Onder `--` horen dus nooit:
+  lesdoelen/succescriteria, opdrachtstappen, check-antwoorden of stap 2 van een
+  worked example.
 - Elke `slides.md` opent met een frontmatter-blok tussen de HTML-comment-markers
   `<!-- frontmatter` en `-->` met de verplichte velden `title`, `cohort`,
   `leerjaar`, `module`, `periode`, `auteur` en `tags`.

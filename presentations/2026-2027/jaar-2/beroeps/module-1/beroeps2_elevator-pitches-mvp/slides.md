@@ -118,7 +118,7 @@ Note: Design Thinking is onze routekaart: Empathize (begrijp de gebruiker), Defi
 
 Note: Werkvorm, ongeveer 3 minuten — start de timer. Laat elk team naar het bord kijken en fouten opsommen. Vraag: wat valt je op, en wat zou jij anders doen? Inventariseer klassikaal; de antwoorden staan op de volgende slide (pijltje omlaag).
 
---
+---
 
 <p class="kicker">Opwarmer · Antwoorden</p>
 

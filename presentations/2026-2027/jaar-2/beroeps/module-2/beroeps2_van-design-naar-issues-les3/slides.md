@@ -152,7 +152,7 @@ Note: Hier komt het woord Golf voor het eerst terug: een golf is een groep issue
 
 Note: Antwoord op de brugvraag: nee, Sam hoeft niet te wachten. Noor en Sam bouwen elk een hele feature, met scherm, PHP en tabel; dat is verticaal werken, niet per laag. Hun features raken elkaar op één punt: Sams keuzelijst met spullen roept getItems() aan, en getItems() hoort bij Noors #6. Spreek daarom af waar ze elkaar raken: functienaam, wat hij teruggeeft en in welk bestand. Zet de afspraak in de beschrijving van beide issues of in TEAM.md. Volgende slide (pijl omlaag): hoe dat er in PHP uitziet. Tijd: 12:00–14:30.
 
---
+---
 
 <p class="kicker">Blok D · Hoe ziet dat er in code uit?</p>
 
@@ -262,7 +262,7 @@ Note: Regel 3 voorkomt de meeste merge-conflicten: kijk bij het verdelen welke b
 
 Note: Doe dit eventueel live voor in een voorbeeldproject. Voeg de velden Grootte en Golf toe via het plusje in de tabelkop (type: Single select; Grootte met S, M, L; Golf met Fundament, 1, 2). Maak een tweede view met Group by Assignees en noem hem Per persoon. Dit is een nagebouwd en vereenvoudigd voorbeeld; de echte interface is in het Engels, daarom staan Group by en Assignees ook zo op de slide. Je ziet meteen: wie heeft te veel, wie niets, wie wacht? Tijd: 22:00–25:00.
 
---
+---
 
 <p class="kicker">Blok E · GitHub Projects · Het bord</p>
 
@@ -327,7 +327,7 @@ Note: Jullie bord heeft de kolommen Backlog, Ready, In progress, Review en Done.
 
 Note: Start de timer: teams van 3 wijzen binnen 5 minuten aan wie welk issue pakt, met de vier regels uit de pills. De bespreking volgt op de volgende slide (pijl omlaag) met twee minuten voor 2 teams die hun verdeling laten zien. Tijd: 27:00–32:00.
 
---
+---
 
 <p class="kicker">Check-in · Een mogelijke verdeling</p>
 

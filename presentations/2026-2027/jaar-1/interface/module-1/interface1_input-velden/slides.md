@@ -127,7 +127,7 @@ Note: Gagné 4: inhoud. Loop met de pijltjes door de code. Stap 1: het form-elem
 
 Note: In het eerste voorbeeld had de form-tag geen attributen, maar in de praktijk heb je ze wel nodig. Onthul de vier kaarten één voor één. Action: de webshop-analogie, je wilt na het opslaan van je adres naar de betaalpagina, niet op dezelfde pagina blijven. Method: zo meteen in een demo. Autocomplete: het lijstje met eerder ingevulde waarden dat je browser toont; dat werkt via het name-attribuut. Novalidate: handig tijdens het testen; het werkt zonder waarde, net als required.
 
---
+---
 
 <p class="kicker">5.1 · method</p>
 
@@ -188,7 +188,7 @@ Note: Live demo. Klik eerst links op Verstuur: de adresbalk wordt ?orderId=1234&
 
 Note: De input-tag is een van de eerste tags waarmee je in HTML interactiviteit kon maken, en is in de loop der jaren flink uitgebreid. Drie attributen gebruik je bijna altijd. Name: herinner aan de demo met GET, orderId en clientId in de URL zijn precies de name-attributen. Type: komt terug in 5.3 met een hele rij voorbeelden. Value: we gebruiken value straks in JavaScript, in opdracht 5.C.
 
---
+---
 
 <p class="kicker">5.1 · De input-tag</p>
 
@@ -323,7 +323,7 @@ Note: Herkenbaar voorbeeld: je moet de algemene voorwaarden accepteren en precie
 
 Note: Gagné 6: oefening. AI is bij deze opdracht niet toegestaan: het gaat erom dat je de tags zelf leert typen en herkennen. Loop kort met de pijltjes door de code: het formulier met method get, het label met het veld, de verstuurknop. Laat studenten eerst deze vijf stappen doen voordat ze aan de uitbreiding beginnen (volgende slide, pijltje omlaag).
 
---
+---
 
 <p class="kicker">5.2 · Opdracht 5.A · Test na elke stap · <span class="pill pill--ai">AI niet toegestaan</span></p>
 
@@ -407,7 +407,7 @@ regels typen.</textarea>
 
 Note: Tot nu toe ging het over de input-tag. Twee andere tags zijn ook belangrijk in formulieren; dit is de eerste. Let op: textarea heeft, anders dan input, wél een sluit-tag. Wat tussen de tags staat is de begintekst. Live: typ in het vak, met enter krijg je een nieuwe regel. Dat kan in een gewoon input-veld niet.
 
---
+---
 
 <p class="kicker">5.4 · Speciale invoervelden</p>
 
@@ -623,7 +623,7 @@ document.querySelector("input").addEventListener("keyup", event => {
 
 Note: Er gebeurt hier veel tegelijk; we ontleden het stap voor stap (pijltje omlaag voor de uitsplitsing). Laat studenten dit eerst overnemen en in de console kijken: bij elke toets die ze loslaten in het invoerveld verschijnt er een event-object. Laat ze er één openklappen: wat zien ze allemaal?
 
---
+---
 
 <p class="kicker">5.5 · Opdracht 5.C · Stap 3 ontleed</p>
 
@@ -728,7 +728,7 @@ Note: Stap voor stap met de pijltjes. Regel 6: de eventListener uit stap 3. Rege
 
 --
 
-<p class="kicker">5.5 · Opdracht 5.C · Korte versie</p>
+<p class="kicker">Verdieping · 5.5 · Opdracht 5.C · Korte versie</p>
 
 ## Zonder variabelen doet de code precies hetzelfde
 

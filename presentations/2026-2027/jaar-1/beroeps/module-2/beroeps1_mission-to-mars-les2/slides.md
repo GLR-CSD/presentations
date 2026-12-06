@@ -162,7 +162,7 @@ Note: Laat de klas eerst zelf de zes W-vragen noemen voordat je ze laat verschij
 
 Note: Ook hier eerst vragen: waar staan de vier letters voor? Laat daarna per klik de betekenis verschijnen. Benadruk: de Musts bouw je eerst. Zonder die onderdelen werkt de site niet, hoe mooi de rest ook is. Druk op de pijl omlaag voor een korte check.
 
---
+---
 
 <div class="row">
 <div class="col" style="flex:1 1 70%">

@@ -390,7 +390,7 @@ Note: Een lichte versie van INVEST, het bekende Agile-acroniem. Houd het bij dez
 
 Note: Start de timer (4 minuten werken). Loop rond en let op studenten die in lagen knippen ("database maken"). Gebruik daarna ongeveer 1 minuut: vraag 2 of 3 tweetallen hun lijst voor te lezen. Het antwoord staat op de volgende slide (pijl omlaag). Tijd: 42:30–47:30.
 
---
+---
 
 <p class="kicker">Check-in · Uitwerking</p>
 
