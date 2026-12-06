@@ -55,7 +55,7 @@ Note: Activeer voorkennis en nieuwsgierigheid. 30 seconden stil denken, 30 secon
 
 Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen (begrijpen), beoordelen met regels (analyseren) en onderbouwen (evalueren). Druk op de pijl omlaag voor de succescriteria en de projectdoelen.
 
---
+---
 
 <p class="kicker">Succescriteria</p>
 <h2 class="title title--sm">Zo weet je dat het gelukt is</h2>
@@ -72,7 +72,7 @@ Note: Lees de drie doelen voor, één per klik. Ze lopen op: uitleggen (begrijpe
 
 Note: Succescriteria maken het doel concreet: studenten weten vooraf wat 'goed' is en kunnen zichzelf controleren. Lees ze kort voor of laat een student ze voorlezen.
 
---
+---
 
 <p class="kicker">Projectdoelen</p>
 <h2 class="title title--sm">Hier werk je dit project naartoe</h2>
@@ -123,7 +123,7 @@ Note: Loop het programma kort langs. De tijden zijn richtlijnen en tellen op tot
 
 Note: Laat het hele project in één blik zien: 6 weken. Vandaag is week 1. Week 3 is het museumbezoek. In week 6 leveren de studenten op en presenteren ze. Druk op de pijl omlaag voor de beoordeling.
 
---
+---
 
 <p class="kicker">Beoordeling</p>
 <h2 class="title title--sm">Je wordt beoordeeld op vier dingen</h2>
@@ -340,7 +340,7 @@ Note: Peer Instruction in vier stappen. 1) Stil nadenken, 30 seconden. 2) Indivi
 
 Note: Dit is de zelfstandige fase (jij doet): studenten beoordelen de drie plaatjes die nog niet zijn besproken. Geef geen antwoorden voordat ze klaar zijn; de nabespreking volgt volgende week. Start de timer en loop rond. Vraag per tweetal: welke regel gebruik je en waarom? Wie snel klaar is, zoekt een vierde plaatje. Druk op de pijl omlaag voor de plaatjes, een voorbeeld en de succescriteria.
 
---
+---
 
 <p class="kicker">Plaatjes &middot; beoordeel deze drie</p>
 <h2 class="title title--sm">Welke zijn goede Chindōgu?</h2>
@@ -353,7 +353,7 @@ Note: Dit is de zelfstandige fase (jij doet): studenten beoordelen de drie plaat
 
 Note: De drie plaatjes die studenten beoordelen. Ze staan ook in de lesstof. Achtergrond voor jou (niet voor de studenten, deze bespreek je volgende week): de babykooi was een echt gepatenteerd product (Emma Read, US-patent uit 1923) dat in de jaren dertig in Londen werd gebruikt; de gieter komt uit 'The Uncomfortable' van Katerina Kamprani, bewust onhandige voorwerpen die geen probleem oplossen.
 
---
+---
 
 <div class="row">
 <figure class="col shotwrap" style="flex:1 1 30%">
@@ -370,7 +370,7 @@ Note: De drie plaatjes die studenten beoordelen. Ze staan ook in de lesstof. Ach
 
 Note: Voorbeeld van een infographic (Engelstalig). Het gaat om de opbouw: titel, korte blokken, beeld, conclusie. Hun infographic laat vooral hun argumenten bij de 3 plaatjes zien.
 
---
+---
 
 <p class="kicker">Succescriteria</p>
 <h2 class="title title--sm">Zo weet je dat het gelukt is</h2>

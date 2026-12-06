@@ -160,7 +160,7 @@ Geblokkeerd door: #… (optioneel) · Grootte: S / M / L
 
 Note: Loop met de pijltjes door de vier delen: eerst de kop (GitHub leest dit; tussen de twee streepjes-regels), dan de story met bron en ontwerp, dan de acceptatiecriteria, tot slot afhankelijkheden en grootte. Eén template betekent dat iedereen issues op dezelfde manier schrijft. Dit is wat ze in werkblok 2A in hun repo zetten. De volgende twee slides (pijl omlaag) horen bij dit onderdeel: wat betekent "Gegeven, als, dan" en waar zet je het bestand? Tijd: 11:00–13:30.
 
---
+---
 
 <p class="kicker">Blok C · Acceptatiecriteria</p>
 
@@ -190,7 +190,7 @@ Note: Loop met de pijltjes door de vier delen: eerst de kop (GitHub leest dit; t
 
 Note: Veel studenten schrijven criteria als "het werkt". Met Gegeven-Als-Dan dwing je jezelf een concrete situatie, een handeling en een resultaat te benoemen. Onthul de drie kaarten één voor één. Laat een student een eigen voorbeeld bedenken bij Buurtbieb: bijvoorbeeld inloggen met een fout wachtwoord (Gegeven: ik ben op de inlogpagina. Als: ik vul een fout wachtwoord in. Dan: zie ik een foutmelding). Tijd: 13:30–15:30.
 
---
+---
 
 <p class="kicker">Blok C · Waar zet je het?</p>
 
@@ -270,7 +270,7 @@ Note: Laat eerst de linkerkant zien en vraag wat er mist. Onthul dan de rechterk
 
 Note: Denk-deel-herstem: stel de vraag, geef 1 minuut stilte, 1 minuut overleg met de buurman, 1 minuut klassikaal. De titel is bewust een vraag, zodat het antwoord niet vooraf verklapt wordt. Het antwoord staat op de volgende slide (pijl omlaag). Tijd: 20:00–23:00.
 
---
+---
 
 <p class="kicker">Check-in · Antwoord</p>
 
