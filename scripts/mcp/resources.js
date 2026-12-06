@@ -62,6 +62,7 @@ export function registerResources(server, ws) {
       `- Redundantie: meer dan ${REDUNDANCY_WORDS} woorden leestekst op een slide → verplaats uitleg naar de docentnotitie.`,
       `- Signalering: codeblok vanaf ${CODE_MIN_LINES} regels → stapsgewijze regel-focus.`,
       '- Assertion-Evidence: slidetitel is een stelling, geen onderwerp-label.',
+      '- Sub-slides: verticaal (`--`) alleen voor optionele verdieping; verplichte inhoud staat op de hoofdlijn (`---`).',
       '- Ritme: ongeveer elke 5 inhoudsslides één actieve verwerkingsopdracht of check (Peer Instruction elke 10-15 minuten).',
       ...(skill.length ? ['', '---', '', ...skill] : []),
     ].join('\n'));

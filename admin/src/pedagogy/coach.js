@@ -334,5 +334,14 @@ export function analyzeSlide(slide, selection = null) {
   if (tt) {
     tips.push({ id: 'ae-title', principle: 'Assertion-Evidence', title: 'Titel als stelling?', text: tt.text, actions: [] });
   }
+
+  // 5. Sub-slide alleen voor optionele verdieping
+  if (slide.kind === 'vertical' && !/class="kicker">\s*(Verdieping|Optioneel)\b/i.test(body)) {
+    tips.push({
+      id: 'vertical-optional', principle: 'Slide-structuur', title: 'Sub-slide met verplichte inhoud?',
+      text: 'Verticale slides (↓) worden makkelijk overgeslagen. Is dit verplichte stof, maak er dan een gewone slide van. Is het optioneel, laat de kicker beginnen met "Verdieping ·" of "Optioneel ·".',
+      actions: [],
+    });
+  }
   return tips;
 }

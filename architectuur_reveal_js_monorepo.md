@@ -100,7 +100,7 @@ De agent skill dwingt de volgende regels af tijdens de generatie:
 1. **Didactische ordening:** Toepassen van de Taxonomie van Bloom (starten met doelen, opdelen in conceptuele brokken, eindigen met reflectie/actieve opdrachten).
 2. **Slide Architectuur:**
    * Horizontale slide-overgangen (`---`) voor hoofdthema's.
-   * Verticale slide-overgangen (`--`) voor verdiepingen, uitwerkingen en codevoorbeelden.
+   * Verticale slide-overgangen (`--`) alleen voor optionele verdieping (overslaanbaar); verplichte inhoud staat op de hoofdlijn.
 3. **Styling & CSS Selectors:** Direct toepassen van GLR utilities (bijv. `.highlight`, `.glr-card`, `.terminal-window`) in de Markdown-annotaties.
 4. **Code-optimalisatie:** Automatische toevoeging van Reveal.js line-highlighting tokens (zoals `[1-3|5|7-9]`) bij codefragmenten om cognitieve overbelasting te voorkomen.
 
@@ -112,7 +112,7 @@ De agent skill dwingt de volgende regels af tijdens de generatie:
 Transformeer bronmateriaal uit `input/` naar een didactisch valide, toegankelijke en consistente `slides.md` binnen de repository.
 
 ## Vaste Syntax Regels
-- Slides scheiden met `---` (horizontaal) en `--` (verticaal).
+- Slides scheiden met `---` (horizontaal) en `--` (verticaal, alleen voor optionele verdieping).
 - Elke presentatie opent met een YAML-frontmatter met verplichte velden (titel, cohort, leerjaar, module, periode, tags; module 1–4, periode volgt eruit: module 1–2 = periode 1, 3–4 = periode 2).
 - Lessen bevatten verplicht:
   1. Slide 2: Leerdoelen (geformuleerd als "Aan het einde van deze les kun je...").

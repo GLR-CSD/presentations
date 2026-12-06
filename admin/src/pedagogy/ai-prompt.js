@@ -31,7 +31,7 @@ export function formatRules() {
     '   auteur: "Naam"',
     '   tags: ["Vak", "Onderwerp"]',
     '   -->',
-    '2. Slides worden gescheiden door een regel `---` met een LEGE regel ervoor en erna. Sub-slides (verticaal) gebruiken `--` op dezelfde manier. Gebruik `---` nooit ergens anders (ook niet in code).',
+    '2. Slides worden gescheiden door een regel `---` met een LEGE regel ervoor en erna. Sub-slides (verticaal) gebruiken `--` op dezelfde manier, maar alleen voor optionele verdieping (kicker begint met `Verdieping ·` of `Optioneel ·`); verplichte inhoud staat op de hoofdlijn met `---`. Gebruik `---` nooit ergens anders (ook niet in code).',
     '3. Optionele slide-attributen staan op de eerste regel van een slide: `<!-- .slide: class="bleed dark" data-background-color="#111111" -->`.',
     '4. Docentnotities staan onderaan de slide na een lege regel, beginnend met een regel `Note:` en daarna de tekst. Elke slide krijgt een korte, praktische notitie.',
     '5. Gebruik Markdown voor koppen (`## Titel`) en gewone alinea\'s; gebruik de HTML-componenten hieronder voor al het andere.',
