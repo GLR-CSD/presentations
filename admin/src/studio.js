@@ -43,6 +43,8 @@ import { parseOAuthHash, isOAuthMessage, loginUrl, loadStudioConfig, checkOAuthH
 
 const SHARED_BASE = '../shared/';
 const TOKEN_KEY = 'glr-gh-token';
+// Niet-geheime markering voor het portaal (zelfde origin): toon bewerkknoppen alleen aan ingelogde docenten.
+const TEACHER_FLAG_KEY = 'glr-teacher';
 
 function toast(message, isError = false) {
   const el = document.createElement('div');
@@ -1130,6 +1132,14 @@ export class Studio {
     try { localStorage.removeItem(TOKEN_KEY); } catch { /* noop */ }
   }
 
+  /** Zet of wist de docent-markering waarmee het portaal de bewerkknoppen toont. */
+  setTeacherFlag(on) {
+    try {
+      if (on) localStorage.setItem(TEACHER_FLAG_KEY, '1');
+      else localStorage.removeItem(TEACHER_FLAG_KEY);
+    } catch { /* noop */ }
+  }
+
   markSaved() {
     this.savedMarkdown = this.state.deck ? this.deckMarkdown() : null;
     if (this.state.deck) this.state.deck.slides.forEach((s) => { s.dirty = false; });
@@ -1450,11 +1460,13 @@ export class Studio {
       try {
         const repo = await gh.validateToken(token);
         this.auth = { mode: 'github', token, repo: repo.full_name };
+        this.setTeacherFlag(repo.permissions?.push !== false);
         this.authGate.hide();
         this.renderAccountMenu();
         this.setStatus(`Verbonden met GitHub (${repo.full_name}).`);
         return;
       } catch (err) {
+        this.setTeacherFlag(false);
         this.authGate.setLoading(false);
         this.authGate.setError(`Opgeslagen token ongeldig of geen toegang: ${err.message}. Voer een nieuw token in.`);
         this.authGate.show();
@@ -1482,6 +1494,7 @@ export class Studio {
   /** Gedeeld succespad voor PAT- en OAuth-login. */
   completeLogin(token, repo) {
     this.auth = { mode: 'github', token, repo: repo.full_name };
+    this.setTeacherFlag(repo.permissions?.push !== false);
     this.authGate.hide();
     this.renderAccountMenu();
     this.setStatus(`Verbonden met GitHub (${repo.full_name}).`);
@@ -1539,6 +1552,7 @@ export class Studio {
 
   logout() {
     this.clearToken();
+    this.setTeacherFlag(false);
     this.auth = { mode: 'none', token: '', repo: '' };
     this.authGate.setToken('');
     this.authGate.reset();
