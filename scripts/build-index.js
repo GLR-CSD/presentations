@@ -7,8 +7,8 @@
  * leerjaar, periode en tags komen uit de YAML-frontmatter van `slides.md`,
  * anders uit de <title> van index.html, anders uit de mapnaam.
  *
- * Presentaties worden gegroepeerd in een opvouwbare directory-tree
- * (cohort / jaar / vak / presentatie) met zoekfunctie en uitvouwbediening.
+ * Presentaties worden gegroepeerd in platte secties (leerjaar › vak) met
+ * zoekfunctie, filters en een mobielvriendelijke, compacte kop.
  *
  * Gebruik:  npm run build:index
  */
@@ -168,122 +168,154 @@ function collect(dir, found) {
   }
 }
 
-/** Bouwt een geneste boom (mappen + presentaties) uit de relatieve paden. */
-function buildTree(items) {
-  const rootNode = { type: 'folder', segment: '', label: '', children: [] };
+// --- Groepering: leerjaar/spoor › vak › les ----------------------------------
+const TRACK_LABELS = { 'jaar-1': 'Jaar 1', 'jaar-2': 'Jaar 2', orientatieklas: 'Oriëntatieklas', vmbo: 'VMBO' };
+const TRACK_ORDER = Object.keys(TRACK_LABELS);
+const VAK_LABELS = { 'keuzevak-mvi-k09': 'Keuzevak MVI', csd: 'CSD', 'minor-immersive-design': 'Minor Immersive Design' };
+const COHORT_RE = /^\d{4}\s*[–-]\s*\d{4}$/;
+
+/** Haalt cohort, spoor (`jaar-1`) en vakmap uit `cohort/spoor/vak/module-n/deck`. */
+function pathParts(item) {
+  const seg = item.path.split('/');
+  const cohort = COHORT_RE.test(seg[0]) ? seg[0] : '';
+  const rest = cohort ? seg.slice(1) : seg;
+  const structured = rest.length >= 3;
+  return { cohortSeg: cohort, track: structured ? rest[0] : '', vakFolder: structured ? rest[1] : '' };
+}
+
+const trackLabel = (track) => (track ? (TRACK_LABELS[track] || prettifySegment(track)) : 'Overig');
+const vakLabel = (folder) => (folder ? (VAK_LABELS[folder] || prettifySegment(folder)) : '');
+
+function trackRank(track) {
+  const i = TRACK_ORDER.indexOf(track);
+  return i === -1 ? TRACK_ORDER.length : i;
+}
+
+/** Groepeert lessen in gesorteerde spoor- en vakgroepen. */
+function groupItems(items) {
+  const tracks = new Map();
   for (const item of items) {
-    const segments = item.path.split('/');
-    let node = rootNode;
-    for (let i = 0; i < segments.length - 1; i += 1) {
-      const segment = segments[i];
-      let child = node.children.find((c) => c.type === 'folder' && c.segment === segment);
-      if (!child) {
-        child = { type: 'folder', segment, label: prettifySegment(segment), children: [] };
-        node.children.push(child);
-      }
-      node = child;
-    }
-    node.children.push({ type: 'presentation', item });
+    if (!tracks.has(item.track)) tracks.set(item.track, new Map());
+    const vaks = tracks.get(item.track);
+    if (!vaks.has(item.vakFolder)) vaks.set(item.vakFolder, []);
+    vaks.get(item.vakFolder).push(item);
   }
-  sortTree(rootNode);
-  return rootNode;
+  const byModuleThenName = (a, b) => (Number(a.module) || 99) - (Number(b.module) || 99)
+    || a.name.localeCompare(b.name, 'nl', { numeric: true });
+  return [...tracks.entries()]
+    .sort(([a], [b]) => trackRank(a) - trackRank(b) || trackLabel(a).localeCompare(trackLabel(b), 'nl'))
+    .map(([track, vaks]) => ({
+      track,
+      label: trackLabel(track),
+      vaks: [...vaks.entries()]
+        .sort(([a], [b]) => vakLabel(a).localeCompare(vakLabel(b), 'nl'))
+        .map(([folder, list]) => ({ label: vakLabel(folder), items: list.sort(byModuleThenName) })),
+    }));
 }
-
-function nodeLabel(node) {
-  return node.type === 'folder' ? node.label : node.item.name;
-}
-
-/** Sorteert mappen eerst, daarna presentaties; beide alfabetisch (nl). */
-function sortTree(node) {
-  node.children.sort((a, b) => {
-    if (a.type !== b.type) return a.type === 'folder' ? -1 : 1;
-    return nodeLabel(a).localeCompare(nodeLabel(b), 'nl', { numeric: true });
-  });
-  for (const child of node.children) {
-    if (child.type === 'folder') sortTree(child);
-  }
-}
-
-function countLeaves(node) {
-  if (node.type === 'presentation') return 1;
-  return node.children.reduce((sum, child) => sum + countLeaves(child), 0);
-}
-
-function countFolders(node) {
-  let total = 0;
-  for (const child of node.children) {
-    if (child.type === 'folder') total += 1 + countFolders(child);
-  }
-  return total;
-}
-
-const FOLDER_ICON = '<svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h3.6l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
-const CHEVRON = '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 
 function renderLeaf(item) {
-  const meta = [item.cohort, item.leerjaar && `leerjaar ${item.leerjaar}`, item.periode && `periode ${item.periode}`, item.module && `module ${item.module}`, item.auteur]
+  const metaParts = [item.module && `Module ${item.module}`, item.periode && `Periode ${item.periode}`]
     .filter(Boolean)
     .map((part) => `<span class="meta-item">${escapeHtml(part)}</span>`)
     .join('');
   const tags = item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('');
   const search = [item.name, item.path, item.cohort, item.auteur, item.leerjaar, item.periode, item.module && `module ${item.module}`, ...item.tags]
     .filter(Boolean).join(' ').toLowerCase();
-  const metaBlock = meta || tags ? `\n            <div class="meta">${meta}${tags}</div>` : '';
+  const metaBlock = metaParts || tags ? `\n            <div class="meta">${metaParts}${tags}</div>` : '';
+
   let pdfLink = '';
   if (item.hasPdf) {
-    const href = pdfUrl(item.path);
     if (item.pdfStatus === 'missing') {
-      pdfLink = '\n            <span class="pdf-pending" title="De PDF wordt nog gegenereerd">PDF volgt</span>';
+      pdfLink = '<span class="pdf-note" title="De PDF wordt nog gegenereerd">PDF volgt</span>';
     } else {
-      const badge = item.pdfStatus === 'outdated'
-        ? '<span class="pdf-badge" title="Deze PDF is van een eerdere versie; de nieuwe wordt gegenereerd.">oude versie — wordt bijgewerkt</span>'
+      const note = item.pdfStatus === 'outdated'
+        ? '<span class="pdf-note" title="Deze PDF is van een eerdere versie; de nieuwe wordt gegenereerd.">oude versie</span>'
         : '';
-      pdfLink = `\n            <a class="btn btn-secondary" href="${href}" download>PDF</a>${badge}`;
+      pdfLink = `<a class="btn" href="${pdfUrl(item.path)}" download>PDF</a>${note}`;
     }
   }
-  const editLink = item.mdFile
-    ? `\n            <a class="btn btn-secondary" href="./admin/?deck=${encodeURIComponent(`presentations/${item.path}/${item.mdFile}`)}">Bewerken</a>`
+  const editHref = item.mdFile
+    ? `./admin/?deck=${encodeURIComponent(`presentations/${item.path}/${item.mdFile}`)}`
     : '';
+  const menu = editHref
+    ? `<details class="more teacher-only"><summary aria-label="Meer acties voor ${escapeHtml(item.name)}"><span aria-hidden="true">⋯</span></summary><div class="more-pop"><a href="${editHref}">Bewerken in Studio</a></div></details>`
+    : '';
+  const links = pdfLink || menu ? `\n          <div class="links">${pdfLink}${menu}</div>` : '';
+
   return `
-        <div class="leaf" data-search="${escapeHtml(search)}" data-module="${escapeHtml(item.module)}" data-periode="${escapeHtml(item.periode)}" data-vak="${escapeHtml(item.vak)}">
+        <li class="leaf" data-search="${escapeHtml(search)}" data-module="${escapeHtml(item.module)}" data-periode="${escapeHtml(item.periode)}" data-vak="${escapeHtml(item.vak)}" data-jaar="${escapeHtml(item.track)}" data-cohort="${escapeHtml(item.cohortSeg)}">
           <div class="leaf-main">
-            <span class="leaf-title" data-title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>${metaBlock}
-          </div>
-          <div class="links">
-            <a class="btn" href="${item.href}" target="_blank" rel="noopener noreferrer">Presentatie</a>${editLink}${pdfLink}
-          </div>
-        </div>`;
+            <a class="leaf-link" href="${item.href}" target="_blank" rel="noopener noreferrer"><span class="leaf-title" data-title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span></a>${metaBlock}
+          </div>${links}
+        </li>`;
 }
 
-function renderNode(node) {
-  if (node.type === 'presentation') return renderLeaf(node.item);
-  const children = node.children.map((child) => renderNode(child)).join('\n');
-  return `
-      <details class="node" open>
-        <summary class="folder-summary">
-          ${CHEVRON}
-          ${FOLDER_ICON}
-          <span class="folder-label">${escapeHtml(node.label)}</span>
-          <span class="folder-count">${countLeaves(node)}</span>
-        </summary>
-        <div class="children">
-${children}
-        </div>
-      </details>`;
+function renderGroups(groups) {
+  return groups.map((g) => {
+    const vaks = g.vaks.map((v) => `
+      <div class="vak-group">${v.label ? `
+        <h3 class="vak-h">${escapeHtml(v.label)} <span class="count">${v.items.length}</span></h3>` : ''}
+        <ul class="cards">${v.items.map(renderLeaf).join('')}
+        </ul>
+      </div>`).join('');
+    const total = g.vaks.reduce((sum, v) => sum + v.items.length, 0);
+    return `
+    <section class="track" data-track="${escapeHtml(g.track)}">
+      <h2 class="track-h">${escapeHtml(g.label)} <span class="count">${total}</span></h2>${vaks}
+    </section>`;
+  }).join('\n');
 }
 
-// Client-side: live zoeken/filteren, highlights, uitvouwen/inklappen.
+// Client-side: live zoeken, filters (selects + leerjaar-chips), actieve filter-chips,
+// filterpaneel op mobiel en het ⋯-menu per kaart.
 const clientJs = `
 (function () {
-  var tree = document.getElementById('tree');
-  if (!tree) return;
-  var input = document.getElementById('q');
-  var clearBtn = document.getElementById('clear');
-  var stats = document.getElementById('stats');
+  var main = document.getElementById('tree');
+  if (!main) return;
+  function $(id) { return document.getElementById(id); }
+  function qsa(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  var input = $('q');
+  var clearBtn = $('clear');
+  var stats = $('stats');
   var searchBox = input.closest('.search');
   var totalLabel = stats.getAttribute('data-total') || '';
-  var leaves = Array.prototype.slice.call(tree.querySelectorAll('.leaf'));
-  var folders = Array.prototype.slice.call(tree.querySelectorAll('details.node'));
+  var leaves = qsa(main, '.leaf');
+  var groups = qsa(main, '.vak-group');
+  var tracks = qsa(main, '.track');
+  var selects = qsa(document, 'select[data-filter]');
+  var chips = qsa(document, '.chip[data-jaar]');
+  var activeBox = $('active');
+  var toggle = $('f-toggle');
+  var panel = $('f-panel');
+  var badge = $('f-badge');
+  var nomatch = $('nomatch');
+  var nomatchQ = $('nomatch-q');
+  var menus = qsa(main, 'details.more');
+  var state = { jaar: '' };
+  var keys = ['jaar'].concat(selects.map(function (s) { return s.getAttribute('data-filter'); }));
+
+  function selectFor(key) {
+    return selects.filter(function (s) { return s.getAttribute('data-filter') === key; })[0];
+  }
+  function val(key) {
+    if (key === 'jaar') return state.jaar;
+    var sel = selectFor(key);
+    return sel ? sel.value : '';
+  }
+  function setVal(key, v) {
+    if (key === 'jaar') state.jaar = v;
+    else { var sel = selectFor(key); if (sel) sel.value = v; }
+  }
+  function labelFor(key) {
+    if (key === 'jaar') {
+      var chip = chips.filter(function (c) { return c.getAttribute('data-jaar') === state.jaar; })[0];
+      return chip ? chip.textContent : state.jaar;
+    }
+    var sel = selectFor(key);
+    return sel.options[sel.selectedIndex].text;
+  }
+  function activeKeys() { return keys.filter(function (k) { return val(k) !== ''; }); }
 
   function highlight(el, text, term) {
     if (!term) { el.textContent = text; return; }
@@ -297,60 +329,83 @@ const clientJs = `
     el.appendChild(document.createTextNode(text.slice(idx + term.length)));
   }
 
-  var selects = Array.prototype.slice.call(document.querySelectorAll('select[data-filter]'));
-  var resetBtn = document.getElementById('f-reset');
-
-  function filtersActive() {
-    return selects.some(function (sel) { return sel.value !== ''; });
+  function passesFilters(leaf) {
+    return keys.every(function (k) {
+      return val(k) === '' || leaf.getAttribute('data-' + k) === val(k);
+    });
   }
 
-  function passesFilters(leaf) {
-    return selects.every(function (sel) {
-      return sel.value === '' || leaf.getAttribute('data-' + sel.getAttribute('data-filter')) === sel.value;
+  function visibleCount(el) { return el.querySelectorAll('.leaf:not([hidden])').length; }
+
+  function renderActive(active) {
+    activeBox.textContent = '';
+    active.forEach(function (key) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'active-chip';
+      b.setAttribute('aria-label', 'Filter ' + labelFor(key) + ' verwijderen');
+      b.textContent = labelFor(key) + ' \\u00d7';
+      b.addEventListener('click', function () { setVal(key, ''); apply(); syncUrl(); });
+      activeBox.appendChild(b);
     });
+    if (active.length > 1) {
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'active-clear';
+      all.textContent = 'Wis filters';
+      all.addEventListener('click', function () { resetAll(false); });
+      activeBox.appendChild(all);
+    }
   }
 
   function apply() {
     var value = input.value;
     searchBox.classList.toggle('has-value', value.length > 0);
     var term = value.trim().toLowerCase();
-    var filtered = filtersActive();
-    resetBtn.hidden = !filtered;
+    var active = activeKeys();
+    var narrowed = !!term || active.length > 0;
     var matches = 0;
     leaves.forEach(function (leaf) {
       var hit = passesFilters(leaf) && (!term || (leaf.getAttribute('data-search') || '').indexOf(term) !== -1);
       leaf.hidden = !hit;
       var t = leaf.querySelector('.leaf-title');
       highlight(t, t.getAttribute('data-title'), hit ? term : '');
-      if (!hit) return;
-      matches += 1;
-      if (!term && !filtered) return;
-      var parent = leaf.parentElement;
-      while (parent && parent !== tree) {
-        if (parent.tagName === 'DETAILS') { parent.hidden = false; parent.open = true; }
-        parent = parent.parentElement;
-      }
+      if (hit) matches += 1;
     });
-    folders.forEach(function (folder) {
-      folder.hidden = (term || filtered) ? !folder.querySelector('.leaf:not([hidden])') : false;
+    groups.forEach(function (g) {
+      var n = visibleCount(g);
+      g.hidden = n === 0;
+      var c = g.querySelector('.vak-h .count');
+      if (c) c.textContent = n;
     });
-    stats.textContent = (term || filtered) ? (matches === 1 ? '1 resultaat' : matches + ' resultaten') : totalLabel;
+    tracks.forEach(function (t) {
+      var n = visibleCount(t);
+      t.hidden = n === 0;
+      t.querySelector('.track-h .count').textContent = n;
+    });
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-jaar') === state.jaar ? 'true' : 'false');
+    });
+    var panelCount = active.filter(function (k) { return k !== 'jaar'; }).length;
+    badge.textContent = panelCount;
+    badge.hidden = panelCount === 0;
+    renderActive(active);
+    stats.textContent = narrowed ? (matches === 1 ? '1 resultaat' : matches + ' resultaten') : totalLabel;
+    nomatch.hidden = matches > 0 || leaves.length === 0;
+    nomatchQ.textContent = term ? ' voor \\u2018' + value.trim() + '\\u2019' : '';
   }
 
-  // Zoekterm en filters in de URL (?q=…&module=2&periode=1&vak=Beroeps) zodat een
-  // gefilterd overzicht deelbaar en herlaadbaar is.
+  // Zoekterm en filters in de URL (?q=…&jaar=jaar-1&module=2&periode=1&vak=Beroeps)
+  // zodat een gefilterd overzicht deelbaar en herlaadbaar is.
   var canSync = !!(window.history && history.replaceState && window.URL && window.URLSearchParams);
 
   function syncUrl() {
     if (!canSync) return;
     var url = new URL(location.href);
     var term = input.value.trim();
-    if (term) url.searchParams.set('q', term);
-    else url.searchParams.delete('q');
-    selects.forEach(function (sel) {
-      var key = sel.getAttribute('data-filter');
-      if (sel.value) url.searchParams.set(key, sel.value);
-      else url.searchParams.delete(key);
+    if (term) url.searchParams.set('q', term); else url.searchParams.delete('q');
+    keys.forEach(function (k) {
+      if (val(k)) url.searchParams.set(k, val(k)); else url.searchParams.delete(k);
     });
     if (url.href !== location.href) history.replaceState(history.state, '', url.href);
   }
@@ -359,40 +414,64 @@ const clientJs = `
     if (!canSync) return;
     var params = new URLSearchParams(location.search);
     input.value = params.get('q') || '';
+    var wantedJaar = params.get('jaar') || '';
+    state.jaar = chips.some(function (c) { return c.getAttribute('data-jaar') === wantedJaar; }) ? wantedJaar : '';
     selects.forEach(function (sel) {
       var wanted = params.get(sel.getAttribute('data-filter')) || '';
       sel.value = Array.prototype.some.call(sel.options, function (o) { return o.value === wanted; }) ? wanted : '';
     });
     apply();
+    if (activeKeys().some(function (k) { return k !== 'jaar'; })) setPanel(true);
+  }
+
+  function resetAll(withSearch) {
+    keys.forEach(function (k) { setVal(k, ''); });
+    if (withSearch) input.value = '';
+    apply();
+    syncUrl();
+  }
+
+  function setPanel(open) {
+    panel.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   selects.forEach(function (sel) {
     sel.addEventListener('change', function () { apply(); syncUrl(); });
   });
-  resetBtn.addEventListener('click', function () {
-    selects.forEach(function (sel) { sel.value = ''; });
-    apply();
-    syncUrl();
-  });
-
-  input.addEventListener('input', function () {
-    apply();
-    syncUrl();
-  });
-  clearBtn.addEventListener('click', function () {
-    input.value = '';
-    apply();
-    syncUrl();
-    input.focus();
-  });
-  window.addEventListener('popstate', loadFromUrl);
-  loadFromUrl();
-  Array.prototype.forEach.call(document.querySelectorAll('[data-action]'), function (btn) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('data-action') === 'expand';
-      folders.forEach(function (folder) { folder.open = open; });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      state.jaar = c.getAttribute('data-jaar');
+      apply();
+      syncUrl();
     });
   });
+  toggle.addEventListener('click', function () { setPanel(!panel.classList.contains('open')); });
+  input.addEventListener('input', function () { apply(); syncUrl(); });
+  clearBtn.addEventListener('click', function () { input.value = ''; apply(); syncUrl(); input.focus(); });
+  $('nomatch-reset').addEventListener('click', function () { resetAll(true); input.focus(); });
+  window.addEventListener('popstate', loadFromUrl);
+
+  // ⋯-menu: één tegelijk open; sluit bij klik buiten het menu of met Esc.
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () {
+      if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openMenu = menus.filter(function (m) { return m.open; })[0];
+    if (openMenu) { openMenu.open = false; openMenu.querySelector('summary').focus(); return; }
+    if (panel.classList.contains('open') && panel.contains(document.activeElement)) {
+      setPanel(false);
+      toggle.focus();
+    }
+  });
+
+  loadFromUrl();
 })();
 `;
 
@@ -414,11 +493,12 @@ for (const p of presentations) {
   if (p.hasPdf) p.pdfStatus = pdfStatus(pdfAssets, p.path, pdfAssets ? computeDeckHash(p.path) : '');
 }
 
-const tree = buildTree(presentations);
-const treeHtml = tree.children.map((child) => renderNode(child)).join('\n');
+for (const p of presentations) Object.assign(p, pathParts(p));
+const groups = groupItems(presentations);
+const groupsHtml = renderGroups(groups);
 const totalPresentations = presentations.length;
-const totalFolders = countFolders(tree);
-const summary = `${totalPresentations} presentatie${totalPresentations === 1 ? '' : 's'} · ${totalFolders} map${totalFolders === 1 ? '' : 'pen'}`;
+const summary = `${totalPresentations} ${totalPresentations === 1 ? 'les' : 'lessen'}`;
+const cohorts = [...new Set(presentations.map((p) => p.cohortSeg).filter(Boolean))].sort();
 
 /** `<option>`-lijst voor een filter: "Alle" + de unieke, gesorteerde waarden. */
 function filterOptions(values, label) {
@@ -426,81 +506,137 @@ function filterOptions(values, label) {
   return ['<option value="">Alle</option>', ...unique.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(label(v))}</option>`)].join('');
 }
 
+const filterSelects = [
+  ...(cohorts.length > 1 ? [{ key: 'cohort', label: 'Cohort', values: presentations.map((p) => p.cohortSeg), text: (v) => v }] : []),
+  { key: 'periode', label: 'Periode', values: presentations.map((p) => p.periode), text: (v) => `Periode ${v}` },
+  { key: 'module', label: 'Module', values: presentations.map((p) => p.module), text: (v) => `Module ${v}` },
+  { key: 'vak', label: 'Vak', values: presentations.map((p) => p.vak), text: (v) => v },
+].map((f) => `<label class="f-field"><span>${f.label}</span><select id="f-${f.key}" data-filter="${f.key}">${filterOptions(f.values, f.text)}</select></label>`).join('\n          ');
+
+const trackChips = ['<button type="button" class="chip" data-jaar="" aria-pressed="true">Alle</button>',
+  ...groups.filter((g) => g.track).map((g) => `<button type="button" class="chip" data-jaar="${escapeHtml(g.track)}" aria-pressed="false">${escapeHtml(g.label)}</button>`)].join('\n          ');
+
 const empty = '<p class="empty">Nog geen presentaties gevonden onder <code>presentations/</code>.</p>';
 
 const css = `
     *{box-sizing:border-box}
+    :root{--pad:16px}
+    @media (min-width:600px){:root{--pad:24px}}
+    html{-webkit-text-size-adjust:100%}
     body{margin:0;background:var(--stock);color:var(--key);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
     a{color:var(--key)}
     a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px #000}
-    .wrap{max-width:1040px;margin:0 auto;padding:0 24px 96px}
-    .page-head{position:sticky;top:0;z-index:20;padding:22px 0 14px;margin-bottom:22px;background:var(--stock);border-bottom:1px solid var(--key)}
-    .mast{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-    .mast img{height:56px;width:56px;display:block}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad) 48px}
+    html:not(.is-teacher) .teacher-only{display:none}
+    .is-teacher .guest-only{display:none}
+
+    /* masthead: scrollt gewoon weg */
+    .mast{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+    .mast img{height:32px;width:32px;display:block}
     .mast .imprint{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--key-mute)}
-    h1{font-family:var(--font-display);font-weight:800;font-stretch:100%;letter-spacing:-.01em;font-size:40px;line-height:1.1;margin:0 0 8px;color:#000}
+    .mast .cohort{margin-left:auto;font:600 12px var(--font-mono);letter-spacing:.06em;color:var(--key-mute)}
+    h1{font-family:var(--font-display);font-weight:800;font-stretch:100%;letter-spacing:-.01em;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:6px 0 10px;color:#000}
     h1 span{background:var(--mark);padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-    .subtitle{margin:0 0 16px;font-size:17px;color:var(--key-soft);max-width:60ch}
-    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-    .search{position:relative;flex:1 1 300px;display:flex;align-items:center}
+    .subtitle{display:none;margin:0 0 14px;color:var(--key-soft);max-width:60ch}
+
+    /* zoekbalk + leerjaar-chips + filters: het enige plakkerige deel */
+    .finder{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 calc(var(--pad) * -1);padding:10px var(--pad);background:var(--stock);border-bottom:1px solid var(--key)}
+    .search{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center}
     .search>svg{position:absolute;left:14px;width:18px;height:18px;color:var(--key);pointer-events:none}
-    .search input{width:100%;padding:14px 44px;border:2px solid var(--key);border-radius:0;font:inherit;font-size:18px;background:var(--sheet);color:var(--key);appearance:none;-webkit-appearance:none}
+    .search input{width:100%;min-height:46px;padding:10px 44px;border:2px solid var(--key);border-radius:0;font:inherit;font-size:16px;background:var(--sheet);color:var(--key);appearance:none;-webkit-appearance:none}
     .search input:focus{outline:4px solid var(--mark);outline-offset:0}
     .search input::-webkit-search-cancel-button{display:none}
-    .search .clear{position:absolute;right:8px;width:30px;height:30px;display:none;align-items:center;justify-content:center;border:0;border-radius:0;background:var(--key);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+    .search .clear{position:absolute;right:4px;width:38px;height:38px;display:none;align-items:center;justify-content:center;border:0;border-radius:0;background:transparent;color:var(--key);font-size:24px;line-height:1;cursor:pointer}
     .search.has-value .clear{display:flex}
-    .filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--key-soft)}
-    .filters label{display:inline-flex;align-items:center;gap:8px}
-    .filters select{font:600 14px var(--font-body);letter-spacing:0;text-transform:none;padding:8px 28px 8px 10px;border:1px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key)}
-    .filters .f-reset{font:600 13px var(--font-body);padding:8px 12px;border:1px solid var(--key);border-radius:0;background:var(--key);color:#fff;cursor:pointer}
-    .actions{display:flex;gap:8px}
-    .actions button,.actions .cms-link{font:600 14px var(--font-body);padding:12px 16px;border:1px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-    .actions button:hover,.actions .cms-link:hover{background:var(--mark);color:#000}
-    .stats{margin:12px 0 0;font:600 12px var(--font-mono);letter-spacing:.06em;color:var(--key-mute)}
-    .resume{margin:0 0 22px;padding:14px 18px;background:var(--sheet);border:1px solid var(--key);border-left:14px solid var(--mark);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .f-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key);font:600 15px var(--font-body);cursor:pointer}
+    .f-toggle[aria-expanded="true"]{background:var(--key);color:#fff}
+    .badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;background:var(--mark);color:#000;font:700 12px var(--font-mono)}
+    .chips{flex:1 1 100%;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;scroll-snap-align:start;min-height:40px;padding:0 16px;border:1px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key);font:600 15px var(--font-body);cursor:pointer;white-space:nowrap}
+    .chip:hover{background:var(--mark-wash)}
+    .chip[aria-pressed="true"]{background:var(--mark);color:#000;box-shadow:inset 0 0 0 2px #000;font-weight:700}
+    .f-panel{flex:1 1 100%;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .f-panel.open{display:grid}
+    .f-field{display:flex;flex-direction:column;gap:2px;min-width:0;font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--key-soft)}
+    .f-field select{width:100%;min-height:44px;font:600 16px var(--font-body);letter-spacing:0;text-transform:none;padding:8px 6px;border:1px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key);text-overflow:ellipsis}
+
+    /* status + actieve filters */
+    .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 6px;min-height:28px}
+    .stats{margin:0;font:600 12px var(--font-mono);letter-spacing:.06em;color:var(--key-mute)}
+    .active{display:flex;flex-wrap:wrap;gap:6px}
+    .active-chip,.active-clear{min-height:32px;padding:0 10px;border:1px solid var(--key);border-radius:0;font:600 13px var(--font-body);cursor:pointer}
+    .active-chip{background:var(--sheet);color:var(--key)}
+    .active-clear{background:var(--key);color:#fff}
+
+    .resume{margin:12px 0 4px;padding:12px 14px;background:var(--sheet);border:1px solid var(--key);border-left:12px solid var(--mark);display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
     .resume .rk{font:600 12px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#000;background:var(--mark);padding:2px 8px}
     .resume a{font:700 18px var(--font-display);text-decoration:none;border-bottom:3px solid var(--mark)}
-    .resume .rp{margin-left:auto;font:600 13px var(--font-mono);color:var(--key-mute)}
-    .node{margin:0}
-    .children{margin:2px 0 8px 12px;padding-left:16px;border-left:1px solid var(--key)}
-    .folder-summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;user-select:none;-webkit-user-select:none}
-    .folder-summary::-webkit-details-marker{display:none}
-    .folder-summary:hover{background:var(--sheet)}
-    .chevron{flex:0 0 auto;width:14px;height:14px;color:var(--key);transition:transform .15s ease}
-    details[open]>.folder-summary .chevron{transform:rotate(90deg)}
-    .folder-icon{display:none}
-    .folder-label{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.01em}
-    .folder-count{margin-left:auto;font:600 12px var(--font-mono);color:var(--key);background:var(--sheet);border:1px solid var(--key);padding:1px 8px}
-    .leaf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;margin:6px 0;background:var(--sheet);border:1px solid var(--rule);border-left:8px solid var(--key)}
-    .leaf:hover{border-color:#000;border-left-color:var(--mark)}
-    .leaf{border-left-width:10px}
+    .resume .rp{flex:1 1 100%;font:600 13px var(--font-mono);color:var(--key-mute)}
+
+    /* secties en kaarten */
+    .track{margin-top:26px}
+    .track-h{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;padding-bottom:6px;border-bottom:3px solid var(--key);font:800 clamp(22px,5vw,28px)/1.15 var(--font-display);letter-spacing:-.01em;color:#000}
+    .vak-group{margin-top:18px}
+    .vak-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font:700 14px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--key-soft)}
+    .count{font:600 12px var(--font-mono);letter-spacing:.04em;color:var(--key);background:var(--sheet);border:1px solid var(--key);padding:0 7px}
+    .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+    .leaf{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--sheet);border:1px solid var(--rule);border-left:10px solid var(--key)}
+    .leaf:hover,.leaf:focus-within{border-color:#000;border-left-color:var(--mark)}
     .leaf-main{min-width:0}
-    .leaf-title{display:block;font:700 18px var(--font-display);letter-spacing:-.005em}
+    .leaf-link{text-decoration:none}
+    .leaf-link::after{content:"";position:absolute;inset:0}
+    .leaf-link:focus-visible{outline-offset:4px}
+    .leaf-title{display:block;font:700 18px/1.25 var(--font-display);letter-spacing:-.005em;overflow-wrap:anywhere}
     .leaf-title mark{background:var(--mark);color:#000;padding:0 2px}
-    .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px;font:400 12.5px var(--font-mono);color:var(--key-mute)}
+    .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 12px;font:400 12.5px var(--font-mono);color:var(--key-mute)}
     .meta-item+.meta-item::before{content:"·";margin-right:12px}
     .tag{font:600 12.5px var(--font-mono);color:var(--key-soft)}
     .tag::before{content:"#"}
-    .links{flex:0 0 auto;display:flex;gap:8px;align-items:center}
-    .links a{display:inline-block;text-decoration:none;padding:9px 16px;font:600 14px var(--font-body);border:1px solid var(--key);border-radius:0;white-space:nowrap}
-    .btn{background:var(--key);color:#fff}
-    .btn:hover{background:var(--mark);border-color:#000;color:#000}
-    .btn-secondary{background:var(--sheet);color:var(--key)}
-    .btn-secondary:hover{background:var(--mark);color:#000}
-    .links a.btn-secondary[href*="admin"]{border-color:var(--rule);color:var(--key-soft)}
-    .pdf-pending{font:400 12.5px var(--font-mono);color:var(--key-mute);white-space:nowrap}
-    .pdf-badge{font:400 11.5px var(--font-mono);color:var(--key-mute);white-space:nowrap}
+    .links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px}
+    .links>*{position:relative;z-index:1}
+    .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key);font:600 14px var(--font-body);text-decoration:none;white-space:nowrap}
+    .btn:hover{background:var(--mark);color:#000}
+    .pdf-note{font:400 12px var(--font-mono);color:var(--key-mute);white-space:nowrap}
+    .more{margin-left:auto}
+    .more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--rule);background:var(--sheet);color:var(--key);font:700 22px/1 var(--font-body);user-select:none;-webkit-user-select:none}
+    .more>summary::-webkit-details-marker{display:none}
+    .more>summary:hover,.more[open]>summary{background:var(--key);color:#fff;border-color:var(--key)}
+    .more-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:5;min-width:200px;background:var(--sheet);border:2px solid var(--key);box-shadow:4px 4px 0 var(--key)}
+    .more-pop a{display:flex;align-items:center;min-height:44px;padding:0 14px;font:600 15px var(--font-body);text-decoration:none}
+    .more-pop a:hover{background:var(--mark);color:#000}
+
+    .nomatch{margin:32px 0;padding:24px 18px;background:var(--sheet);border:1px solid var(--key);text-align:center}
+    .nomatch p{margin:0 0 14px;font:700 18px var(--font-display)}
+    .nomatch button{min-height:44px;padding:0 18px;border:1px solid var(--key);border-radius:0;background:var(--key);color:#fff;font:600 15px var(--font-body);cursor:pointer}
     .empty{padding:28px 4px;color:var(--key-soft)}
-    .help{margin:16px 0 0;border:1px solid var(--key);background:var(--sheet)}
-    .help>summary{cursor:pointer;padding:11px 16px;font:600 14px var(--font-body);list-style:none;display:flex;align-items:center;gap:9px}
+
+    /* voet: uitleg + docentenlink */
+    .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--key)}
+    .help{border:1px solid var(--key);background:var(--sheet)}
+    .help>summary{cursor:pointer;min-height:44px;padding:0 16px;font:600 15px var(--font-body);list-style:none;display:flex;align-items:center;gap:9px}
     .help>summary::-webkit-details-marker{display:none}
-    .help>summary::before{content:'?';display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--key);color:#fff;font:700 12px var(--font-mono)}
+    .help>summary::before{content:'?';display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--key);color:#fff;font:700 12px var(--font-mono)}
     .help[open]>summary{border-bottom:1px solid var(--key)}
     .help ul{margin:12px 16px;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--key-soft)}
     .help code{background:var(--subtle);border:1px solid var(--rule-soft);padding:1px 5px;font:13px var(--font-mono)}
     .help-link{margin:12px 16px 14px;font-size:14px;color:var(--key-mute)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 0;font-size:15px}
+    .foot-links a{display:inline-flex;align-items:center;min-height:44px}
     [hidden]{display:none !important}
-    @media (max-width:700px){h1{font-size:30px}.leaf{flex-direction:column;align-items:stretch;gap:12px}.links{flex-wrap:wrap}.resume .rp{margin-left:0}.mast .imprint{display:none}}
+
+    @media (min-width:600px){
+      .mast{padding-top:20px}
+      .mast img{height:40px;width:40px}
+      .subtitle{display:block}
+    }
+    @media (min-width:900px){
+      .finder{flex-wrap:wrap}
+      .search{flex:1 1 320px}
+      .f-toggle{display:none}
+      .f-panel{display:grid;flex:0 1 auto;grid-template-columns:repeat(3,minmax(120px,1fr));order:2}
+      .chips{order:3}
+    }
     @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 `;
 
@@ -513,38 +649,46 @@ const html = `<!DOCTYPE html>
   <meta name="description" content="Centraal archief met lespresentaties van de opleiding Creative Software Developer (GLR).">
   <link rel="icon" type="image/svg+xml" href="shared/img/glr-logo-green.svg">
   <link rel="stylesheet" href="shared/css/glr-tokens.css">
+  <script>try{if(localStorage.getItem('glr-teacher')==='1')document.documentElement.classList.add('is-teacher')}catch(e){}</script>
   <style>
 ${css}  </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="page-head">
-      <div class="mast"><img src="shared/img/glr-logo-green.svg" alt="Grafisch Lyceum Rotterdam"><span class="imprint">GLR · Creative Software Developer</span></div>
-      <h1><span>Lessen</span></h1>
-      <p class="subtitle">Alle lesslides van de opleiding, per leerjaar en vak. Zoek een les of kies een filter.</p>
-      <div class="toolbar">
-        <label class="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="q" type="search" placeholder="Zoek op titel, vak, tag of leerjaar…" aria-label="Zoek presentaties" autocomplete="off">
-          <button type="button" id="clear" class="clear" aria-label="Zoekopdracht wissen">&times;</button>
-        </label>
-        <div class="actions">
-          <a class="cms-link" href="./admin/">Slides bewerken</a>
-          <button type="button" data-action="expand">Alles uitvouwen</button>
-          <button type="button" data-action="collapse">Alles inklappen</button>
-        </div>
+    <header class="mast"><img src="shared/img/glr-logo-green.svg" alt="Grafisch Lyceum Rotterdam"><span class="imprint">GLR · Creative Software Developer</span>${cohorts.length === 1 ? `<span class="cohort">${escapeHtml(cohorts[0])}</span>` : ''}</header>
+    <h1><span>Lessen</span></h1>
+    <p class="subtitle">Alle lesslides van de opleiding, per leerjaar en vak. Zoek een les of kies een filter.</p>
+    <div class="finder" role="search">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="q" type="search" placeholder="Zoek een les…" aria-label="Zoek presentaties" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="clear" class="clear" aria-label="Zoekopdracht wissen">&times;</button>
+      </label>
+      <button type="button" id="f-toggle" class="f-toggle" aria-expanded="false" aria-controls="f-panel">Filters <span id="f-badge" class="badge" hidden>0</span></button>
+      <div class="chips" role="group" aria-label="Leerjaar">
+          ${trackChips}
       </div>
-      <div class="filters" role="group" aria-label="Filter presentaties">
-        <label>Periode <select id="f-periode" data-filter="periode">${filterOptions(presentations.map((p) => p.periode), (v) => `Periode ${v}`)}</select></label>
-        <label>Module <select id="f-module" data-filter="module">${filterOptions(presentations.map((p) => p.module), (v) => `Module ${v}`)}</select></label>
-        <label>Vak <select id="f-vak" data-filter="vak">${filterOptions(presentations.map((p) => p.vak), (v) => v)}</select></label>
-        <button type="button" id="f-reset" class="f-reset" hidden>Filters wissen</button>
+      <div id="f-panel" class="f-panel" role="group" aria-label="Filter presentaties">
+          ${filterSelects}
       </div>
+    </div>
+    <div class="status">
       <p class="stats" id="stats" data-total="${summary}" aria-live="polite">${summary}</p>
+      <div class="active" id="active"></div>
+    </div>
+    <aside id="resume" class="resume" hidden aria-label="Verder waar je was"></aside>
+    <main id="tree" class="tree">
+${groupsHtml || empty}
+      <div id="nomatch" class="nomatch" hidden>
+        <p>Geen lessen gevonden<span id="nomatch-q"></span>.</p>
+        <button type="button" id="nomatch-reset">Wis zoekopdracht en filters</button>
+      </div>
+    </main>
+    <footer class="foot">
       <details class="help">
         <summary>Hoe gebruik je deze presentaties?</summary>
         <ul>
-          <li>Klik op <strong>Presentatie</strong> om een les te openen; die opent in een nieuw tabblad.</li>
+          <li>Klik op een les om die te openen; de presentatie opent in een nieuw tabblad.</li>
           <li>Navigeer met de <strong>pijltoetsen</strong> of <strong>spatie</strong>. Met <strong>Esc</strong> krijg je een overzicht en met <strong>F</strong> volledig scherm.</li>
           <li>Druk op <strong>S</strong> voor de sprekersnotities in een apart venster.</li>
           <li>Druk op <strong>B</strong> om op de slides te tekenen (chalkboard), op <strong>C</strong> voor de notitie-canvas en op <strong>Del</strong> om het bord te wissen.</li>
@@ -553,11 +697,11 @@ ${css}  </style>
         </ul>
         <p class="help-link">Nieuw met reveal.js? De <a href="https://revealjs.com/" target="_blank" rel="noopener noreferrer">officiële reveal.js-documentatie</a> legt alle sneltoetsen, plugins en het maken van slides uit.</p>
       </details>
-    </header>
-    <aside id="resume" class="resume" hidden aria-label="Verder waar je was"></aside>
-    <main id="tree" class="tree">
-${treeHtml || empty}
-    </main>
+      <p class="foot-links">
+        <a class="teacher-only" href="./admin/">Slides bewerken (GLR Slide Studio)</a>
+        <a class="guest-only" href="./admin/">Docent? Log in bij GLR Slide Studio</a>
+      </p>
+    </footer>
   </div>
   <script>
 (function(){try{var best=null;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('glr-resume:')!==0)continue;var v=JSON.parse(localStorage.getItem(k));if(v&&v.i>1&&v.i<v.n&&(!best||v.d>best.v.d))best={k:k,v:v};}
@@ -634,5 +778,5 @@ for (const dir of [adminSrc, path.join(distDir, 'admin')]) {
 }
 
 console.log(`✔ Media-manifest: ${media.length} afbeelding(en)`);
-console.log(`✔ Portaalpagina gebouwd: dist/index.html (${totalPresentations} presentatie(s), ${totalFolders} map(pen))`);
+console.log(`✔ Portaalpagina gebouwd: dist/index.html (${totalPresentations} presentatie(s), ${groups.length} spoor/sporen)`);
 if (createdShells.length) console.log(`  ${createdShells.length} nieuwe shell(s) gegenereerd.`);
