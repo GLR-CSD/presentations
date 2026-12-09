@@ -55,7 +55,7 @@ Deze checklist is je laatste stap vóór het presenteren. Gebruik hem om te vali
 
 | # | Principe | Criterium | Gevalideerd | Punten |
 |---|----------|---------|--------|--------|
-| 4 | **Ruimtelijke contiguïteit** | Labels direct naast visuals geplaatst | ☐ | /2 |
+| 4 | **Ruimtelijke contiguïteit** | Labels direct naast visuals geplaatst (`callout-tag`, auto-animate voor overzicht → detail) | ☐ | /2 |
 | 5 | **Temporele contiguïteit** | Vertelling gesynchroniseerd met visueel | ☐ | /2 |
 | 6 | **Modaliteit** | Gebruik visueel + vertelling (niet visueel + tekst) | ☐ | /3 |
 
@@ -63,7 +63,7 @@ Deze checklist is je laatste stap vóór het presenteren. Gebruik hem om te vali
 
 | # | Principe | Criterium | Gevalideerd | Punten |
 |---|----------|---------|--------|--------|
-| 7 | **Signalisering** | Belangrijke elementen gemarkeerd (kleur, grootte, pijlen) | ☐ | /1 |
+| 7 | **Signalisering** | Belangrijke elementen gemarkeerd (kleur, grootte, pijlen, `spotlight`) | ☐ | /1 |
 | 8 | **Pre-training** | Kernvocabulaire geïntroduceerd vóór complexe inhoud | ☐ | /1 |
 | 9 | **Personalisatie** | Conversationele taal ("je", "we") gebruikt | ☐ | /1 |
 
@@ -78,15 +78,15 @@ Deze checklist is je laatste stap vóór het presenteren. Gebruik hem om te vali
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
 | Duidelijke typografische hiërarchie (titels vs. broodtekst) | ☐ | /2 |
-| Strategisch gebruik van de accentkleur (10%-regel) | ☐ | /1 |
+| Strategisch gebruik van het GLR-groen (10%-regel; groen alleen als vlak) | ☐ | /1 |
 | Sterke differentiatie tussen elementen (grootte, gewicht, kleur) | ☐ | /2 |
 
 ### 3.2 Repetitie
 
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
-| Maximaal 2 lettertypen gebruikt in de hele presentatie | ☐ | /2 |
-| Samenhangend kleurenpalet volgens de GLR-standaard (60-30-10) | ☐ | /2 |
+| Maximaal 2 lettertypefamilies gebruikt in de hele presentatie | ☐ | /2 |
+| Samenhangend kleurenpalet volgens de GLR-standaard (60-30-10 per dia én over het deck) | ☐ | /2 |
 | Consistente plaatsing van titels/elementen | ☐ | /1 |
 
 ### 3.3 Uitlijning
@@ -110,12 +110,12 @@ Deze checklist is je laatste stap vóór het presenteren. Gebruik hem om te vali
 
 ## SECTIE 4: Typografie (12 punten)
 
-Standaardstijl: Space Grotesk (titels/labels) + Hanken Grotesk (broodtekst).
+Standaardstijl: Archivo (titels) + Atkinson Hyperlegible (tekst, labels en code in Mono).
 Zie [`design-system.md`](design-system.md) voor de volledige schaal.
 
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
-| **Lettertype**: Space Grotesk + Hanken Grotesk, of consistente Arial-fallback | ☐ | /2 |
+| **Lettertype**: Archivo + Atkinson Hyperlegible, of consistente Arial-fallback | ☐ | /2 |
 | **Minimale grootte**: Alle tekst ≥ 24pt | ☐ | /3 |
 | **Titelgrootte**: Titels tussen 36-44pt | ☐ | /1 |
 | **Leesbaarheid**: Geen ALL CAPS in titels/broodtekst (korte labels/badges uitgezonderd) | ☐ | /1 |
@@ -134,21 +134,22 @@ Zie [`design-system.md`](design-system.md) voor de volledige schaal.
 
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
-| **60-30-10-regel**: 60% wit/gebroken wit, 30% zwart (structuur), 10% lime (`#A6E22E`/`#76B800`) + kobalt (`#002BFF`) | ☐ | /2 |
-| **Harmonie**: Samenhangend GLR-palet (canvas, zwart, lime, kobalt) | ☐ | /1 |
+| **60-30-10-regel op twee niveaus**: per dia in balans (canvas, zwart structuur, ≤ 10% GLR-groen `#8FE507`) én als deckritme (foto- en donkere dia's tellen als canvas, zie sectie 8) | ☐ | /2 |
+| **Harmonie**: Samenhangend GLR-palet (wit/`#F0F2F4`, zwart, één groen accent; geen extra kleuren) | ☐ | /1 |
 
 ### 5.2 Toegankelijkheid (WCAG 2.1 AA)
 
 Gebruik uitsluitend de geverifieerde combinaties uit
-[`design-system.md`](design-system.md): zwart op lime 13,5:1 · lime op zwart
-13,5:1 · kobalt op wit 7,5:1 · groen op wit alleen `#416900` (6,5:1).
+[`design-system.md`](design-system.md): zwart op groen `#8FE507` 13,4:1 · groen
+op zwart 13,4:1 · `#666666` op wit 5,7:1 · groen nooit als tekst op wit (1,6:1).
+Tekst op een foto staat op een scrim of in een zwart kaartje.
 
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
 | **Normale tekst**: Contrast ≥ 4,5:1 (tekst < 18pt) | ☐ | /3 |
 | **Grote tekst**: Contrast ≥ 3:1 (tekst ≥ 18pt of 14pt vet) | ☐ | /2 |
 | **Grafieken**: Contrast ≥ 3:1 voor belangrijke grafische elementen | ☐ | /1 |
-| **Kleurenblindheid**: Geen rood/groen- of blauw/geel-combinaties; lime altijd met vorm/label én zwart-witcontrast | ☐ | /1 |
+| **Kleurenblindheid**: Geen rood/groen- of blauw/geel-combinaties; groen altijd met vorm/label én zwart-witcontrast | ☐ | /1 |
 
 **Score sectie 5: _____ / 10**
 
@@ -164,9 +165,9 @@ Gebruik uitsluitend de geverifieerde combinaties uit
 | **Kwaliteit**: Hoge resolutie, professioneel (geen clipart) | ☐ | /2 |
 | **Geen seductive details**: Geen "interessante maar nutteloze" afbeeldingen | ☐ | /2 |
 | **Licentie & bronvermelding**: Legale bron; TASL-vermelding toegevoegd (indien vereist) | ☐ | /2 |
-| **Consistente stijl**: Zelfde fotograaf/collectie en kleurgradatie | ☐ | /1 |
+| **Consistente stijl**: Zelfde fotograaf/collectie en kleurgradatie; bij gegenereerde beelden één preset per deck | ☐ | /1 |
 | **Beeldverhouding**: Niet uitgerekt of vervormd | ☐ | /1 |
-| **Geen tekst in beeld**: Tekst nooit verwerkt in de afbeelding zelf | ☐ | /1 |
+| **Geen tekst in beeld**: Tekst nooit verwerkt in de afbeelding zelf (gegenereerde beelden: elke prompt eindigt op de anti-tekstzin) | ☐ | /1 |
 | **Image-principe**: Geen sprekersfoto als instructie-element | ☐ | /1 |
 
 ### 6.2 Iconen & grafieken
@@ -191,27 +192,30 @@ Gebruik uitsluitend de geverifieerde combinaties uit
 
 ---
 
-## SECTIE 7: Animaties & progressive disclosure (8 punten)
+## SECTIE 7: Beweging: epistemisch, nooit decoratief (8 punten)
+
+Mayer: beweging die het begrip bewijst (signalering, segmentatie, ruimtelijke
+nabijheid) scoort; beweging die versiert (coherentie) kost punten.
 
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
-| **Gebruik**: Progressive disclosure gebruikt voor lijsten met 3+ items | ☐ | /2 |
-| **Type**: Alleen "Verschijnen" of "Vervagen" (geen Fly, Spin, enz.) | ☐ | /2 |
-| **Trigger**: Ingesteld op "Bij klik" (niet automatisch) | ☐ | /2 |
-| **Complexe diagrammen**: Complexe diagrammen stap voor stap onthuld | ☐ | /2 |
+| **Progressive disclosure**: lijsten met 3+ items en complexe diagrammen bouwen per klik op (`fragment`, `draw-path`, `[1-3\|5-8]`) | ☐ | /2 |
+| **Inhoudsversterkend**: waar de inhoud erom vraagt is epistemische beweging gebruikt: `data-auto-animate` (toestandswissel, overzicht → detail, misvatting → model), `spotlight`, `draw-path`, stapsgewijze code, `strike-replace`, `callout-pop` | ☐ | /3 |
+| **Geen decoratie**: geen `cube`/`zoom`/`concave`/`convex`/wipe-overgangen, geen vlieg-in vanaf de rand, geen stuiteren of draaien, geen lussen op een stilstaande dia | ☐ | /2 |
+| **Besturing en toegankelijkheid**: alles op klik (niet automatisch); gecontroleerd dat `prefers-reduced-motion` en de pdf-eindstand de inhoud intact laten | ☐ | /1 |
 
 **Score sectie 7: _____ / 8**
 
 ---
 
-## SECTIE 8: Witruimte & lay-out (8 punten)
+## SECTIE 8: Witruimte, lay-out & visueel ritme (8 punten)
 
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
-| **Marges**: Minimaal 0.5" (1,27cm) aan alle kanten | ☐ | /2 |
-| **Ademruimte**: Ruime witruimte rond elementen | ☐ | /2 |
-| **Niet vol**: Geen enkele slide oogt "volgepropt" | ☐ | /2 |
-| **Balans**: Evenwichtige verdeling van elementen | ☐ | /2 |
+| **Marges en ademruimte**: de tekstkant houdt de marges (min. 0.5"/1,27cm) en rond elementen is ruimte; beeld tot de rand alleen in `slide-hero-scrim` en `slide-split-bleed` | ☐ | /2 |
+| **Niet vol en in balans**: geen slide oogt volgepropt; evenwichtige verdeling | ☐ | /2 |
+| **Anti-eentonigheid**: nooit meer dan 3 witte kaart- of tekstdia's achter elkaar | ☐ | /2 |
+| **Layout per functie**: hook, wendingen, casus en transfer als `slide-hero-scrim`; AE met sterke bewering als `slide-split-bleed`; Concept Tests en waarschuwingen als `slide-invert` | ☐ | /2 |
 
 **Score sectie 8: _____ / 8**
 
@@ -233,8 +237,8 @@ Gebruik uitsluitend de geverifieerde combinaties uit
 | Criterium | Gecontroleerd | Punten |
 |---------|---------|--------|
 | **Contrast**: Ratio's gevalideerd met tool (4,5:1 / 3:1) | ☐ | /3 |
-| **Lettertype**: Space Grotesk/Hanken Grotesk (of consistente fallback), groot (≥24pt) | ☐ | /2 |
-| **Eenvoud**: Geen overmatig cursief of afleidende animaties | ☐ | /1 |
+| **Lettertype**: Archivo/Atkinson Hyperlegible (of consistente fallback), groot (≥24pt) | ☐ | /2 |
+| **Eenvoud**: Geen overmatig cursief of decoratieve beweging | ☐ | /1 |
 | **Eenvoudige taal**: Directe en eenvoudige taal | ☐ | /1 |
 
 ### 9.3 PDF-export (indien van toepassing)
@@ -304,7 +308,7 @@ Gebruik uitsluitend de geverifieerde combinaties uit
 | **Geen typefouten**: Nul spel-/grammaticafouten | ☐ | /2 |
 | **Slidenummers**: Nummering aanwezig en leesbaar | ☐ | /1 |
 | **Bronvermelding**: Bronnen geciteerd waar nodig | ☐ | /1 |
-| **Bestandsorganisatie**: Bestand goed benoemd, opgeslagen, backup gemaakt | ☐ | /1 |
+| **Bestandsorganisatie**: Bestand goed benoemd, opgeslagen, backup gemaakt; beelden in `assets/NN-rol-onderwerp.png` en `VISUAL_PROMPTS.md` actueel | ☐ | /1 |
 | **Technische controle**: Getest op echte presentatieapparatuur | ☐ | /1 |
 
 **Score sectie 13: _____ / 8**
@@ -347,8 +351,8 @@ Gebruik uitsluitend de geverifieerde combinaties uit
 | 4. Typografie | _____ | 12 | _____% |
 | 5. Kleuren | _____ | 10 | _____% |
 | 6. Visuals & multimedia | _____ | 24 | _____% |
-| 7. Animaties | _____ | 8 | _____% |
-| 8. Witruimte | _____ | 8 | _____% |
+| 7. Beweging (epistemisch) | _____ | 8 | _____% |
+| 8. Witruimte, lay-out & ritme | _____ | 8 | _____% |
 | 9. Toegankelijkheid | _____ | 20 | _____% |
 | 10. Inhoud & duidelijkheid | _____ | 16 | _____% |
 | 11. Duur & tempo | _____ | 6 | _____% |
@@ -457,7 +461,9 @@ Bij beperkte tijd, prioriteer in deze volgorde:
 ☐ Contrastcontrole doorlopen
 ☐ Toegankelijkheidscontrole doorlopen (0 fouten)
 ☐ Sprekersnotities ingevuld
-☐ Animaties ingesteld op "Bij klik"
+☐ Beweging op klik en epistemisch (geen decoratieve overgangen)
+☐ Visueel ritme: nergens meer dan 3 witte dia's achter elkaar
+☐ Beeldprompts: elke ontbrekende afbeelding heeft een entry in VISUAL_PROMPTS.md
 ☐ Geen typefouten (spellingscontrole)
 ☐ Slidenummers zichtbaar
 ☐ Geschatte duur realistisch

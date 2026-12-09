@@ -45,7 +45,8 @@
    Daarom zetten we display:'flex' in de Reveal-config; hier alleen de
    richting en het kader. */
 .reveal .slides>section,
-.reveal .slides>section>section{
+.reveal .slides>section>section,
+.reveal .pdf-page>section{
   padding:44px 69px 74px;
   box-sizing:border-box;
   height:var(--slide-height,720px);
@@ -53,7 +54,8 @@
 }
 /* Een stack (houder van verticale slides) krijgt zelf geen kader, anders
    telt de padding dubbel op de slides erin. */
-.reveal .slides>section.stack{padding:0}
+.reveal .slides>section.stack,
+.reveal .pdf-page>section.stack{padding:0}
 .reveal .slides section.bleed{flex-direction:column}
 /* Padding 0 alleen bij een beeldvullende opbouw (.bleed-content/.bleed-img);
    een kale `bleed dark` (Hero-thema, template) houdt de normale marges. */
@@ -105,14 +107,14 @@
   font-family:var(--font-display);font-size:14px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted)}
 .footer .num{font-weight:700}
-.dark .footer{border-top-color:#333}
+:is(.dark,.slide-invert) .footer{border-top-color:#333}
 
 /* ------------------------------------------------------------------ dark */
-.dark{background:#111111;color:var(--white)}
-.dark .title,.dark h1,.dark h2{color:var(--white)}
-.dark .lede{color:#C9C9C9}
-.dark .body{color:#E4E4E4}
-.dark .kicker{color:var(--key)}
+:is(.dark,.slide-invert){background:#111111;color:var(--white)}
+:is(.dark,.slide-invert) .title,:is(.dark,.slide-invert) h1,:is(.dark,.slide-invert) h2{color:var(--white)}
+:is(.dark,.slide-invert) .lede{color:#C9C9C9}
+:is(.dark,.slide-invert) .body{color:#E4E4E4}
+:is(.dark,.slide-invert) .kicker{color:var(--key)}
 
 /* ------------------------------------------------------ markdown (slides.md)
    Kale koppen, alinea's en lijsten uit markdown krijgen dezelfde maten als
@@ -127,9 +129,9 @@
 .reveal .slides section>ul:not([class])>li{font-size:24px;line-height:1.3;color:var(--ink-soft)}
 .reveal .slides section>ul:not([class])>li{position:relative;padding-left:32px}
 .reveal .slides section>ul:not([class])>li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;background:var(--key)}
-.reveal .slides section.dark>p:not([class]),
-.reveal .slides section.dark>ol:not([class])>li,
-.reveal .slides section.dark>ul:not([class])>li{color:#E4E4E4}
+.reveal .slides section:is(.dark,.slide-invert)>p:not([class]),
+.reveal .slides section:is(.dark,.slide-invert)>ol:not([class])>li,
+.reveal .slides section:is(.dark,.slide-invert)>ul:not([class])>li{color:#E4E4E4}
 
 /* ------------------------------------------------------------ layout */
 .row{display:flex;gap:34px;flex:1;min-height:0}
@@ -149,11 +151,11 @@
 .listrow .n{font-family:var(--font-display);font-weight:700;font-size:30px;color:var(--key);line-height:1}
 .listrow h3{font-size:25px;margin-bottom:4px}
 .listrow p{font-size:20px;color:var(--muted);line-height:1.3}
-.dark .listrow{border-top-color:rgba(255,255,255,.18)}
-.dark .listrow h3{color:#fff}
-.dark .listrow p{color:#C9C9C9}
-.dark .listrow .n{color:var(--key)}
-.dark .rows .listrow:first-child{border-top:0}
+:is(.dark,.slide-invert) .listrow{border-top-color:rgba(255,255,255,.18)}
+:is(.dark,.slide-invert) .listrow h3{color:#fff}
+:is(.dark,.slide-invert) .listrow p{color:#C9C9C9}
+:is(.dark,.slide-invert) .listrow .n{color:var(--key)}
+:is(.dark,.slide-invert) .rows .listrow:first-child{border-top:0}
 
 /* ------------------------------------------------------------------- cards
    `.glr-card` is de canonieke GLR-kaart (alias van `.card`); gebruik deze
@@ -282,7 +284,7 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
    Inline markering van kernwoorden volgens de GLR-huisstijl. */
 .highlight{background:var(--key);color:var(--ink);padding:0 .28em;border-radius:2px;
   font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.dark .highlight{color:var(--ink)}
+:is(.dark,.slide-invert) .highlight{color:var(--ink)}
 
 /* --------------------------------------------------------------- timer */
 .timer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;flex:1;min-height:0}
@@ -297,7 +299,7 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
   color:var(--muted);margin-top:2px}
 .timer.t-done .t-time,.timer.t-done .t-label{color:var(--mark-ink)}
 .timer.t-done .t-prog{stroke:#000}
-.dark .t-prog{stroke:var(--mark)}
+:is(.dark,.slide-invert) .t-prog{stroke:var(--mark)}
 .reveal.overview .slides section.present{outline-color:var(--mark)}
 .timer--lg .t-dial{width:min(100%,300px)}
 .timer--lg .t-time{font-size:68px}
@@ -364,31 +366,31 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 .reveal hr{height:1px;border:0;background:var(--border);margin:22px 0}
 
 /* donkere varianten */
-.dark :is(.defbox,.opcard,.glr-card,.card,.harm,blockquote){background:var(--surface-dark)}
-.dark :is(.glr-card--accent,.card--accent){background:var(--key)}
-.dark :is(.opcard,.glr-card,.card,.harm-txt) h3{color:#fff}
-.dark :is(.opcard,.glr-card,.card) p,.dark .harm-txt p{color:#D6D6D6}
-.dark :is(.opcard,.glr-card,.card) .k,.dark .defbox .k{color:var(--key)}
-.dark :is(.glr-card--accent,.card--accent) :is(h3,p,.k){color:var(--ink)}
-.dark .defbox p,.dark blockquote p{color:#fff}
-.dark .check li{color:#E4E4E4}
-.dark .callout p,.dark .small{color:#A1A1AA}
-.dark .callout h3{color:#fff}
-.dark a{color:var(--key);border-bottom-color:var(--key)}
-.dark .pill--ghost{border-color:#555;color:#C9C9C9}
-.dark .t-time{color:var(--white)}
-.dark .t-label{color:#A1A1AA}
-.dark .t-track{stroke:#333}
-.dark .t-btn.t-reset{border-color:#555;color:#C9C9C9}
-.dark :is(p,li,h2,h3,td) code{background:#2A2A2A;color:var(--key)}
-.dark h2 code{background:#2A2A2A}
-.dark table th{color:var(--key);border-bottom-color:#fff}
-.dark table td{color:#E4E4E4;border-bottom-color:rgba(255,255,255,.18)}
-.dark hr{background:rgba(255,255,255,.18)}
+:is(.dark,.slide-invert) :is(.defbox,.opcard,.glr-card,.card,.harm,blockquote){background:var(--surface-dark)}
+:is(.dark,.slide-invert) :is(.glr-card--accent,.card--accent){background:var(--key)}
+:is(.dark,.slide-invert) :is(.opcard,.glr-card,.card,.harm-txt) h3{color:#fff}
+:is(.dark,.slide-invert) :is(.opcard,.glr-card,.card) p,:is(.dark,.slide-invert) .harm-txt p{color:#D6D6D6}
+:is(.dark,.slide-invert) :is(.opcard,.glr-card,.card) .k,:is(.dark,.slide-invert) .defbox .k{color:var(--key)}
+:is(.dark,.slide-invert) :is(.glr-card--accent,.card--accent) :is(h3,p,.k){color:var(--ink)}
+:is(.dark,.slide-invert) .defbox p,:is(.dark,.slide-invert) blockquote p{color:#fff}
+:is(.dark,.slide-invert) .check li{color:#E4E4E4}
+:is(.dark,.slide-invert) .callout p,:is(.dark,.slide-invert) .small{color:#A1A1AA}
+:is(.dark,.slide-invert) .callout h3{color:#fff}
+:is(.dark,.slide-invert) a{color:var(--key);border-bottom-color:var(--key)}
+:is(.dark,.slide-invert) .pill--ghost{border-color:#555;color:#C9C9C9}
+:is(.dark,.slide-invert) .t-time{color:var(--white)}
+:is(.dark,.slide-invert) .t-label{color:#A1A1AA}
+:is(.dark,.slide-invert) .t-track{stroke:#333}
+:is(.dark,.slide-invert) .t-btn.t-reset{border-color:#555;color:#C9C9C9}
+:is(.dark,.slide-invert) :is(p,li,h2,h3,td) code{background:#2A2A2A;color:var(--key)}
+:is(.dark,.slide-invert) h2 code{background:#2A2A2A}
+:is(.dark,.slide-invert) table th{color:var(--key);border-bottom-color:#fff}
+:is(.dark,.slide-invert) table td{color:#E4E4E4;border-bottom-color:rgba(255,255,255,.18)}
+:is(.dark,.slide-invert) hr{background:rgba(255,255,255,.18)}
 
 /* --------------------------------------------------- print / PDF-export */
 @media print{
-  .reveal .slides>section:not(:has(>.bleed-content,>.bleed-img)){padding:44px 69px 74px !important}
+  :is(.reveal .slides,.reveal .pdf-page)>section:not(:has(>.bleed-content,>.bleed-img)):not(.slide-split-bleed){padding:44px 69px 74px !important}
 }
 
 
@@ -398,7 +400,7 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
    token-vervanging hierboven. Klassenamen blijven ongewijzigd.
    ===================================================================== */
 /* donkere dia's: het achtergrondvlak van reveal.js (data-background-color) blijft zichtbaar */
-.reveal .slides section.dark,.reveal .slides section.inverted{background:var(--film);color:#fff}
+.reveal .slides section:is(.dark,.slide-invert),.reveal .slides section.inverted{background:var(--film);color:#fff}
 .reveal .slides section.inverted :is(h1,h2,h3,h4,p,li,.title,.lede,.body){color:#fff}
 .reveal ::selection{background:var(--mark);color:#000}
 .reveal a{color:var(--key);border-bottom:3px solid var(--mark)}
@@ -438,7 +440,7 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
 .reveal table th{font-family:var(--font-mono);font-weight:600;letter-spacing:.08em}
 .kicker{color:var(--key-soft);display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:9px;height:17px;background:var(--mark);flex:0 0 auto;clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%)}
-.kicker--lime,.dark .kicker{color:#fff}
+.kicker--lime,:is(.dark,.slide-invert) .kicker{color:#fff}
 .bar{width:112px;height:14px;border-radius:0;background:var(--mark)}
 .bar--thin{height:8px;width:72px}
 .lede,.small,.card p,.glr-card p,.callout p{color:var(--key-soft)}
@@ -448,7 +450,7 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.3;fle
   clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%);width:11px;height:20px;top:7px}
 .callout .dot{margin-top:4px}
 .listrow .n{color:var(--key);background:var(--mark);display:inline-block;padding:2px 8px;width:fit-content}
-.dark .listrow .n{color:#000}
+:is(.dark,.slide-invert) .listrow .n{color:#000}
 
 /* kaarten: hoekig, haarlijn; accent = Key-vlak met wit */
 .card,.glr-card,.opcard,.harm,.swatch,.defbox,.reveal blockquote,.reveal pre code,.terminal-window,.shot,.embed,
@@ -477,11 +479,11 @@ figure img,.video-wrap video{border-radius:0}
   .reveal .present .highlight,.reveal .present .lp-mark{animation:glr-wipe .5s .2s cubic-bezier(.2,.7,.2,1) both}
 }
 @keyframes glr-wipe{from{background-size:0 100%}to{background-size:100% 100%}}
-.dark .highlight{color:#000}
+:is(.dark,.slide-invert) .highlight{color:#000}
 .pill{background:var(--key);color:#fff;border-radius:0}
-.dark .pill{background:#fff;color:var(--key)}
-.pill--ghost,.dark .pill--ghost{background:transparent;border:2px solid var(--key);color:var(--key)}
-.dark .pill--ghost{border-color:#fff;color:#fff}
+:is(.dark,.slide-invert) .pill{background:#fff;color:var(--key)}
+.pill--ghost,:is(.dark,.slide-invert) .pill--ghost{background:transparent;border:2px solid var(--key);color:var(--key)}
+:is(.dark,.slide-invert) .pill--ghost{border-color:#fff;color:#fff}
 
 /* code: film-negatief, geen venster-chrome-kleurtjes */
 .reveal pre code{background:var(--film);color:#F3F2EF;border-left:6px solid var(--mark)}
@@ -492,30 +494,30 @@ figure img,.video-wrap video{border-radius:0}
 .terminal-window__bar .dot--lime{background:var(--mark)}
 .reveal :is(p,li,h2,h3,td) code{background:var(--subtle);color:var(--key);border:1px solid var(--rule-soft);border-radius:0}
 .reveal h2 code{background:var(--mark-wash);border-color:transparent}
-.dark :is(p,li,h2,h3,td) code,.dark h2 code{background:#2A2A2A;color:#fff;border-color:#444}
+:is(.dark,.slide-invert) :is(p,li,h2,h3,td) code,:is(.dark,.slide-invert) h2 code{background:#2A2A2A;color:#fff;border-color:#444}
 
 /* tabellen en dark */
 .reveal table th{color:var(--key);border-bottom:2px solid var(--key)}
-.dark table th{color:#fff;border-bottom-color:#fff}
-.dark{background:var(--film)}
-.dark .reveal ::selection{color:#000}
-.dark :is(.defbox,.opcard,.glr-card,.card,.harm,blockquote){background:var(--film-soft);border-color:#fff;color:#fff}
-.dark :is(.glr-card--accent,.card--accent){background:#fff}
-.dark :is(.glr-card--accent,.card--accent) :is(h3,p,.k){color:var(--key)}
-.dark :is(.opcard,.glr-card,.card) .k,.dark .defbox .k{color:#bbb}
-.dark a{color:var(--mark);border-bottom-color:var(--mark)}
+:is(.dark,.slide-invert) table th{color:#fff;border-bottom-color:#fff}
+:is(.dark,.slide-invert){background:var(--film)}
+:is(.dark,.slide-invert) .reveal ::selection{color:#000}
+:is(.dark,.slide-invert) :is(.defbox,.opcard,.glr-card,.card,.harm,blockquote){background:var(--film-soft);border-color:#fff;color:#fff}
+:is(.dark,.slide-invert) :is(.glr-card--accent,.card--accent){background:#fff}
+:is(.dark,.slide-invert) :is(.glr-card--accent,.card--accent) :is(h3,p,.k){color:var(--key)}
+:is(.dark,.slide-invert) :is(.opcard,.glr-card,.card) .k,:is(.dark,.slide-invert) .defbox .k{color:#bbb}
+:is(.dark,.slide-invert) a{color:var(--mark);border-bottom-color:var(--mark)}
 
 /* timer: voortgang is "nu" => magenta */
 .t-track{stroke:var(--rule-soft)}
 .t-prog{stroke:var(--mark)}
-.dark .t-track{stroke:#333}
+:is(.dark,.slide-invert) .t-track{stroke:#333}
 .t-btn{background:var(--key);color:#fff;border-radius:0}
 .t-btn:hover{background:var(--mark);color:#000}
 .t-btn.t-reset{background:transparent;border:2px solid var(--key);color:var(--key)}
-.dark .t-btn{background:#fff;color:var(--key)}
-.dark .t-btn.t-reset{border-color:#fff;color:#fff;background:transparent}
+:is(.dark,.slide-invert) .t-btn{background:#fff;color:var(--key)}
+:is(.dark,.slide-invert) .t-btn.t-reset{border-color:#fff;color:#fff;background:transparent}
 .timer.t-done .t-prog{stroke:#000}
-.dark .t-prog{stroke:var(--mark)}
+:is(.dark,.slide-invert) .t-prog{stroke:var(--mark)}
 .reveal.overview .slides section.present{outline-color:var(--mark)}
 
 /* overzicht (Esc) = contactvel */
@@ -527,13 +529,292 @@ figure img,.video-wrap video{border-radius:0}
 
 /* groen kader (glr.nl): dikke groene rand rond beeld en video */
 .reveal figure.img-frame img,.video-wrap video,.embed{border:.7rem solid var(--mark)}
-.reveal .slides section.dark .title em,.reveal h1 em,.reveal h2 em{font-style:normal;background:var(--mark);color:#000;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reveal .slides section:is(.dark,.slide-invert) .title em,.reveal h1 em,.reveal h2 em{font-style:normal;background:var(--mark);color:#000;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 /* logo op de titelslide */
-.reveal .slides section.lp:first-child::after,.reveal .slides>section:first-child:not(.stack)::after{
+.reveal .slides section.lp:first-child::after,.reveal .slides>section:first-child:not(.stack)::after,
+.reveal .pdf-page:first-child>section:not(.stack)::after{
   content:"";position:absolute;top:34px;right:42px;width:84px;height:84px;background:url('../img/glr-logo-green.svg') center/contain no-repeat;z-index:3}
-.reveal .slides section.dark:first-child::after{background-image:url('../img/glr-logo.svg')}
+.reveal .slides section:is(.dark,.slide-invert):first-child::after,
+.reveal .pdf-page:first-child>section:is(.dark,.slide-invert)::after{background-image:url('../img/glr-logo.svg')}
 
 /* nummerblokken: altijd zwarte tekst op groen, ook als een deck eigen kleuren zet */
-.reveal .listrow .n,.reveal .dark .listrow .n{color:#000 !important}
+.reveal .listrow .n,.reveal :is(.dark,.slide-invert) .listrow .n{color:#000 !important}
 /* reveal-bedieningselementen en dia-nummer krijgen geen link-onderstreping */
 .reveal .slide-number a,.reveal .controls button{border-bottom:0}
+
+
+/* =====================================================================
+   EDITORIALE LAGEN & EPISTEMISCHE MOTION
+   Staat bewust na de Drukproef-laag: gelijke specificiteit wint hier, en
+   .slide-invert is al meegenomen in de .dark-regels hierboven.
+   Beweging dient alleen cognitieve signalering (spotlight, opbouw van een
+   oorzaak-gevolgketen, misvatting -> correctie). Geen decoratieve overgangen.
+   Hoofdgroen = var(--mark) (#8FE507); zwarte tekst erop is 13,4:1.
+   ===================================================================== */
+:root{
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+  --dim:.28;
+}
+
+/* print-/pdf-kleuren behouden (ook buiten @media print: DeckTape rendert op scherm) */
+.slide-hero-scrim,.slide-split-bleed,.slide-invert,.visual-pending,
+.reveal .slide-background.slide-hero-scrim,.reveal .slide-background.slide-invert,
+.reveal .slide-background.bg-pending{
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ------------------------------------------------ fullscreen foto + scrim
+   De scrim zit op .slide-background (reveal kopieert de klassen van de
+   <section> naar die laag). Zo schuift/vervaagt hij samen met de foto en is
+   hij viewport-breed, ook op 16:10-schermen. */
+.reveal .slides section.slide-hero-scrim{
+  background:transparent;color:#fff;padding:44px 69px 74px}
+.reveal .slide-background.slide-hero-scrim::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+.reveal .slide-background.slide-hero-scrim.scrim-left::after{
+  background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.68) 48%,transparent 80%)}
+.reveal .slide-background.slide-hero-scrim.scrim-bottom::after{
+  background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 32%,transparent 62%)}
+/* .scrim-card: foto blijft onbedekt; het contrast zit in het paneel */
+
+/* tekst op de foto: altijd wit/licht, nooit via de lichte standaardkleuren */
+.reveal .slides section.slide-hero-scrim :is(h1,h2,h3,h4,.title,.title--sm,.title--xl,.kicker,strong){color:#fff}
+.reveal .slides section.slide-hero-scrim :is(p,li,.lede,.body,.small,.callout p,.listrow p,figcaption){color:#F0F2F4}
+.reveal .slides section.slide-hero-scrim>p:not([class]),
+.reveal .slides section.slide-hero-scrim>ul:not([class])>li,
+.reveal .slides section.slide-hero-scrim>ol:not([class])>li{color:#F0F2F4}
+.reveal .slides section.slide-hero-scrim .pill{background:var(--mark);color:#000}
+.reveal .slides section.slide-hero-scrim .pill--ghost{background:transparent;border-color:#fff;color:#fff}
+.reveal .slides section.slide-hero-scrim .footer{color:#E4E4E4;border-top-color:rgba(255,255,255,.35)}
+.reveal .slides section.slide-hero-scrim a{color:var(--mark);border-bottom-color:var(--mark)}
+.reveal .slides section.slide-hero-scrim:first-child::after{background-image:url('../img/glr-logo.svg')}
+.reveal .slides section.slide-hero-scrim:not(.stack)::before{display:none}
+
+/* links: tekstkolom smal, footer over de volle breedte */
+.reveal .slides section.slide-hero-scrim.scrim-left>:not(.footer){max-width:46%}
+.reveal .slides section.slide-hero-scrim.scrim-left{justify-content:center}
+/* onder: de sectie behoudt zijn hoogte; de inhoud zakt naar beneden */
+.reveal .slides section.slide-hero-scrim.scrim-bottom{justify-content:flex-end}
+.reveal .slides section.slide-hero-scrim.scrim-bottom>.footer{margin-top:24px}
+.reveal .slides section.slide-hero-scrim.scrim-bottom>:not(.footer){max-width:1000px}
+
+/* kaart: scherp zwart vlak met groene rand op een onbedekte foto */
+.reveal .slides section.slide-hero-scrim.scrim-card{justify-content:center}
+.reveal .slides section.scrim-card>.footer{margin-top:0}
+.scrim-card__panel{box-sizing:border-box;max-width:560px;padding:32px 40px;background:var(--film);
+  border-left:4px solid var(--mark);border-radius:0;margin-top:auto;margin-bottom:auto}
+.scrim-card.at-right>.scrim-card__panel{margin-left:auto}
+.scrim-card.at-bottom>.scrim-card__panel{margin-top:auto;margin-bottom:24px;max-width:760px}
+.scrim-card__panel :is(h1,h2,h3,.title){color:#fff}
+.scrim-card__panel :is(p,.lede,.body){color:#F0F2F4;max-width:none}
+
+/* ------------------------------------------------- split-bleed (beeld tot de rand)
+   Beeldhelft tegen boven-, onder- en buitenrand van het 16:9-canvas; de
+   tekstkant houdt de GLR-marges. Volgorde via `order`, dus onafhankelijk van
+   de volgorde in de markdown. De hoogte komt uit de basisregel bovenaan. */
+.reveal .slides section.slide-split-bleed{
+  padding:0;flex-direction:row;align-items:stretch;overflow:hidden}
+.reveal .slides section.slide-split-bleed:not(.stack)::before{display:none}
+.slide-split-bleed>.split-media{order:2;flex:0 0 50%;position:relative;margin:0;padding:0;
+  min-width:0;min-height:0;overflow:hidden;background:var(--stock)}
+.slide-split-bleed>.split-text{order:1;flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;
+  flex-direction:column;justify-content:center;padding:44px 56px 74px 69px}
+.slide-split-bleed.split-image-left>.split-media{order:0}
+.slide-split-bleed.split-image-left>.split-text{padding:44px 69px 74px 56px}
+.slide-split-bleed.split-60>.split-media{flex-basis:60%}
+.slide-split-bleed.split-40>.split-media{flex-basis:40%}
+.slide-split-bleed .split-media :is(img,video){
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+  object-fit:cover;object-position:var(--img-pos,50% 50%);border:0;border-radius:0;display:block}
+.slide-split-bleed .split-text .title{font-size:46px;max-width:none}
+.slide-split-bleed .split-text .footer{margin-top:auto}
+.slide-split-bleed .split-text>:is(.lede,.body,p){max-width:none}
+.split-media>.visual-pending{aspect-ratio:auto;width:100%;height:100%;border-width:0;position:absolute;inset:0}
+
+/* ------------------------------------------------- donkere inversie (.slide-invert)
+   De basis (tekst, kaarten, tabellen, code, links) loopt via de .dark-regels
+   hierboven; hier alleen wat afwijkt. */
+.reveal .slide-background.slide-invert{background-color:var(--film)}
+.reveal .slides section.slide-invert :is(.card,.glr-card,.opcard,.harm,.defbox){
+  background:#1A1A1E;border-color:rgba(255,255,255,.18);border-top-color:var(--mark)}
+.reveal .slides section.slide-invert .glr-card--accent:not(.fragment){background:var(--mark);border-color:var(--mark)}
+.reveal .slides section.slide-invert :is(table th){color:#fff;border-bottom-color:#fff}
+.reveal .slides section.slide-invert :is(.highlight,.pill){background:var(--mark);color:#000}
+.reveal .slides section.slide-invert :is(.step,.morph-card){background:#1A1A1E;border-color:rgba(255,255,255,.18);
+  border-top-color:var(--mark);color:#fff}
+.reveal .slides section.slide-invert .strike-replace.visible .was{text-decoration-color:var(--mark)}
+/* Begripscheck: het juiste antwoord oogt tot de klik als de andere kaarten */
+.reveal .slides section.slide-invert .glr-card--accent.fragment.custom:not(.visible){
+  background:#1A1A1E;border-color:rgba(255,255,255,.18);border-top-color:var(--mark)}
+.reveal .slides section.slide-invert .glr-card--accent.fragment.custom:not(.visible) :is(h3,p){color:#E4E4E4}
+.reveal .slides section.slide-invert .glr-card--accent.fragment.custom:not(.visible) .k{color:#B5B5B5}
+
+/* ------------------------------------------------- ontbrekend beeld (blueprint)
+   glr-plugins.js vervangt een <img> zonder bestand door .visual-pending en
+   zet .bg-pending op dia's waarvan de achtergrondfoto ontbreekt. Zodra het
+   bestand bestaat, verdwijnt dit vanzelf. */
+.visual-pending{position:relative;display:flex;align-items:flex-end;box-sizing:border-box;
+  width:100%;aspect-ratio:var(--ratio,16/9);min-height:120px;margin:0;border:2px dashed var(--key);border-radius:0;
+  background:
+    linear-gradient(to top right,transparent calc(50% - 1px),rgba(0,0,0,.4) 50%,transparent calc(50% + 1px)),
+    linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(0,0,0,.4) 50%,transparent calc(50% + 1px)),
+    var(--stock)}
+.visual-pending::after{content:"BEELD ONTBREEKT · " attr(data-src);box-sizing:border-box;max-width:100%;
+  background:var(--film);color:#fff;border-left:8px solid var(--mark);padding:8px 14px;
+  font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1.2;letter-spacing:.04em;overflow-wrap:anywhere}
+.reveal .slide-background.bg-pending .slide-background-content{
+  background-color:var(--stock);
+  background-image:
+    linear-gradient(rgba(0,0,0,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,.22) 1px,transparent 1px);
+  background-size:40px 40px}
+.reveal .slide-background.bg-pending::before{content:"BEELD ONTBREEKT · " attr(data-bg-pending);
+  position:absolute;top:18px;right:18px;z-index:2;max-width:60%;box-sizing:border-box;
+  background:var(--film);color:#fff;border-left:8px solid var(--mark);padding:8px 14px;
+  font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1.2;letter-spacing:.04em}
+
+/* ------------------------------------------------- auto-animate: context + morph
+   Zet dezelfde data-id op de elementen van beide dia's; reveal laat ze
+   in elkaar overlopen. Zet ook data-id="footer" op .footer, anders knippert
+   het veranderende paginanummer. */
+.step{box-sizing:border-box;background:var(--sheet);border:1px solid var(--key);border-top-width:6px;
+  color:var(--key);font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1.2;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 12px}
+.step-map{display:flex;gap:16px;margin-top:26px}
+.step-map>.step{flex:1;min-height:150px;font-size:22px;padding:22px 20px;display:flex;align-items:flex-end}
+.context-strip{display:flex;gap:8px;align-items:center;flex:0 0 auto;margin-bottom:16px}
+.context-strip>.step{opacity:.7}
+.step.is-active,.context-strip>.step.is-active{background:var(--mark);color:#000;border-color:var(--key);opacity:1}
+.step-detail{margin-top:26px;flex:0 0 auto;min-height:260px}
+
+.morph-card{flex:1 1 0;min-width:0;align-self:flex-start;box-sizing:border-box;background:var(--sheet);border:1px solid var(--key);border-top:6px solid var(--key);
+  padding:18px 22px;color:var(--ink)}
+.morph-card .k{display:block;font-family:var(--font-mono);font-weight:600;font-size:14px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--key-mute);margin-bottom:10px}
+.morph-card h3{font-size:22px;margin-bottom:6px}
+.morph-card p{font-size:18px;line-height:1.3;color:var(--ink-soft)}
+.morph-card.is-wrong h3{text-decoration:line-through;color:var(--key-mute)}
+.morph-focus{border-top-color:var(--mark);border-top-width:10px;padding:26px 30px}
+.morph-focus h3{font-size:34px;margin-bottom:10px}
+.morph-focus p{font-size:24px}
+
+/* ------------------------------------------------- spotlight
+   Doelen zijn altijd zichtbaar; alleen de doelen zelf dimmen (nooit
+   wrappers), zodat geneste doelen niet 0.28 x 0.28 worden. */
+.reveal .slides .fragment.spotlight{opacity:1;visibility:inherit;
+  transition:opacity .3s var(--ease-out-quint),outline-color .3s var(--ease-out-quint)}
+.reveal .spotlight-stage:has(.spotlight.current-fragment) .spotlight:not(.current-fragment){opacity:var(--dim)}
+.reveal .spotlight-stage .spotlight.current-fragment{outline:4px solid var(--mark);outline-offset:6px}
+/* niet-doelen (label, tekst) die mee mogen dimmen */
+.reveal .spotlight-stage .spotlight-dim{transition:opacity .3s var(--ease-out-quint)}
+.reveal .spotlight-stage:has(.spotlight.current-fragment) .spotlight-dim:not(:has(.spotlight)){opacity:var(--dim)}
+/* overlay-variant: .spot is een apart type (niet combineren met .spotlight) */
+.spotlight-stage{position:relative}
+.spotlight-stage:has(>.spot){overflow:hidden}
+.reveal .slides .fragment.spot{position:absolute;left:var(--x,0);top:var(--y,0);width:var(--w,20%);height:var(--h,20%);
+  opacity:1;visibility:inherit;pointer-events:none;box-sizing:border-box;border:4px solid transparent;
+  transition:box-shadow .3s var(--ease-out-quint),border-color .3s var(--ease-out-quint)}
+.reveal .slides .fragment.spot.current-fragment{border-color:var(--mark);box-shadow:0 0 0 9999px rgba(0,0,0,.6)}
+/* svg-variant: een <rect class="spotlight-ring"> in de <g class="fragment spotlight"> toont de groene rand
+   alleen bij het actieve onderdeel (outline werkt niet op svg-kinderen) */
+.spotlight-ring{fill:none;stroke:var(--mark);stroke-width:5;opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out-quint)}
+.reveal .spotlight-stage .spotlight.current-fragment .spotlight-ring{opacity:1}
+
+/* ------------------------------------------------- oorzaak-gevolg tekenen (svg)
+   Zet pathLength="1" op elke vorm. Verborgen = opacity 0 (zo hangen
+   pijlpunten en gevulde uiteinden niet los in de lucht). */
+.reveal .slides .fragment.draw-path{stroke-dasharray:1;stroke-dashoffset:1;
+  transition:opacity 80ms linear,stroke-dashoffset .5s var(--ease-out-quint)}
+.reveal .slides .fragment.draw-path.visible{stroke-dashoffset:0}
+.reveal .slides .fragment.draw-path :is(path,line,polyline,polygon,circle,rect,ellipse){stroke-dasharray:1;stroke-dashoffset:inherit}
+
+/* ------------------------------------------------- misvatting -> correctie */
+.reveal .slides .fragment.strike-replace{opacity:1;visibility:inherit;display:inline-flex;flex-wrap:wrap;
+  align-items:baseline;gap:.2em .7em;transition:none}
+.strike-replace .was{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:transparent;
+  transition:opacity .3s var(--ease-out-quint),text-decoration-color .3s var(--ease-out-quint)}
+.strike-replace .now{opacity:0;font-weight:700;transition:opacity .3s var(--ease-out-quint)}
+.strike-replace .now::before{content:"";display:inline-block;width:.4em;height:.8em;margin-right:.45em;background:var(--mark);
+  clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%)}
+.reveal .slides .fragment.strike-replace.visible .was{opacity:.45;text-decoration-color:var(--key)}
+.reveal .slides .fragment.strike-replace.visible .now{opacity:1}
+
+/* ------------------------------------------------- labels op bewijs (Mayer: ruimtelijke nabijheid) */
+.evidence-stage{position:relative}
+.callout-tag{position:absolute;left:var(--x,0);top:var(--y,0);z-index:2;box-sizing:border-box;max-width:260px;
+  background:var(--film);color:#fff;border-left:6px solid var(--mark);padding:6px 12px;
+  font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1.2;letter-spacing:.03em}
+.reveal .slides .fragment.callout-pop{transform:translateY(6px);
+  transition:opacity 220ms var(--ease-out-quint),transform 220ms var(--ease-out-quint)}
+.reveal .slides .fragment.callout-pop.visible{transform:none}
+
+/* ------------------------------------------------- stapsgewijze code (RevealHighlight)
+   [1-3|5-9]: niet-actieve regels dimmen, de actieve krijgen een groene balk. */
+.reveal .hljs.has-highlights tr{transition:opacity .3s var(--ease-out-quint)}
+.reveal .hljs.has-highlights tr:not(.highlight-line){opacity:.32}
+.reveal pre code.hljs.has-highlights{border-left-color:#3A3A3A}
+.reveal .hljs.has-highlights tr.highlight-line>td:first-child{box-shadow:inset 6px 0 0 var(--mark)}
+.reveal .hljs.has-highlights tr>td:first-child{padding-left:14px}
+.reveal .hljs.has-highlights .hljs-ln-numbers{color:#B5B5B5;opacity:1}
+.reveal pre.code-lg,.reveal .code-lg pre{font-size:24px}
+
+/* ------------------------------------------------- toegankelijkheid: minder beweging */
+@media (prefers-reduced-motion:reduce){
+  .reveal .slides section,.reveal .slide-background{transition:none!important}
+  .reveal [data-auto-animate="running"] [data-auto-animate-target]{transition:none!important}
+  .reveal .slides .fragment.draw-path,
+  .reveal .slides .fragment.callout-pop,
+  .reveal .slides .fragment.spotlight,
+  .reveal .slides .fragment.spot,
+  .strike-replace .was,.strike-replace .now,
+  .reveal .spotlight-stage .spotlight-dim,
+  .spotlight-ring,
+  .reveal .hljs.has-highlights tr{transition:none!important}
+  .reveal .slides .fragment.callout-pop{transform:none}
+}
+
+/* ------------------------------------------------- print / pdf
+   Drie routes naar een pdf, met elk een eigen signaal:
+   - DeckTape (pdfs.yml): rendert op SCHERM-media, zet fragmenten uit en laat
+     ze in beginstand staan. glr-plugins.js zet daarom html.glr-pdf zodra de
+     browser geautomatiseerd is (navigator.webdriver) of met ?pdf.
+   - reveal's eigen ?print-pdf (html.print-pdf).
+   - gewoon afdrukken uit de browser (@media print).
+   In alle drie tonen de nieuwe bouwstenen hun eindstand: getekende paden,
+   labels, doorgestreepte misvatting + correctie, ongedimde code en
+   spotlight zonder verduistering. (Gewone .fragment-lijsten laten we aan
+   reveal/DeckTape over.) */
+@media print{
+  .reveal .slides .fragment:is(.draw-path,.callout-pop,.spotlight,.spot),
+  .strike-replace .was,.strike-replace .now,.reveal .hljs.has-highlights tr{transition:none!important;animation:none!important}
+  .reveal .slides section.slide-split-bleed{padding:0!important;overflow:hidden}
+}
+@media print{
+  .reveal .slides .fragment.draw-path,
+  .reveal .slides .fragment.draw-path :is(path,line,polyline,polygon,circle,rect,ellipse){
+    stroke-dashoffset:0!important;opacity:1!important;visibility:visible!important}
+  .reveal .slides .fragment.callout-pop{opacity:1!important;visibility:visible!important;transform:none!important}
+  .strike-replace .was{opacity:.45;text-decoration-color:var(--key)}
+  .strike-replace .now{opacity:1}
+  .reveal .spotlight-stage .spotlight,.reveal .spotlight-stage .spotlight-dim{opacity:1!important;outline:none!important}
+  .reveal .slides .fragment.spot{display:none!important}
+  .spotlight-ring{transition:none!important}
+  .reveal .spotlight-stage .spotlight.current-fragment .spotlight-ring{opacity:1!important}
+  .reveal .hljs.has-highlights tr:not(.highlight-line){opacity:1}
+}
+html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.draw-path,
+html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.draw-path :is(path,line,polyline,polygon,circle,rect,ellipse){
+  stroke-dashoffset:0!important;opacity:1!important;visibility:visible!important}
+html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.callout-pop{opacity:1!important;visibility:visible!important;transform:none!important}
+html:is(.glr-pdf,.print-pdf) .strike-replace .was{opacity:.45;text-decoration-color:var(--key)}
+html:is(.glr-pdf,.print-pdf) .strike-replace .now{opacity:1}
+html:is(.glr-pdf,.print-pdf) .reveal .spotlight-stage .spotlight,
+html:is(.glr-pdf,.print-pdf) .reveal .spotlight-stage .spotlight-dim{opacity:1!important;outline:none!important}
+html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.spot{display:none!important}
+/* DeckTape (.glr-pdf) toont de ring per fragmentstap; de platgeslagen ?print-pdf heeft geen actief fragment */
+html.print-pdf .spotlight-ring{opacity:0!important}
+html:is(.glr-pdf,.print-pdf) .reveal .hljs.has-highlights tr:not(.highlight-line){opacity:1}
+
+/* ?print-pdf: reveal forceert display:block op elke slide, waardoor de flex-kolom
+   (footer onderaan) verdwijnt. Hier terugzetten; hoogte staat in de basisregel. */
+html.reveal-print .reveal .slides .pdf-page>section:not(.stack){display:flex!important;flex-direction:column;height:var(--slide-height,720px)}
+html.reveal-print .reveal .slides .pdf-page>section.slide-split-bleed{flex-direction:row}

@@ -120,33 +120,54 @@ P - Nabijheid  → Verwante elementen = samen geplaatst?
 ```
 ✅ WEL                              ❌ NIET
 ──────────────────────────────────────────────
-Space Grotesk (titels/labels)      Times New Roman
-Hanken Grotesk (broodtekst)        Meer dan 2 lettertypen
+Archivo 800 (titels)               Times New Roman
+Atkinson Hyperlegible (tekst,      Meer dan 2 lettertypefamilies
+  labels in Mono)
 ≥ 24pt (broodtekst)                < 20pt
 ≥ 36pt (titels)                    Gecentreerd (broodtekst)
 Links uitgelijnd                   ALL CAPS in titel/tekst
 Vet voor nadruk                    Onderstreept (= link)
-ALL CAPS alleen in badges          Groen (#76B800) als tekst op wit
+ALL CAPS alleen in badges          Groen (#8FE507) als tekst op wit
 ```
 
-**Fallback**: geen Space Grotesk/Hanken Grotesk beschikbaar? Gebruik dan Arial
-voor de hele presentatie (repetitie).
+**Fallback**: geen Archivo/Atkinson beschikbaar (bijv. in PowerPoint)? Gebruik
+dan Arial voor de hele presentatie (repetitie).
 
 ---
 
 ## 🌈 Kleuren - 60-30-10 met het GLR-palet
 
 ```
-60% → Canvas: wit #FFFFFF / gebroken wit #F4F4F6
-30% → Structuur: zwart #000000 / #111111
-10% → Accent: electric-lime #A6E22E of #76B800;
-       kobalt #002BFF spaarzaam (specifieke callouts)
+PER DIA (balans)
+60% → Canvas: wit #FFFFFF / #F0F2F4 (of de foto / het zwart op beeld- en donkere dia's)
+30% → Structuur: zwart #000000
+10% → Accent: GLR-groen #8FE507, altijd een vlak of kader
+
+OVER HET DECK (ritme, Sparkline)
+Wissel wit canvas ↔ beeld ↔ zwart.
+Nooit meer dan 3 witte kaart-/tekstdia's achter elkaar.
 
 Minimumcontrast: 4,5:1
-✅ Zwart op lime (13,5:1) · lime op zwart (13,5:1)
-✅ Kobalt op wit (7,5:1) · groen op wit → #416900 (6,5:1)
-❌ Wit op #76B800 (2,4:1) · #76B800 als tekst op wit (2,4:1, ook groot)
+✅ Zwart op groen (13,4:1) · groen op zwart (13,4:1)
+✅ Zwart op wit (21:1) · #666666 op wit (5,7:1)
+❌ Wit op #8FE507 (1,6:1) · #8FE507 als tekst op wit (1,6:1, ook groot)
 Tool: webaim.org/contrastchecker
+```
+
+---
+
+## 🎞️ Visueel ritme - layout per functie
+
+```
+Hook (Gagné 1), wendingen, casus, transfer / New Bliss
+  → slide-hero-scrim  (foto + scrim; scrim-left / scrim-bottom / scrim-card)
+AE-dia: sterke bewering + 1-2 callouts + beeld als bewijs
+  → slide-split-bleed (beeld tot de rand over de volle hoogte)
+Concept Test (Gagné 6), waarschuwing/misvatting, code- of architectuurreveal
+  → slide-invert      (donker)
+Proces, structuur, afweging, planning
+  → svg-blueprint     (reveal-slide-builder/templates/svg-blueprints.md)
+De rest: wit canvas, maximaal 3 achter elkaar
 ```
 
 ---
@@ -179,22 +200,31 @@ Doel: Minimaliseer Extraneous om Germane (leren) te maximaliseren
 
 ## 🎬 Progressive Disclosure - gebruiksaanwijzing
 
+### Reveal.js (standaard)
+```
+Lijst/rij opbouwen     → <!-- .element: class="fragment" -->
+Code stap voor stap    → ```javascript [1-3|5-8]
+Oorzaak → gevolg       → fragment draw-path op een svg-pad
+Aandacht sturen        → fragment spotlight (rest dimt tot 0,28)
+Misvatting vervangen   → fragment strike-replace (.was / .now)
+Label bij bewijs       → .callout-tag fragment callout-pop
+Overzicht → detail     → data-auto-animate + gelijke data-id
+```
+
 ### PowerPoint
 ```
 1. Selecteer tekst/object
 2. Tabblad Animaties
-3. "Verschijnen" of "Vervagen"
-4. Effectopties > "Per alinea"
-5. Trigger: "Bij klik"
+3. "Verschijnen" of "Vervagen" als opbouwstap, alleen voor segmentatie
+4. Effectopties > "Per alinea"; trigger: "Bij klik"
+5. Overzicht → detail: gebruik de overgang "Morph" (= auto-animate)
 ```
 
 ### Google Slides
 ```
 1. Selecteer tekst/object
-2. Invoegen > Animatie
-3. "In vervagen"
-4. Trigger: "Bij klik"
-5. ✅ "Per alinea"
+2. Invoegen > Animatie > "In vervagen", trigger "Bij klik", "Per alinea"
+3. Geen Morph beschikbaar: gebruik twee dia's met dezelfde objecten op andere plek
 ```
 
 **Wanneer?**
@@ -422,20 +452,23 @@ Witruimte = visuele ademruimte = cognitieve helderheid
 
 ---
 
-## 🎬 Animaties - snelregels
+## 🎬 Beweging - snelregels (Mayer)
 
 ```
-✅ WEL GEBRUIKEN
-- Verschijnen / Vervagen
-- "Bij klik"-trigger
-- "Per alinea"
-- Voor progressive disclosure
+✅ EPISTEMISCH (verplicht waar het leren erom vraagt)
+- data-auto-animate  ruimtelijke continuïteit: toestandswissel, 5 stappen
+                     → 1 stap met de rest in .context-strip, misvatting → model
+- fragment spotlight signalering: dim de rest, markeer wat je uitlegt (#8FE507)
+- fragment draw-path segmentatie: oorzaak-gevolg per klik in een svg
+- [1-3|5-8]          code per regelgroep, niet als muur van tekst
+- strike-replace / callout-pop  misvatting vervangen, label bij het bewijs
+- Altijd "bij klik", nooit automatisch
 
-❌ VERMIJDEN
-- Fly In, Spin, Bounce
-- Automatisch (timing)
-- Meerdere animaties op hetzelfde object
-- "Leuke" maar afleidende animaties
+❌ DECORATIEF (coherentieprincipe: extraneous load)
+- Slide-overgangen cube, zoom, concave, convex, wipes
+- Stuiterende, draaiende of vliegende (vanaf de rand) onderdelen
+- Beweging die blijft lopen op een stilstaande dia (lussen)
+- Meerdere effecten op hetzelfde object
 ```
 
 ---
@@ -463,6 +496,7 @@ Min 28-30 : Toegankelijkheidscontrole
 5. "Spreken > Lezen"
 6. "Denken, stemmen, overleggen"
 7. "Ontwerpen is onderwijzen"
+8. "Beweging bewijst, versiert nooit"
 ```
 
 ---
@@ -493,6 +527,9 @@ Relevant voor de inhoud? → Houden
 Mooi maar decoratief? → Verwijderen
 Afleidend? → Verwijderen
 Lage kwaliteit? → Vervangen
+Bestaat het beeld niet (metafoor, maatwerk)?
+  → Gemini-prompt in VISUAL_PROMPTS.md (afbeeldingen.md §8),
+    bestand in assets/NN-rol-onderwerp.png, aantal prompts melden
 ```
 
 ---
@@ -551,16 +588,20 @@ STRUCTUUR
 ☐ Peer Instruction-checkpoints ingepland
 
 ONTWERP
-☐ Max 2 lettertypen
+☐ Max 2 lettertypefamilies
 ☐ Lettertype ≥ 24pt
 ☐ Sterke uitlijning
 ☐ Contrast ≥ 4,5:1
+☐ Ritme: max. 3 witte dia's achter elkaar; hook/casus/transfer op beeld
+☐ Concept Tests en waarschuwingen op donker
 
 COGNITIEF
 ☐ 1 idee per slide
 ☐ Inhoudsslides: beweringstitel + visueel bewijs
 ☐ Geen tekst + vertelling
 ☐ Progressive disclosure toegepast
+☐ Beweging epistemisch, geen decoratieve overgangen
+☐ Gegenereerde beelden: VISUAL_PROMPTS.md bijgewerkt
 
 TOEGANKELIJKHEID
 ☐ Alt-tekst op afbeeldingen

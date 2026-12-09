@@ -7,6 +7,8 @@
    1. Les-timer   <div class="timer" data-timer="30:00"> ... </div>
       met daarin .t-dial (svg met .t-track/.t-prog), .t-time, .t-start, .t-reset
    2. Kleurenwiel <span class="harm-wheel" data-hues="0,6" data-shades="0"></span>
+   3. Ontbrekende beelden: een <img> of data-background-image zonder bestand
+      krijgt een blueprint-kader met de bestandsnaam (.visual-pending / .bg-pending)
 
    Zowel een klassieke IIFE (auto-init op DOMContentLoaded) als een
    programmatische API via window.GLRPlugins. */
@@ -178,15 +180,101 @@
     } catch (e) {}
   }
 
+  /* ------------------------------------- ontbrekende beelden (blueprint) --- */
+  /* Alleen relatieve paden: we lezen het ruwe attribuut, niet img.src (dat
+     wordt door de browser omgezet naar http://localhost/...). */
+  var EXTERNAL = /^(https?:|data:|blob:|mailto:|\/\/)/i;
+
+  function rawPath(value) {
+    var v = (value || '').trim();
+    return v && !EXTERNAL.test(v) ? v : '';
+  }
+
+  function markImgPending(img) {
+    var path = rawPath(img.getAttribute('src') || img.getAttribute('data-src'));
+    if (!path || img.dataset.glrPending === '1') return;
+    img.dataset.glrPending = '1';
+    var box = document.createElement('div');
+    box.className = ('visual-pending ' + (img.getAttribute('class') || '')).trim();
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'Beeld ontbreekt: ' + path);
+    box.setAttribute('data-src', path);
+    var w = parseFloat(img.getAttribute('width'));
+    var h = parseFloat(img.getAttribute('height'));
+    if (w > 0 && h > 0) box.style.setProperty('--ratio', w + ' / ' + h);
+    img.parentNode.insertBefore(box, img);
+    img.style.display = 'none';
+  }
+
+  function watchImg(img) {
+    if (img.dataset.glrPendingReady === '1') return;
+    if (!rawPath(img.getAttribute('src') || img.getAttribute('data-src'))) return;
+    img.dataset.glrPendingReady = '1';
+    if (img.complete && img.getAttribute('src') && img.naturalWidth === 0) markImgPending(img);
+    else img.addEventListener('error', function () { markImgPending(img); });
+  }
+
+  /* reveal kopieert de klassen van de <section> bij het aanmaken naar
+     .slide-background; daarom zetten we bg-pending op beide. */
+  function applyBgPending(section) {
+    var path = section.getAttribute('data-glr-bg-missing');
+    if (!path) return;
+    section.classList.add('bg-pending');
+    var bg = section.slideBackgroundElement;
+    if (bg) {
+      bg.classList.add('bg-pending');
+      bg.setAttribute('data-bg-pending', path);
+    }
+  }
+
+  function watchBackground(section) {
+    var path = rawPath(section.getAttribute('data-background-image'));
+    if (!path) return;
+    if (section.dataset.glrBgProbed !== '1') {
+      section.dataset.glrBgProbed = '1';
+      var probe = new Image();
+      probe.onerror = function () {
+        section.setAttribute('data-glr-bg-missing', path);
+        applyBgPending(section);
+      };
+      probe.src = path;
+    }
+    applyBgPending(section);
+  }
+
+  function initPendingVisuals(scope) {
+    var ctx = scope || document;
+    Array.prototype.forEach.call(ctx.querySelectorAll('.reveal .slides img'), watchImg);
+    Array.prototype.forEach.call(ctx.querySelectorAll('.reveal .slides section[data-background-image]'), watchBackground);
+    /* de achtergrondlagen bestaan pas na reveal's ready: nog eens kijken */
+    var R = window.Reveal;
+    if (R && R.on && !initPendingVisuals.hooked) {
+      initPendingVisuals.hooked = true;
+      R.on('ready', function () { initPendingVisuals(document); });
+    }
+  }
+
+  /* ------------------------------------------------------ pdf-export --- */
+  /* DeckTape rendert op scherm-media en laat fragmenten in beginstand staan.
+     html.glr-pdf laat de nieuwe bouwstenen daarom hun eindstand tonen
+     (zie "print / pdf" in glr-theme.css). Ook handmatig met ?pdf. */
+  function initExportMode() {
+    if (navigator.webdriver || /[?&]pdf(=|&|$)/.test(location.search)) {
+      document.documentElement.classList.add('glr-pdf');
+    }
+  }
+  initExportMode();
+
   /* ---------------------------------------------------------------- api --- */
   function initAll(scope) {
     var ctx = scope || document;
     Array.prototype.forEach.call(ctx.querySelectorAll('.timer'), initTimer);
     Array.prototype.forEach.call(ctx.querySelectorAll('.harm-wheel'), buildWheel);
+    initPendingVisuals(ctx);
   }
 
   function initAllWithProof(scope) { initAll(scope); initProof(); }
-  window.GLRPlugins = { initTimers: initTimer, initWheels: buildWheel, initAll: initAllWithProof, initProof: initProof };
+  window.GLRPlugins = { initTimers: initTimer, initWheels: buildWheel, initAll: initAllWithProof, initProof: initProof, initPendingVisuals: initPendingVisuals };
 
   function boot() { initAll(document); }
   if (document.readyState === 'loading') {

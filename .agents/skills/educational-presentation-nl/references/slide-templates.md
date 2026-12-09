@@ -11,13 +11,17 @@ Deze templates zijn kant-en-klare modellen voor de meest voorkomende slidettypes
 4. Valideer met de snelle checklist
 
 > **Standaardhuisstijl (GLR Media Creative)**: alle templates gebruiken
-> standaard Space Grotesk (titels/labels), Hanken Grotesk (broodtekst),
-> 0px-hoeken en het GLR-palet — canvas wit/gebroken wit, structuur zwart,
-> accent electric-lime `#A6E22E` (of `#76B800`), kobalt `#002BFF` spaarzaam.
-> Geverifieerd: zwart op lime en lime op zwart (13,5:1), kobalt op wit (7,5:1),
-> groen op wit alleen `#416900` (6,5:1). Verboden: wit op `#76B800` en
-> `#76B800`/`#A6E22E` als tekst op wit (2,4:1 / 1,6:1).
+> standaard Archivo (titels), Atkinson Hyperlegible (tekst en labels),
+> 0px-hoeken en het GLR-palet: canvas wit `#FFFFFF`/`#F0F2F4`, structuur zwart,
+> accent GLR-groen `#8FE507` (altijd een vlak). Geverifieerd: zwart op groen en
+> groen op zwart (13,4:1). Verboden: wit op groen en groen als tekst op wit
+> (1,6:1).
 > Details: [`design-system.md`](design-system.md).
+>
+> **Layout en ritme**: elk template heeft een regel **Reveal-layout** met de
+> klasse uit het thema. Wissel de layouts: nooit meer dan 3 witte kaart- of
+> tekstdia's achter elkaar. Beweging is altijd epistemisch (signaleren,
+> opbouwen, continuïteit) en nooit decoratief; zie `SKILL.md`.
 
 ---
 
@@ -31,10 +35,10 @@ Deze templates zijn kant-en-klare modellen voor de meest voorkomende slidettypes
 ║         WAAROM FAALT 90% VAN DE              ║
 ║              STARTUPS?                       ║
 ║                                              ║
-║         (Vraag in 44pt, vet, gecentreerd)    ║
+║         (Vraag in 44pt, vet, links)          ║
 ║                                              ║
-║    [Evocatieve afbeelding over volledig      ║
-║     scherm, lichte dekking voor contrast]    ║
+║    [Evocatieve foto over volledig scherm;    ║
+║     donkere scrim links voor contrast]       ║
 ║                                              ║
 ╚══════════════════════════════════════════════╝
 
@@ -45,6 +49,7 @@ meest voorkomende fatale fouten te verkennen en hoe je ze voorkomt.
 
 **Wanneer gebruiken**: voor onderwerpen waar je nieuwsgierigheid wilt wekken
 **Toegepast principe**: Gagné gebeurtenis 1 (aandacht trekken)
+**Reveal-layout**: `slide-hero-scrim scrim-left`: fullscreen foto, vraag links op de scrim. Beeld via `VISUAL_PROMPTS.md` (preset 1, 16:9, onderwerp rechts).
 
 ---
 
@@ -76,6 +81,7 @@ om informatieretentie te maximaliseren.
 
 **Wanneer gebruiken**: voor onderwerpen rond prestaties, efficiëntie
 **Toegepast principe**: Signalisering (sterk contrast), Gagné gebeurtenis 1
+**Reveal-layout**: `slide-invert`: zwarte dia, het cijfer als `.highlight` of in groen. Geen beeld nodig.
 
 ---
 
@@ -104,6 +110,7 @@ verbinding, brug naar "en daarom vandaag..."]
 
 **Wanneer gebruiken**: voor onderwerpen waar storytelling krachtig is
 **Toegepast principe**: Personalisatie, emotionele betrokkenheid
+**Reveal-layout**: `slide-hero-scrim scrim-card at-right`: onbedekte casusfoto met een zwart kaartje met groene rand, of `scrim-left` voor een stelling.
 
 ---
 
@@ -206,6 +213,7 @@ intuïtieve manier. [Werk elk punt uit terwijl je de afbeelding toont]
 
 **Wanneer gebruiken**: 70% van de inhoudsslides
 **Toegepast principe**: Multimedia, modaliteit, ruimtelijke contiguïteit
+**Reveal-layout**: wit canvas voor een uitleg met kernwoorden; kies `slide-split-bleed` zodra het beeld het bewijs is.
 
 ---
 
@@ -238,6 +246,7 @@ de moderne methode de voorkeur verdient]
 
 **Wanneer gebruiken**: voor vergelijkingen, "voor/na"
 **Toegepast principe**: Contrast, signalisering
+**Reveal-layout**: svg-blueprint 4 (misvatting versus model) of `slide-split-bleed split-60`; laat elke kant per klik verschijnen met `fragment`.
 
 ---
 
@@ -272,6 +281,7 @@ in elke fase gebeurt]
 
 **Wanneer gebruiken**: processen, methodologieën, frameworks
 **Toegepast principe**: Segmentatie, signalisering (nummers)
+**Reveal-layout**: svg-blueprint 1 (proces) met `fragment draw-path`: de pijlen tekenen zich per klik en de volgende stap verschijnt gelijk.
 
 ---
 
@@ -297,12 +307,13 @@ in elke fase gebeurt]
 ╚══════════════════════════════════════════════╝
 
 SPREKERSNOTITIES:
-[Onthul elk satellietconcept geleidelijk met animatie en leg
+[Licht elk satellietconcept per klik uit met een spotlight en leg
 de verbinding met het centrale concept uit]
 ```
 
 **Wanneer gebruiken**: complexe relaties, onderling verbonden systemen
 **Toegepast principe**: Progressive disclosure, ruimtelijke organisatie
+**Reveal-layout**: `.spotlight-stage` met `fragment spotlight` per satelliet; bij een 5-staps overzicht `data-auto-animate` met een `.context-strip`.
 
 ---
 
@@ -332,6 +343,7 @@ slide zijn je retrieval cues. Vertel vrij; lees niets voor.]
 
 **Wanneer gebruiken**: alle inhoudsslides (standaard); uitzondering: overgangs-, sectie- en agendaslides
 **Toegepast principe**: Assertion-Evidence (regels 1-3), multimedia, ruimtelijke contiguïteit, modaliteit
+**Reveal-layout**: `slide-split-bleed` met foto of illustratie als bewijs en 1–2 callouts, of een svg-blueprint (2 afweging, 3 architectuur, 5 tijdlijn); labels bij het bewijs als `.callout-tag.fragment.callout-pop`.
 
 ---
 
@@ -405,6 +417,7 @@ veelvoorkomende fouten te vermijden.
 
 **Wanneer gebruiken**: om grenzen te verduidelijken, fouten te vermijden
 **Toegepast principe**: Contrast (goed vs. slecht), leren van fouten
+**Reveal-layout**: `.morph-card.is-wrong` in `data-auto-animate`, of `fragment strike-replace`: de misvatting wordt doorgestreept, de correctie verschijnt ernaast.
 
 ---
 
@@ -537,6 +550,7 @@ SPREKERSNOTITIES:
 
 **Wanneer gebruiken**: als actief checkpoint elke 10-15 minuten (Gagné gebeurtenis 6)
 **Toegepast principe**: Peer Instruction (Mazur), retrieval practice, actief leren
+**Reveal-layout**: `slide-invert`: de concepttoets als donkere dia; het juiste antwoord is `.glr-card--accent.fragment.custom` en verschijnt pas na het herstemmen.
 
 ---
 
@@ -576,6 +590,7 @@ Anticipeer op veelvoorkomende fouten en benoem ze.]
 
 **Wanneer gebruiken**: na ELKE oefening
 **Toegepast principe**: onmiddellijke feedback, corrigerende informatie
+**Reveal-layout**: `slide-invert` direct na de concepttoets, met svg-blueprint 4 om de misvatting weg te nemen.
 
 ---
 
@@ -647,6 +662,7 @@ Faciliteer het delen indien mogelijk.]
 
 **Wanneer gebruiken**: altijd aan het einde van de presentatie
 **Toegepast principe**: transfer naar de praktijk, commitment
+**Reveal-layout**: `slide-hero-scrim scrim-bottom`: de transfervraag onderin op een foto van de eigen praktijk.
 
 ---
 
@@ -663,7 +679,7 @@ Faciliteer het delen indien mogelijk.]
 ║      het niet goed genoeg.                   ║
 ║                                        "     ║
 ║                                              ║
-║     (32pt, cursief, gecentreerd)             ║
+║     (32pt, cursief, links)                   ║
 ║                                              ║
 ║     — Albert Einstein                        ║
 ║     (20pt, rechts uitgelijnd)                ║
@@ -677,6 +693,7 @@ verbind het dan met je boodschap]
 
 **Wanneer gebruiken**: om een punt te versterken, als overgang
 **Toegepast principe**: emotionele impact, autoriteit
+**Reveal-layout**: `slide-hero-scrim scrim-card` of `slide-invert`: het citaat als groot, rustig vlak.
 
 ---
 
@@ -690,8 +707,8 @@ verbind het dan met je boodschap]
 ║                                              ║
 ║         DE ONTWERPPRINCIPES                  ║
 ║                                              ║
-║         (48pt, vet, gecentreerd,             ║
-║          accentkleur op neutrale achtergrond)║
+║         (48pt, vet, links,                   ║
+║          groen vlak achter het kernwoord)    ║
 ║                                              ║
 ║                                              ║
 ╚══════════════════════════════════════════════╝
@@ -702,6 +719,7 @@ SPREKERSNOTITIES:
 
 **Wanneer gebruiken**: tussen grote secties
 **Toegepast principe**: Segmentatie, duidelijke structuur
+**Reveal-layout**: `slide-invert`: de sectieovergang als donkere dia is de ritmebreker.
 
 ---
 
@@ -739,8 +757,8 @@ SPREKERSNOTITIES:
 ║                +47%                          ║
 ║                                              ║
 ║            (140pt, vet,                      ║
-║            accentkleur,                      ║
-║            gecentreerd)                      ║
+║            groen of wit op zwart,            ║
+║            links)                            ║
 ║                                              ║
 ║            groei                             ║
 ║            (28pt, onder het cijfer)          ║
@@ -755,6 +773,7 @@ leg dan de context uit]
 
 **Wanneer gebruiken**: voor de emotionele impact van een kerncijfer
 **Toegepast principe**: Signalisering (extreem contrast), less is more
+**Reveal-layout**: `slide-invert`: het kerncijfer groot op zwart, in wit of in groen.
 
 ---
 
@@ -809,6 +828,24 @@ eindig met een concrete call-to-action.]
 
 **Wanneer gebruiken**: laatste inhoudelijke slide, vóór bedankt/contact
 **Toegepast principe**: Sparkline (Duarte), emotionele verbinding, call-to-action
+**Reveal-layout**: `slide-hero-scrim scrim-bottom`: foto van de gewenste toekomst, de New Bliss onderin op de scrim.
+
+---
+
+## SVG-BLUEPRINTS (visueel bewijs bij Assertion-Evidence)
+
+Gaat de bewering van de titel over een proces, structuur, afweging, misvatting
+of planning, gebruik dan een inline `<svg>` en geen rij tekstkaarten. De
+kant-en-klare, huisstijlgetrouwe diagrammen staan in
+[`reveal-slide-builder/templates/svg-blueprints.md`](../../reveal-slide-builder/templates/svg-blueprints.md).
+
+| Blueprint | Past bij template | Bloom-niveau | Beweging |
+|-----------|-------------------|--------------|----------|
+| 1 · Proces / pipeline | 4C | Begrijpen, Toepassen | `fragment draw-path` |
+| 2 · 2×2-afwegingsmatrix | 4E, 6C | Analyseren, Evalueren | `fragment spotlight` per kwadrant |
+| 3 · Gelaagde architectuur met zoom | 4D, 4E | Begrijpen, Analyseren | `data-auto-animate` + `data-id` |
+| 4 · Misvatting versus mentaal model | 4B, 5B, 7A | Begrijpen, Evalueren | `spotlight`, `strike-replace`, `callout-pop` |
+| 5 · Tijdlijn / sprintstrook | 4C, 9A | Onthouden, Toepassen | `fragment draw-path` |
 
 ---
 
@@ -827,11 +864,12 @@ eindig met een concrete call-to-action.]
 ├─ Voorkennis ophalen → Template 3A
 │
 ├─ Hoofdinhoud
-│  └─ Declaratieve bewering + visueel bewijs → Template 4E (standaard)
+│  └─ Declaratieve bewering + visueel bewijs → Template 4E (standaard; split-bleed)
 │  └─ Concept + details → Template 4A
-│  └─ Vergelijking A vs. B → Template 4B
-│  └─ Stappenproces → Template 4C
-│  └─ Complexe relaties → Template 4D
+│  └─ Vergelijking A vs. B → Template 4B (svg-blueprint 4)
+│  └─ Stappenproces → Template 4C (svg-blueprint 1)
+│  └─ Complexe relaties → Template 4D (spotlight of svg-blueprint 3)
+│  └─ Afweging / planning → svg-blueprint 2 / 5
 │
 ├─ Voorbeelden/begeleiding
 │  └─ Demonstratie → Template 5A
@@ -873,7 +911,7 @@ eindig met een concrete call-to-action.]
 ### Aanpasbare variabelen
 
 ✅ **Aan te passen aan de context**:
-- Accentkleur (standaard: GLR electric-lime `#A6E22E`; pas alleen aan volgens merk)
+- Accentkleur (standaard: GLR-groen `#8FE507`; pas alleen aan volgens merk)
 - Specifieke afbeeldingen
 - Inhoudstekst
 - Iconen (samenhangende stijl)
@@ -891,18 +929,22 @@ eindig met een concrete call-to-action.]
 ### Presentatie van 15 minuten (voorbeeldstructuur)
 
 ```
-Slide 1 : Template 1B (Schok-statistiek)
-Slide 2 : Template 2A (Doelen)
-Slide 3 : Template 3A (Voorkennis)
-Slides 4-6 : Template 4A (Hoofdinhoud, 3 concepten)
-Slide 7 : Template 5A (Uitgewerkt voorbeeld)
-Slide 8 : Template 6A (Oefening)
-Slide 9 : Template 7A (Feedback)
-Slide 10 : Template 9A (Toepassing)
-Slide 11 : Template 10E (Bedankt)
+Slide  Template                          Layout                          Ritme
+1      1B  Schok-statistiek              slide-invert                    ■ donker
+2      2A  Doelen                        wit                             □
+3      3A  Voorkennis                    wit                             □
+4      4E  Hoofdinhoud 1 (AE)            slide-split-bleed               ▨ beeld
+5      4C  Hoofdinhoud 2 (proces)        svg-blueprint 1                 □
+6      4A  Hoofdinhoud 3                 wit                             □
+7      5A  Uitgewerkt voorbeeld          wit                             □  (3e witte dia)
+8      6C  Concepttoets                  slide-invert                    ■ donker
+9      7A  Feedback (blueprint 4)        slide-invert                    ■ donker
+10     9A  Toepassing                    slide-hero-scrim scrim-bottom   ▨ beeld
+11     10E Bedankt                       wit                             □
 ```
 
-Totaal: ~11 slides voor 15 min (comfortabel)
+Totaal: ~11 slides voor 15 min (comfortabel). Nergens meer dan 3 witte dia's
+achter elkaar: foto-, split-bleed- en donkere dia's zijn de ritmebrekers.
 
 ---
 
@@ -918,6 +960,9 @@ Voor elke slide die je maakt op basis van een template:
 ☐ Uitlijning gerespecteerd (raster)
 ☐ Witruimte behouden
 ☐ Consistent met eerdere slides (repetitie)
+☐ Layout past bij de functie en breekt het ritme (max. 3 witte dia's achter elkaar)
+☐ Beweging is epistemisch (spotlight, draw-path, auto-animate, stapsgewijze code), nooit decoratief
+☐ Proces/structuur/afweging als svg-blueprint, niet als rij kaarten
 ☐ 1 enkel hoofdidee
 ☐ Sprekersnotities ingevuld
 ```
