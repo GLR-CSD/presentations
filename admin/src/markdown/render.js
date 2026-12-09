@@ -20,9 +20,10 @@ const BLOCK_OPEN = new Set(['hr', 'heading_open', 'paragraph_open', 'bullet_list
  * geneste onderdeel terugvinden.
  */
 export function renderSlideBody(body, { annotate = false } = {}) {
-  if (!annotate) return md.render(body || '');
   const env = {};
   const tokens = md.parse(body || '', env);
+  applyStandaloneElementComments(tokens);
+  if (!annotate) return md.renderer.render(tokens, md.options, env);
   let n = 0;
   for (let ti = 0; ti < tokens.length; ti += 1) {
     const t = tokens[ti];
@@ -37,7 +38,7 @@ export function renderSlideBody(body, { annotate = false } = {}) {
       t.content = annotateHtml(t.content, n);
       n += 1;
     } else if (t.type === 'fence' || t.type === 'code_block') {
-      t.meta = { bi: n };
+      t.meta = { ...(t.meta || {}), bi: n };
       n += 1;
     } else if (BLOCK_OPEN.has(t.type)) {
       t.attrSet('data-bi', String(n));
@@ -46,6 +47,25 @@ export function renderSlideBody(body, { annotate = false } = {}) {
     }
   }
   return md.renderer.render(tokens, md.options, env);
+}
+
+/**
+ * Een losse `<!-- .element: … -->` direct onder een codeblok geldt (net als in reveal.js)
+ * voor dat blok: de attributen komen op de `<pre>`, zodat bijv. `class="code-lg"` zichtbaar is.
+ */
+function applyStandaloneElementComments(tokens) {
+  for (let i = 1; i < tokens.length; i += 1) {
+    const t = tokens[i];
+    const prev = tokens[i - 1];
+    if (t.type !== 'html_block' || t.level !== 0 || prev.type !== 'fence') continue;
+    const m = /^\s*<!--\s*\.element:\s*([\s\S]*?)-->\s*$/.exec(t.content);
+    if (!m || !prev.map || !t.map || t.map[0] !== prev.map[1]) continue;
+    const re = /([A-Za-z_:][-\w:.]*)\s*=\s*"([^"]*)"/g;
+    let a;
+    prev.meta = prev.meta || {};
+    prev.meta.preAttrs = prev.meta.preAttrs || [];
+    while ((a = re.exec(m[1]))) prev.meta.preAttrs.push([a[1], a[2]]);
+  }
 }
 
 /**
@@ -69,16 +89,46 @@ function applyElementComment(open, inline) {
   if (prev && prev.type === 'text' && prev.content.trim() === '') kids.pop();
 }
 
+/* ------------------------------------------------- asset-overrides (preview) --- */
+
+/**
+ * In-memory vervangers voor relatieve asset-paden: een net geplakte afbeelding staat
+ * (nog) niet op de server maar als blob-URL. Zo tonen preview, miniaturen en editor hem meteen.
+ */
+const overrides = new Map();
+export const normalizeAssetPath = (p) => String(p || '').trim().replace(/^(?:\.\/)+/, '');
+
+export function setAssetOverride(relPath, url) {
+  const key = normalizeAssetPath(relPath);
+  if (!key) return;
+  const prev = overrides.get(key);
+  if (prev && prev !== url && prev.startsWith('blob:')) { try { URL.revokeObjectURL(prev); } catch { /* geen DOM */ } }
+  overrides.set(key, url);
+}
+export function getAssetOverride(relPath) { return overrides.get(normalizeAssetPath(relPath)) || null; }
+export function hasAssetOverride(relPath) { return overrides.has(normalizeAssetPath(relPath)); }
+export function clearAssetOverrides() {
+  for (const url of overrides.values()) if (url.startsWith('blob:')) { try { URL.revokeObjectURL(url); } catch { /* geen DOM */ } }
+  overrides.clear();
+}
+
+const ABSOLUTE = /^(?:[a-z][a-z0-9+.-]*:|\/|#|data:)/i;
+
 /** Maakt relatieve `src`/`data-src`/`poster`-paden absoluut t.o.v. `base` (alleen voor preview/miniaturen). */
 export function resolveAssets(html, base) {
-  if (!base) return html;
-  return html.replace(/(\s(?:src|data-src|poster|data-background-image)=")(?!(?:[a-z][a-z0-9+.-]*:|\/|#|data:))([^"]+)"/gi, (m, pre, url) => `${pre}${base}${url}"`);
+  if (!base && !overrides.size) return html;
+  return html.replace(/(\s(?:src|data-src|poster|data-background-image)=")(?!(?:[a-z][a-z0-9+.-]*:|\/|#|data:))([^"]+)"/gi, (m, pre, url) => {
+    const over = overrides.get(normalizeAssetPath(url));
+    return `${pre}${over || `${base}${normalizeAssetPath(url)}`}"`;
+  });
 }
 
 /** Relatief achtergrondpad → absoluut t.o.v. `base` (alleen voor preview/miniaturen). */
 export function resolveBackground(url, base) {
-  if (!base || !url || /^(?:[a-z][a-z0-9+.-]*:|\/|#|data:)/i.test(url)) return url;
-  return `${base}${url}`;
+  if (!url || ABSOLUTE.test(url)) return url;
+  const over = overrides.get(normalizeAssetPath(url));
+  if (over) return over;
+  return base ? `${base}${normalizeAssetPath(url)}` : url;
 }
 
 /** Zet de `<!-- .slide: ... -->`-attributen om naar HTML-attributen. */

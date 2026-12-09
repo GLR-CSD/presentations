@@ -89,6 +89,8 @@ function prettifyName(slug) {
  */
 function isDeckMarkdown(file) {
   if (path.basename(file) === 'slides.md') return true;
+  // VISUAL_PROMPTS.md (Gemini-beeldprompts) staat naast slides.md maar is nooit een presentatie.
+  if (/^VISUAL_PROMPTS\.md$/i.test(path.basename(file))) return false;
   try {
     return /^(---|<!--\s*frontmatter)/.test(fs.readFileSync(file, 'utf8'));
   } catch {

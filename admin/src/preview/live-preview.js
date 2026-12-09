@@ -16,6 +16,12 @@ import { renderSlideBody, slideAttrsToHtml, resolveAssets, resolveBackground } f
 import { QuickBar } from '../ui/quick-actions.js';
 import { ResizeHandles } from '../ui/resize-handles.js';
 
+/** Attributen die `_syncAttrs` altijd eerst wist (naast wat de vorige render zette). */
+const SYNC_ATTRS = ['class', 'data-background-color', 'data-background-image', 'data-background-size',
+  'data-background-position', 'data-background-opacity', 'data-background-video', 'data-background-iframe',
+  'data-state', 'data-visibility', 'data-auto-animate', 'data-transition', 'data-background-transition',
+  'data-glr-bg-missing', 'data-glr-bg-probed', 'data-bg-pending'];
+
 const REVEAL_SCRIPTS = [
   'vendor/reveal/reveal.js',
   'vendor/reveal/plugin/markdown/markdown.js',
@@ -66,6 +72,7 @@ export class LivePreviewController {
     this.hoverEl = null;
     this.selEl = null;
     this.handlers = {};
+    this._syncedAttrs = new WeakMap();
   }
 
   /** Callbacks: onPick, onResolve, onAction, getBarState, canEditText, onTextEdit, onTextEditEnd. */
@@ -179,6 +186,15 @@ export class LivePreviewController {
     if (state) window.Reveal.slide(state.h, state.v);
     else window.Reveal.slide(0, 0);
     this._postRender();
+  }
+
+  /**
+   * Een asset (bijv. een net geplakt beeld) is veranderd: bouw ALLE slides opnieuw op, zodat elke
+   * slide die het pad gebruikt (achtergrond én `<img>`) het echte beeld toont in plaats van het
+   * blueprint-vlak, en laat Reveal de achtergronden opnieuw synchroniseren.
+   */
+  refreshAssets() {
+    this.rebuild();
   }
 
   /** Toon een specifieke slide (bijv. na klik in de sorter). */
@@ -307,13 +323,17 @@ export class LivePreviewController {
   }
 
   _syncAttrs(section, slide) {
-    for (const attr of ['class', 'data-background-color', 'data-background-image', 'data-background-size',
-      'data-background-position', 'data-background-opacity', 'data-state', 'data-visibility']) {
-      section.removeAttribute(attr);
-    }
+    // Verwijder alles wat we de vorige keer zetten, plus de vaste lijst en de vlaggen van
+    // GLRPlugins.initPendingVisuals: anders blijft een slide "ontbrekend" na een layoutwissel of
+    // blijft `data-auto-animate` staan nadat het uit de bron is gehaald.
+    const prev = this._syncedAttrs.get(section) || [];
+    for (const attr of new Set([...SYNC_ATTRS, ...prev])) section.removeAttribute(attr);
+    const set = [];
     for (const [k, v] of Object.entries(slide.attrsData || {})) {
       section.setAttribute(k, k === 'data-background-image' ? resolveBackground(v, this.baseUrl) : v);
+      set.push(k);
     }
+    this._syncedAttrs.set(section, set);
   }
 
   _applyExtraCss(css) {
@@ -328,7 +348,14 @@ export class LivePreviewController {
 
   _postRender(section) {
     // GLR-componenten (timers/kleurenwielen), highlight en KaTeX opnieuw.
-    try { if (window.GLRPlugins) window.GLRPlugins.initAll(section || document); } catch { /* noop */ }
+    try {
+      if (window.GLRPlugins) {
+        window.GLRPlugins.initAll(section || document);
+        // `initAll(section)` ziet de <section> zelf niet (alleen nakomelingen): achtergronden apart bijwerken,
+        // zodat een ontbrekend `data-background-image` het blueprint-vlak krijgt (en weer verliest na plakken).
+        window.GLRPlugins.initPendingVisuals(document);
+      }
+    } catch { /* noop */ }
     // Het highlight-plugin highlight alleen bij init; hier dus elk (nieuw) codeblok zelf (incl. regel-highlights).
     try {
       const hl = window.Reveal.getPlugin('highlight');

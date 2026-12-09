@@ -6,6 +6,7 @@
  * (zodat de verliesvrije brug het terugschrijven naar Markdown doet).
  */
 import { bodyToDoc, blockToMarkdown } from '../markdown/bridge.js';
+import { validateLineSteps } from './motion.js';
 import { escapeText } from './html-tree.js';
 import { CODE_LANGS } from './parsers.js';
 
@@ -76,7 +77,7 @@ export function markdownForm(node) {
         label: 'Codeblok', icon: 'code',
         fields: [
           { kind: 'select', label: 'Taal', value: lang, options: known ? CODE_LANGS : [...CODE_LANGS, [lang, lang]], applyMd: (n, v) => rebuild(n, { lang: v }) },
-          { kind: 'text', label: 'Regel-highlights (bijv. 1-3|5)', badge: 'fence [..]', value: node.attrs.highlight || '', applyMd: (n, v) => rebuild(n, { highlight: v }) },
+          { kind: 'text', label: 'Stapsgewijze regel-focus (bijv. 1-3|5-8)', badge: 'fence [..]', value: node.attrs.highlight || '', validate: validateLineSteps, applyMd: (n, v) => rebuild(n, { highlight: v.trim() }) },
           { kind: 'toggle', label: 'Terminal-kader', badge: '.terminal-window', value: false, applyMd: (n, v) => (v ? [{ type: 'htmlBlock', attrs: { html: terminalHtml({ lang: n.attrs.lang || 'bash', highlight: n.attrs.highlight, text: (n.content || []).map((c) => c.text || '').join('') }) } }] : [n]) },
           { kind: 'code', label: 'Code', value: code, applyMd: (n, v) => [{ ...n, content: v ? [{ type: 'text', text: v }] : [] }] },
         ],

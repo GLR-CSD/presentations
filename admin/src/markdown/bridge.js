@@ -26,10 +26,19 @@ export function bodyToDoc(body) {
 function buildBlocks(tokens, start, end) {
   const blocks = [];
   let i = start;
+  // Eindregel van het vorige top-level blok. Sluit-tokens (`heading_close`, …) hebben
+  // `map === null`; daarom lezen we de regel van het openende of op zichzelf staande token.
+  let prevEnd = -1;
   while (i < end) {
     const t = tokens[i];
+    const endBefore = prevEnd;
+    if (t.map && t.level === 0) prevEnd = t.map[1];
     if (t.type === 'html_block') {
-      blocks.push(htmlBlockNode(t.content));
+      const node = htmlBlockNode(t.content);
+      // Een comment direct onder het vorige blok (zonder lege regel), bijv.
+      // `<!-- .element: class="code-lg" -->` onder een fence of kop: bewaar die nabijheid.
+      if (node.type === 'commentBlock' && endBefore >= 0 && t.map && t.map[0] === endBefore) node.attrs.tight = true;
+      blocks.push(node);
       i += 1;
     } else if (t.type === 'fence' || t.type === 'code_block') {
       blocks.push(codeBlockNode(t));
@@ -180,7 +189,13 @@ function codeBlockNode(token) {
 
 /** Zet een ProseMirror-doc (JSON) terug naar slide-Markdown. */
 export function docToBody(doc) {
-  return (doc.content || []).map(blockToMarkdown).join('\n\n');
+  let out = '';
+  (doc.content || []).forEach((node, i) => {
+    // Een `tight` commentBlock stond in de bron direct onder het vorige blok.
+    const sep = i === 0 ? '' : (node.type === 'commentBlock' && node.attrs && node.attrs.tight ? '\n' : '\n\n');
+    out += sep + blockToMarkdown(node);
+  });
+  return out;
 }
 
 export function blockToMarkdown(node) {

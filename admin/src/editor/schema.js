@@ -94,7 +94,7 @@ export const CommentBlock = Node.create({
   atom: true,
   selectable: true,
   addAttributes() {
-    return { comment: { default: '' } };
+    return { comment: { default: '' }, tight: { default: false } };
   },
   parseHTML() {
     return [{ tag: 'div[data-glr-block="comment"]' }];

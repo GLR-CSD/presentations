@@ -14,6 +14,7 @@
  * chips, section, repeater. De UI staat in ui/form-kit.js.
  */
 import * as T from './html-tree.js';
+import { validateLineSteps } from './motion.js';
 
 const K = T.elementChildren;
 const has = T.hasClass;
@@ -454,9 +455,16 @@ def({
         apply: (s, nn, v) => { const c = codeOf(nn); return c ? T.swapClass(s, c, T.classesOf(c).filter((x) => x.startsWith('language-')), v ? `language-${v}` : '') : s; },
       });
       fields.push({
-        kind: 'text', label: 'Regel-highlights (bijv. 1-3|5)', badge: 'data-line-numbers', value: T.getAttr(code, 'data-line-numbers') || '',
+        kind: 'text', label: 'Stapsgewijze regel-focus (bijv. 1-3|5-8)', badge: 'data-line-numbers', value: T.getAttr(code, 'data-line-numbers') || '', validate: validateLineSteps,
         apply: (s, nn, v) => { const c = codeOf(nn); if (!c) return s; return v === '' ? (T.hasAttr(c, 'data-line-numbers') ? T.removeAttr(s, c, 'data-line-numbers') : s) : T.setAttr(s, c, 'data-line-numbers', v); },
       });
+      const pre = n.tag === 'pre' ? n : T.elementChildren(n).length ? (function find(x) { let hit = null; T.walk(x, (e) => { if (!hit && e.tag === 'pre') hit = e; return !hit; }); return hit; }(n)) : null;
+      if (pre) {
+        fields.push({
+          kind: 'toggle', label: 'Grote letters voor de achterste rij', badge: '.code-lg', value: T.hasClass(pre, 'code-lg'),
+          apply: (s2, nn, v) => { let target = nn.tag === 'pre' ? nn : null; if (!target) T.walk(nn, (e) => { if (!target && e.tag === 'pre') target = e; return !target; }); return target ? T.setClass(s2, target, 'code-lg', !!v) : s2; },
+        });
+      }
       fields.push({
         kind: 'code', label: 'Code', value: T.rawTextOf(src, code),
         apply: (s, nn, v) => { const c = codeOf(nn); return c ? T.setText(s, c, v) : s; },

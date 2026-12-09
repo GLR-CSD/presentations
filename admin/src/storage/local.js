@@ -128,3 +128,25 @@ export async function readInputText(dirHandle, name) {
   doc.querySelectorAll('script,style').forEach((n) => n.remove());
   return (doc.body.innerText || doc.body.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
 }
+
+/** Namen van de bestanden in een submap van de gekoppelde map (leeg als de map niet bestaat). */
+export async function listFilesInDir(dirHandle, relativePath) {
+  try {
+    let dir = dirHandle;
+    for (const part of relativePath.split('/').filter(Boolean)) dir = await dir.getDirectoryHandle(part);
+    const names = [];
+    for await (const [name, handle] of dir.entries()) if (handle.kind === 'file') names.push(name);
+    return names;
+  } catch {
+    return [];
+  }
+}
+
+/** Leest een tekstbestand uit de gekoppelde map; `null` als het niet bestaat. */
+export async function readFileFromDirIfExists(dirHandle, relativePath) {
+  try {
+    return await readFileFromDir(dirHandle, relativePath);
+  } catch {
+    return null;
+  }
+}
