@@ -145,8 +145,45 @@ Zet de klassen op de `<figure>`; een kale `<figure>` vult de volle breedte (oud 
 | `img-r16x9` / `img-r4x3` / `img-r1x1` / `img-r3x4` | Verhouding van het kader (met `img-cover`) |
 | `img-center` / `img-right` | Uitlijning (standaard links) |
 
-Achtergrondafbeelding per slide: `<!-- .slide: data-background-image="assets/x.jpg" data-background-size="cover" data-background-opacity="0.5" -->`.
+Achtergrondafbeelding per slide: `<!-- .slide: data-background-image="assets/x.jpg" data-background-size="cover" -->`. Maak de foto niet donkerder met `data-background-opacity`; gebruik een scrim (zie "Editoriale layouts" hieronder), dan blijft de foto helder en de tekst leesbaar.
 Een `data-placeholder` op de figure markeert een leeg beeldvak dat de Studio vult bij het invoegen van een afbeelding.
+
+## Editoriale layouts & epistemische motion
+
+Alles hieronder staat in `shared/css/glr-theme.css`; gebruik de klassen, schrijf geen eigen CSS. Beelden zet je in `assets/`. Zolang een bestand ontbreekt, toont de slide een blueprint-vlak met de bestandsnaam (`glr-plugins.js`); zodra het bestand er staat, verdwijnt dat vanzelf.
+
+**Layouts (klasse op de slide: `<!-- .slide: class="…" -->`)**
+
+| Klasse | Gebruik |
+|---|---|
+| `slide-hero-scrim scrim-left` | fullscreen foto met donkere gradient links; tekst links (hooks, stellingen). Plus `data-background-image` en `data-background-size="cover"` |
+| `slide-hero-scrim scrim-bottom` | gradient onderaan; kop en vraag onderin (transfervragen) |
+| `slide-hero-scrim scrim-card` (+ `at-right` / `at-bottom`) | onbedekte foto met zwart kaartje (`<div class="scrim-card__panel">`) met groene rand |
+| `slide-split-bleed split-image-right` (+ `split-60` / `split-40`) | beeld tot de rand over de volle hoogte; `<div class="split-text">` + `<div class="split-media"><img …></div>` |
+| `slide-split-bleed split-image-left` | hetzelfde, beeld links |
+| `slide-invert` | donkere slide (kaarten, tabellen, pills, accenten); voor wendingen, haken en Concept Tests |
+
+Schrijf de HTML in een split-slide en in een `scrim-card__panel` **zonder lege regels** tussen de tags, anders breekt de markdown-parser het blok af.
+
+**Beweging die inhoud afdwingt**
+
+| Klasse | Gebruik |
+|---|---|
+| `<!-- .slide: data-auto-animate -->` + `data-id` | twee slides in elkaar laten overlopen; zet dezelfde `data-id` op de elementen die moeten blijven, **ook `data-id="footer"` op `.footer`**, anders knippert het paginanummer |
+| `.step-map` + `.step` → `.context-strip` + `.step` | overzicht op slide A krimpt naar een contextbalk op slide B; de actieve stap `.is-active` |
+| `.morph-card` (+ `.is-wrong`) → `.morph-focus` | misvatting → correctie of voor → na |
+| `.spotlight-stage` + `fragment spotlight` | het actieve onderdeel krijgt een groene rand, de rest dimt naar 0.28 |
+| `.spotlight-stage` + `.spot fragment` (`--x --y --w --h`) | overlay op een beeld: alles buiten het gebied wordt donker. Los type, niet combineren met `spotlight` |
+| `fragment draw-path` | svg-pijl of -lijn tekent zich per klik; zet `pathLength="1"` op de vorm |
+| `fragment strike-replace` met `.was` en `.now` | misvatting wordt doorgestreept, correctie verschijnt ernaast |
+| `.evidence-stage` + `.callout-tag.fragment.callout-pop` (`--x --y`) | label direct op het bewijs (ruimtelijke nabijheid) |
+| `<!-- .element: class="code-lg" -->` na een codeblok | groter lettertype; bij `[1-3\|5-9]` krijgen de actieve regels een groene balk en dimt de rest |
+
+**Regels**
+- Beweging is alleen voor signalering, opbouw en continuïteit. Decoratieve overgangen (zoom, convex, concave, vlieg-in per fragment, draaien, stuiteren) zijn niet toegestaan.
+- Auto-animate staat in de template op `cubic-bezier(0.22, 1, 0.36, 1)` en 0,55 s; verander dat niet per deck.
+- Bij `prefers-reduced-motion` valt alles terug op direct wisselen. In de pdf (DeckTape, `?pdf` of afdrukken) tonen `draw-path`, `callout-pop`, `strike-replace` en de code hun eindstand, zonder dimmen. Gewone `.fragment`-elementen blijven in de pdf in beginstand (DeckTape draait zonder `--fragments`).
+- De scrim zit op de achtergrondlaag, niet op de slide zelf; zet dus geen eigen `background` op een `slide-hero-scrim`.
 
 ## Code-blokken
 

@@ -66,6 +66,9 @@ export function buildHtmlShell({ prefix, mdFile, title }) {
     slideNumber: false,
     transition: 'slide',
     backgroundTransition: 'fade',
+    autoAnimateEasing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    autoAnimateDuration: 0.55,
+    autoAnimateUnmatched: true,
     katex: { local: '${prefix}shared/vendor/katex' },
     chalkboard: { color: ['#000000', '#8FE507'] },
     customcontrols: {
