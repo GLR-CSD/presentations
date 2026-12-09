@@ -52,5 +52,11 @@ const fix = analyzeDeck(withTr('<!-- .slide: data-transition="zoom" -->'), 0).fi
 const fr = fix.actions[0].run('## Slide', '');
 ok(fr.attrs && !('data-transition' in fr.attrs), 'slide-actie verwijdert data-transition');
 
+// Een live formulier-demo is visueel bewijs; platte tekst niet.
+const demoSlide = '<p class="kicker">Concept</p>\n\n## Een formulier verstuurt de velden\n\n<div class="browser"><form><input type="text" aria-label="Naam"></form></div>\n\nEen alinea met uitleg.';
+const textSlide = '<p class="kicker">Concept</p>\n\n## Een formulier verstuurt de velden\n\nEen alinea met uitleg.';
+ok(!has(mk([demoSlide]), 0, 'deck:evidence'), 'live formulier-demo telt als visueel bewijs');
+ok(has(mk([textSlide]), 0, 'deck:evidence'), 'platte tekst heeft nog steeds geen visueel bewijs');
+
 console.log(failures ? `✖ test:coach: ${failures} fout(en)` : '✔ test:coach geslaagd.');
 process.exit(failures ? 1 : 0);
