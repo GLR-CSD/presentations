@@ -545,7 +545,7 @@ figure img,.video-wrap video{border-radius:0}
    .slide-invert is al meegenomen in de .dark-regels hierboven.
    Beweging dient alleen cognitieve signalering (spotlight, opbouw van een
    oorzaak-gevolgketen, misvatting -> correctie). Geen decoratieve overgangen.
-   Hoofdgroen = var(--mark) (#8FE507); zwarte tekst erop is 14:1.
+   Hoofdgroen = var(--mark) (#8FE507); zwarte tekst erop is 13,4:1.
    ===================================================================== */
 :root{
   --ease-out-quint:cubic-bezier(.22,1,.36,1);
@@ -710,6 +710,10 @@ figure img,.video-wrap video{border-radius:0}
   opacity:1;visibility:inherit;pointer-events:none;box-sizing:border-box;border:4px solid transparent;
   transition:box-shadow .3s var(--ease-out-quint),border-color .3s var(--ease-out-quint)}
 .reveal .slides .fragment.spot.current-fragment{border-color:var(--mark);box-shadow:0 0 0 9999px rgba(0,0,0,.6)}
+/* svg-variant: een <rect class="spotlight-ring"> in de <g class="fragment spotlight"> toont de groene rand
+   alleen bij het actieve onderdeel (outline werkt niet op svg-kinderen) */
+.spotlight-ring{fill:none;stroke:var(--mark);stroke-width:5;opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out-quint)}
+.reveal .spotlight-stage .spotlight.current-fragment .spotlight-ring{opacity:1}
 
 /* ------------------------------------------------- oorzaak-gevolg tekenen (svg)
    Zet pathLength="1" op elke vorm. Verborgen = opacity 0 (zo hangen
@@ -759,6 +763,7 @@ figure img,.video-wrap video{border-radius:0}
   .reveal .slides .fragment.spot,
   .strike-replace .was,.strike-replace .now,
   .reveal .spotlight-stage .spotlight-dim,
+  .spotlight-ring,
   .reveal .hljs.has-highlights tr{transition:none!important}
   .reveal .slides .fragment.callout-pop{transform:none}
 }
@@ -788,6 +793,8 @@ figure img,.video-wrap video{border-radius:0}
   .strike-replace .now{opacity:1}
   .reveal .spotlight-stage .spotlight,.reveal .spotlight-stage .spotlight-dim{opacity:1!important;outline:none!important}
   .reveal .slides .fragment.spot{display:none!important}
+  .spotlight-ring{transition:none!important}
+  .reveal .spotlight-stage .spotlight.current-fragment .spotlight-ring{opacity:1!important}
   .reveal .hljs.has-highlights tr:not(.highlight-line){opacity:1}
 }
 html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.draw-path,
@@ -799,4 +806,6 @@ html:is(.glr-pdf,.print-pdf) .strike-replace .now{opacity:1}
 html:is(.glr-pdf,.print-pdf) .reveal .spotlight-stage .spotlight,
 html:is(.glr-pdf,.print-pdf) .reveal .spotlight-stage .spotlight-dim{opacity:1!important;outline:none!important}
 html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.spot{display:none!important}
+/* DeckTape (.glr-pdf) toont de ring per fragmentstap; de platgeslagen ?print-pdf heeft geen actief fragment */
+html.print-pdf .spotlight-ring{opacity:0!important}
 html:is(.glr-pdf,.print-pdf) .reveal .hljs.has-highlights tr:not(.highlight-line){opacity:1}

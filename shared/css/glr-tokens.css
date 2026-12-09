@@ -2,8 +2,8 @@
    GLR-huisstijl op de Drukproef-structuur (decks, portaal, Studio).
    Kleuren en logo komen van glr.nl: zwart, wit, GLR-groen #8FE507.
    Groen = "waar we nu naar kijken": altijd een vlak/kader met zwarte tekst.
-   Contrast: zwart op wit 21:1, #666 op wit 5.7:1, zwart op groen #8FE507 14:1,
-   groen op zwart 14:1. Groen nooit als tekst op wit (1.6:1).
+   Contrast: zwart op wit 21:1, #666 op wit 5.7:1, zwart op groen #8FE507 13.4:1,
+   groen op zwart 13.4:1. Groen nooit als tekst op wit (1.6:1).
    ===================================================================== */
 
 @font-face{font-family:'Archivo';src:url('../fonts/archivo-latin-wdth-normal.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
@@ -29,7 +29,7 @@
   --film-soft:#1A1A1A;
 
   /* GLR-groen: ALLEEN als vlak (zwarte tekst erop), lijn of kader.
-     Nooit als tekstkleur op wit (1.6:1). Op zwart wel tekst (11:1). */
+     Nooit als tekstkleur op wit (1.6:1). Op zwart wel tekst (13.4:1). */
   --glr-green:#8FE507;
   --mark:#8FE507;
   --mark-ink:#000000;

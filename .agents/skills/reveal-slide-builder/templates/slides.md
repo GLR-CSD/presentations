@@ -34,7 +34,7 @@ Note: Benoem de doelen expliciet; dit is Gagné's tweede instructiegebeurtenis.
 
 ---
 
-<!-- .slide: class="slide-hero-scrim scrim-left" data-background-image="assets/hero-hook.jpg" data-background-size="cover" -->
+<!-- .slide: class="slide-hero-scrim scrim-left" data-background-image="assets/03-hook-onderwerp.png" data-background-size="cover" -->
 
 <p class="kicker">Hook · Waarom dit ertoe doet</p>
 
@@ -46,7 +46,7 @@ Note: Benoem de doelen expliciet; dit is Gagné's tweede instructiegebeurtenis.
 
 <div class="footer"><span>Vak · Onderwerp</span><span class="num">03</span></div>
 
-Note: Fullscreen foto met scrim links (`slide-hero-scrim scrim-left`). Zolang `assets/hero-hook.jpg` ontbreekt, toont de slide een blueprint-vlak met de bestandsnaam. Zet het beeld in `assets/`; verder is niets nodig.
+Note: Fullscreen foto met scrim links (`slide-hero-scrim scrim-left`). Zolang `assets/03-hook-onderwerp.png` ontbreekt, toont de slide een blueprint-vlak met de bestandsnaam. De Gemini-prompt voor dit beeld staat in `VISUAL_PROMPTS.md`; sla het resultaat op onder die bestandsnaam.
 
 ---
 
@@ -75,9 +75,9 @@ Note: Bouw de stappen per klik op (fragmenten).
   <p class="lede">Eén zin die het beeld duidt.</p>
   <div class="footer"><span>Vak · Onderwerp</span><span class="num">05</span></div>
 </div>
-<div class="split-media"><img src="assets/split-evidence.jpg" alt="Beschrijf wat het beeld laat zien" width="768" height="720" style="--img-pos:50% 50%"></div>
+<div class="split-media"><img src="assets/05-split-bewijs.png" alt="Beschrijf wat het beeld laat zien" width="768" height="720" style="--img-pos:50% 50%"></div>
 
-Note: `slide-split-bleed split-image-right split-60`. Het beeld loopt tot de boven-, onder- en rechterrand. Gebruik `split-40` voor een smaller beeld. Maak het beeld 768×720 (60%) of 640×720 (50%). Focuspunt instellen met `--img-pos`.
+Note: `slide-split-bleed split-image-right split-60`. Het beeld loopt tot de boven-, onder- en rechterrand. Gebruik `split-40` voor een smaller beeld. Maak het beeld 768×720 (60%) of 640×720 (50%). Focuspunt instellen met `--img-pos`. Prompt: zie `VISUAL_PROMPTS.md`.
 
 ---
 
@@ -90,7 +90,7 @@ Note: `slide-split-bleed split-image-right split-60`. Het beeld loopt tot de bov
   <div class="callout"><span class="dot"></span><div><h3>Tweede punt</h3><p>Eén regel.</p></div></div>
   <div class="footer"><span>Vak · Onderwerp</span><span class="num">06</span></div>
 </div>
-<div class="split-media"><img src="assets/split-left.jpg" alt="Beschrijf wat het beeld laat zien" width="640" height="720"></div>
+<div class="split-media"><img src="assets/06-split-vergelijk.png" alt="Beschrijf wat het beeld laat zien" width="640" height="720"></div>
 
 Note: Variant `split-image-left` met standaardverhouding 50/50.
 
@@ -224,7 +224,7 @@ Note: `.fragment.spotlight` in een `.spotlight-stage`: het actieve onderdeel kri
 
 <div class="footer"><span>Vak · Onderwerp</span><span class="num">13</span></div>
 
-Note: `fragment draw-path` op een svg-pad. Zet `pathLength="1"` op elke vorm; zonder dat tekent het pad niet netjes uit.
+Note: `fragment draw-path` op een svg-pad. Zet `pathLength="1"` op elke vorm; zonder dat tekent het pad niet netjes uit. Voor een proces, afwegingsmatrix, gelaagde architectuur, misvatting of tijdlijn staan kant-en-klare svg's in `svg-blueprints.md`.
 
 ---
 
@@ -286,7 +286,7 @@ Alleen voor optionele verdieping; verplichte stof hoort op de hoofdlijn (`---`).
 
 ---
 
-<!-- .slide: class="slide-hero-scrim scrim-card at-right" data-background-image="assets/hero-context.jpg" data-background-size="cover" -->
+<!-- .slide: class="slide-hero-scrim scrim-card at-right" data-background-image="assets/18-context-casus.png" data-background-size="cover" -->
 
 <div class="scrim-card__panel">
   <p class="kicker">Context</p>
@@ -296,7 +296,7 @@ Alleen voor optionele verdieping; verplichte stof hoort op de hoofdlijn (`---`).
 
 <div class="footer"><span>Vak · Onderwerp</span><span class="num">18</span></div>
 
-Note: `scrim-card at-right`: de foto blijft onbedekt, de tekst staat in een zwart kaartje met groene rand. Gebruik `at-bottom` voor onderaan.
+Note: `scrim-card at-right`: de foto blijft onbedekt, de tekst staat in een zwart kaartje met groene rand. Gebruik `at-bottom` voor onderaan. Prompt: zie `VISUAL_PROMPTS.md`.
 
 ---
 
@@ -318,7 +318,7 @@ Note: `slide-invert` zet de hele slide om naar de donkere variant. Laat studente
 
 ---
 
-<!-- .slide: class="slide-hero-scrim scrim-bottom" data-background-image="assets/hero-transfer.jpg" data-background-size="cover" -->
+<!-- .slide: class="slide-hero-scrim scrim-bottom" data-background-image="assets/20-transfer-onderwerp.png" data-background-size="cover" -->
 
 <p class="kicker">Transfervraag</p>
 
@@ -326,7 +326,7 @@ Note: `slide-invert` zet de hele slide om naar de donkere variant. Laat studente
 
 <div class="footer"><span>Vak · Onderwerp</span><span class="num">20</span></div>
 
-Note: `scrim-bottom`: de gradient staat onderaan, kop en vraag staan in het donkere deel van de foto.
+Note: `scrim-bottom`: de gradient staat onderaan, kop en vraag staan in het donkere deel van de foto. Prompt: zie `VISUAL_PROMPTS.md`.
 
 ---
 

@@ -163,7 +163,7 @@ Dit document toont concrete voorbeelden van transformaties van "Death by PowerPo
 
 ---
 
-### ✅ NA (5 slides met animaties)
+### ✅ NA (5 slides met epistemische opbouw: `draw-path`, `spotlight`, `auto-animate`)
 
 #### Stap 1: Introductie
 
@@ -187,7 +187,7 @@ Dit document toont concrete voorbeelden van transformaties van "Death by PowerPo
 ║  STAP 1: ENERGIE VASTLEGGEN                   ║
 ╠════════════════════════════════════════════════╣
 ║                                                ║
-║     [Animatie Verschijnen]                     ║
+║     [fragment draw-path: pijl tekent op klik]  ║
 ║                                                ║
 ║     ☀️ Zonlicht                               ║
 ║          ↓                                     ║
@@ -208,7 +208,7 @@ Dit document toont concrete voorbeelden van transformaties van "Death by PowerPo
 ║     ☀️ Zonlicht                               ║
 ║          ↓                                     ║
 ║     🟢 Bladgroenkorrel                        ║
-║          ↓  [Animatie Verschijnen]             ║
+║          ↓  [fragment draw-path, klik 2]       ║
 ║     ⚡ Energie + H₂O → O₂                     ║
 ║                                                ║
 ║     [Nieuwe elementen in kleur gemarkeerd]     ║
@@ -225,7 +225,7 @@ Dit document toont concrete voorbeelden van transformaties van "Death by PowerPo
 ║                                                ║
 ║     [Vorig diagram in lichtgrijs]              ║
 ║                                                ║
-║     CO₂ + Energie  [Animatie Verschijnen]      ║
+║     CO₂ + Energie  [fragment draw-path]        ║
 ║          ↓                                     ║
 ║     🔄 Calvijncyclus                          ║
 ║          ↓                                     ║
