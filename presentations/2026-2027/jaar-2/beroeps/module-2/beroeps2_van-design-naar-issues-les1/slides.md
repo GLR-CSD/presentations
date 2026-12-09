@@ -8,12 +8,16 @@ auteur: "Docententeam CSD"
 tags: ["Beroeps", "Agile", "Design Thinking", "Eisen", "User Stories", "Vertical Slicing", "Issues", "Teamwork"]
 -->
 
-<!-- .slide: class="dark" data-background-color="#111111" -->
+<!-- .slide: class="slide-hero-scrim scrim-left" data-background-image="assets/01-hook-ontwerp-eisen.png" data-background-size="cover" -->
 
 <div class="bar" style="margin-top:150px"></div>
+
 <p class="kicker kicker--lime">Beroeps 2 · Les 1 van 3 · 60 min</p>
-<h1 class="title title--xl" style="color:#fff">Van ontwerp naar eisen die je in taartpunten knipt</h1>
-<p class="lede" style="color:#EDEDED;font-size:30px">Je Design Thinking-documenten worden testbare eisen. Daarna knip je ze in stukjes waar iedereen los aan kan bouwen.</p>
+
+<h1 class="title title--xl" style="color:#fff">Van ontwerp naar eisen</h1>
+
+<p class="lede" style="color:#EDEDED;font-size:30px"></p>
+
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">01</span></div>
 
 Note: Welkom bij les 1 van 3. Elke les is 60 minuten en eindigt met een opdracht voor de projectwerktijd die direct volgt; wat studenten leren passen ze meteen toe op hun eigen groepsproject. Laat studenten bij binnenkomst bij hun team zitten met laptop, repo en de Design Thinking-documenten (docs/) open. Les 1 gaat over stap 1 (Oogsten) en stap 2 (Knippen) van de bouwroute. Les 2 gaat over Ready maken, les 3 over Verdelen. Tijdlijn: 00:00–10:00 opening, haak, leerdoelen, route en casus · 10:00–22:00 blok A (van document naar eis) · 22:00–34:00 werkblok 1 (oogsten) · 34:00–50:00 blok B (knippen, check-in en uitwerking) · 50:00–58:00 werkblok 1B (knippen op eigen project) · 58:00–60:00 exit-check en brug naar de projectwerktijd. Alle slides zijn ingepland, ook de verticale: sla niets over. Tijd: 00:00–01:00.
