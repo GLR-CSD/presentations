@@ -32,34 +32,18 @@
 <style>
   /* Presentatiespecifieke bouwstenen (niet in het gedeelde thema). */
 
-  /* Inline code in lopende tekst */
-  .reveal h2 code,.reveal p code,.reveal li code,.reveal h3 code{background:#E9EBEF;color:var(--ink);
-    padding:.04em .28em;border-radius:3px;font-size:.88em}
-  .reveal .dark p code,.reveal .dark li code{background:#2A2A2A;color:var(--lime)}
-  .reveal h2 code{font-size:.78em;font-weight:500;padding:0 .2em;background:#E4F5C4}
-  .reveal .dark h2 code{background:#2A2A2A;color:var(--lime)}
+  /* Inline code, .code-sm, .rows--tight en de donkere defbox komen uit het gedeelde thema. */
   .reveal .check li code{white-space:nowrap}
-
-  /* Kleinere code zodat lange regels naast een demo passen */
-  .code-sm pre{font-size:16px}
-  .code-sm pre code{padding:18px 22px}
 
   /* Opdracht- en check-invarianten */
   .pill--ai{background:#B3301B;color:#fff}
   .defbox--sm{padding:16px 24px}
   .defbox--sm p{font-size:20px}
-  .dark .defbox{background:#1E1E1E}
-  .dark .defbox p{color:#fff}
-  .dark .defbox .k{color:var(--lime)}
-  .rows--tight{gap:12px;margin-top:20px}
-  .rows--tight .listrow{padding-top:10px}
-  .rows--tight .listrow h3{font-size:22px}
-  .rows--tight .listrow p{font-size:18px}
   .grid2--pi .glr-card{padding:14px 18px}
   .grid2--pi .glr-card p{font-size:20px}
   .grid2--pi .glr-card p code{font-size:22px}
   .glr-card code{font-size:.92em}
-  .big-q{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:58px;line-height:1.05;
+  .big-q{font-family:var(--font-display);font-weight:700;font-size:58px;line-height:1.05;
     letter-spacing:-.02em;color:#fff;max-width:1060px}
 
   /* Live demo: een nagebootst browservenster met echte formulierelementen */
@@ -69,7 +53,7 @@
     border-bottom:1px solid var(--border)}
   .browser__bar .dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#D1D5DB}
   .browser__url{flex:1;min-width:0;margin-left:8px;background:#fff;border:1px solid var(--border);border-radius:14px;
-    padding:4px 14px;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:15px;color:var(--ink-soft);
+    padding:4px 14px;font-family:var(--font-mono);font-size:15px;color:var(--ink-soft);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .4s}
   .browser__url.is-new{background:var(--lime);color:var(--ink)}
   .browser__body{padding:18px 22px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:20px;
@@ -80,7 +64,7 @@
   .browser__body h1{font-family:Georgia,'Times New Roman',serif;font-size:40px;font-weight:700;letter-spacing:0;
     line-height:1.15;min-height:46px;margin:0 0 12px}
   .browser__post{display:none;padding:10px 22px;border-top:1px dashed var(--border);background:#FFF8E6;
-    font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:15px;color:var(--ink-soft)}
+    font-family:var(--font-mono);font-size:15px;color:var(--ink-soft)}
   .browser__post.is-shown{display:block}
   .field{display:flex;align-items:center;gap:12px;margin-top:8px}
   .field label{flex:0 0 150px}
@@ -88,13 +72,13 @@
   /* Live demo: overzicht van input types */
   .typegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 22px}
   .typegrid .tcell{display:flex;flex-direction:column;gap:8px;min-width:0}
-  .typegrid .tcell code{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:15px;color:var(--green-dk)}
+  .typegrid .tcell code{font-family:var(--font-mono);font-size:15px;color:var(--green-dk)}
   .typegrid input{max-width:100%;font-size:16px}
   .typegrid input[type=color]{width:70px;height:40px}
   .typegrid .opt{font-size:17px;display:flex;align-items:center;gap:6px}
 
   /* Live demo: nagebootste console uit de developer tools */
-  .devconsole{background:#1C1C1C;color:#E4E4E4;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  .devconsole{background:#1C1C1C;color:#E4E4E4;font-family:var(--font-mono);
     font-size:16px;padding:10px 16px 14px;min-height:120px}
   .devconsole__head{display:flex;justify-content:space-between;align-items:center;color:#9AA0A6;font-size:12px;
     letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
@@ -207,6 +191,9 @@
     slideNumber: false,       /* eigen paginanummer in de footer */
     transition: 'slide',
     backgroundTransition: 'fade',
+    autoAnimateEasing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    autoAnimateDuration: 0.55,
+    autoAnimateUnmatched: true,
     katex: { local: '../../../../../../shared/vendor/katex' },
     chalkboard: {},
     customcontrols: {

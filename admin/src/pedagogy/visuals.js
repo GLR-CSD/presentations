@@ -52,10 +52,14 @@ export function hasDiagramSvg(body) {
   return found;
 }
 
+/** Echte formulierelementen: een live demo die de klas zelf kan invullen, is het bewijs. */
+const LIVE_DEMO_TAGS = ['form', 'input', 'select', 'textarea'];
+
 /**
  * Heeft de slide visueel bewijs? Telt: `<img>`, `<figure>`, `.split-media`, een diagram-`<svg>`
- * (niet in `.timer`/`.footer`), iframe/video, codeblok of terminalvenster, een Markdown-afbeelding,
- * een blueprint-vlak en een achtergrondbeeld/-video/-iframe op de slide zelf.
+ * (niet in `.timer`/`.footer`), iframe/video, codeblok of terminalvenster, een live formulier-demo
+ * (`<form>`, `<input>`, `<select>`, `<textarea>`), een Markdown-afbeelding, een blueprint-vlak en
+ * een achtergrondbeeld/-video/-iframe op de slide zelf.
  * @param {{ body?: string, attrsData?: object }} slide
  */
 export function hasVisualEvidence(slide) {
@@ -71,7 +75,7 @@ export function hasVisualEvidence(slide) {
     T.walk(T.parse(node.attrs.html), (el) => {
       if (found) return false;
       if (SKIP_SVG_IN.some((c) => T.hasClass(el, c))) return false;
-      if (['img', 'figure', 'svg', 'iframe', 'video', 'pre'].includes(el.tag)
+      if (['img', 'figure', 'svg', 'iframe', 'video', 'pre', ...LIVE_DEMO_TAGS].includes(el.tag)
         || ['split-media', 'terminal-window', 'visual-pending'].some((c) => T.hasClass(el, c))) {
         found = true;
         return false;
