@@ -11,6 +11,7 @@
  * ook gebruikt door de les-flows in `pedagogy/frameworks.js`.
  */
 import { terminalHtml } from './md-forms.js';
+import { assetTarget } from '../pedagogy/visual-prompts.js';
 
 export const SLIDE_TEMPLATES = [
   { kind: 'standard', label: 'Standaard Slide', hint: 'Kicker + Titel + Tekst', icon: 'file-text' },
@@ -27,6 +28,9 @@ export const SLIDE_TEMPLATES = [
   { kind: 'imagegrid', label: 'Afbeeldingenraster', hint: 'Vier afbeeldingen in een 2×2-raster', icon: 'layout-grid' },
   { kind: 'bgimage', label: 'Achtergrondafbeelding', hint: 'Beeldvullende achtergrond met titel', icon: 'hero' },
   { kind: 'lesplanning', label: 'Lesplanning-slide', hint: 'Eyebrow + kop + lead + twee zones (lesplanning-stijl)', icon: 'file-text' },
+  { kind: 'herohook', label: 'Hero-scrim Hook', hint: 'Fullscreen beeld met scrim links, voor de hook', icon: 'hero' },
+  { kind: 'splitae', label: 'Split-bleed AE-slide', hint: 'Stelling als kop, beeld tot de rand als bewijs', icon: 'columns' },
+  { kind: 'invertcheck', label: 'Dark Concept Test', hint: 'Donkere slide (.slide-invert) met drie opties', icon: 'circle-help' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -218,6 +222,47 @@ export function slideTemplateBody(kind, { number = 1, footerText = 'Vak · Onder
         '## Zo pak je het aan: loop stap voor stap door de code',
         '',
         workedRowHtml(),
+        '',
+        footer,
+      ].join('\n');
+    case 'herohook':
+      // Het beeld bestaat nog niet: de slide toont een blueprint-vlak met de bestandsnaam tot het beeld er is.
+      return [
+        `<!-- .slide: class="slide-hero-scrim scrim-left" data-background-image="${assetTarget(number, 'hook', 'onderwerp')}" data-background-size="cover" -->`,
+        '',
+        '<p class="kicker">Hook · Waarom dit ertoe doet</p>',
+        '',
+        '## Eén stelling die de les opent',
+        '',
+        '<p class="lede">Eén korte zin die de spanning zet.</p>',
+        '',
+        footer,
+      ].join('\n');
+    case 'splitae':
+      return [
+        '<!-- .slide: class="slide-split-bleed split-image-right split-60" -->',
+        '',
+        '<div class="split-text">',
+        '<p class="kicker">Bewijs</p>',
+        '<h2 class="title">De kop is de bewering, het beeld is het bewijs</h2>',
+        '<p class="lede">Eén zin die het beeld duidt.</p>',
+        footer,
+        '</div>',
+        `<div class="split-media"><img src="${assetTarget(number, 'split', 'bewijs')}" alt="Beschrijf wat het beeld laat zien" width="768" height="720" style="--img-pos:50% 50%"></div>`,
+      ].join('\n');
+    case 'invertcheck':
+      return [
+        '<!-- .slide: class="slide-invert" -->',
+        '',
+        '<p class="kicker">Concept Test · Peer Instruction</p>',
+        '',
+        '## Welke uitspraak klopt?',
+        '',
+        '<div class="cards">',
+        '  <div class="glr-card"><span class="k">A</span><p>Eerste mogelijke uitspraak.</p></div>',
+        '  <div class="glr-card"><span class="k">B</span><p>Tweede mogelijke uitspraak.</p></div>',
+        '  <div class="glr-card glr-card--accent fragment custom"><span class="k">C</span><p>Derde mogelijke uitspraak.</p></div>',
+        '</div>',
         '',
         footer,
       ].join('\n');

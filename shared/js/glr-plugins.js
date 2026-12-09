@@ -190,6 +190,9 @@
     return v && !EXTERNAL.test(v) ? v : '';
   }
 
+  /* toon het pad vanaf assets/ (de preview geeft het omgerekende pad ../presentations/…/assets/…) */
+  function shortPath(p) { return String(p).replace(/^.*?\/(assets\/)/, '$1'); }
+
   function markImgPending(img) {
     var path = rawPath(img.getAttribute('src') || img.getAttribute('data-src'));
     if (!path || img.dataset.glrPending === '1') return;
@@ -197,8 +200,8 @@
     var box = document.createElement('div');
     box.className = ('visual-pending ' + (img.getAttribute('class') || '')).trim();
     box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', 'Beeld ontbreekt: ' + path);
-    box.setAttribute('data-src', path);
+    box.setAttribute('aria-label', 'Beeld ontbreekt: ' + shortPath(path));
+    box.setAttribute('data-src', shortPath(path));
     var w = parseFloat(img.getAttribute('width'));
     var h = parseFloat(img.getAttribute('height'));
     if (w > 0 && h > 0) box.style.setProperty('--ratio', w + ' / ' + h);
@@ -211,7 +214,7 @@
     if (!rawPath(img.getAttribute('src') || img.getAttribute('data-src'))) return;
     img.dataset.glrPendingReady = '1';
     if (img.complete && img.getAttribute('src') && img.naturalWidth === 0) markImgPending(img);
-    else img.addEventListener('error', function () { markImgPending(img); });
+    else { var was = img.getAttribute('src'); img.addEventListener('error', function () { if (img.getAttribute('src') === was) markImgPending(img); }); }
   }
 
   /* reveal kopieert de klassen van de <section> bij het aanmaken naar
@@ -223,7 +226,7 @@
     var bg = section.slideBackgroundElement;
     if (bg) {
       bg.classList.add('bg-pending');
-      bg.setAttribute('data-bg-pending', path);
+      bg.setAttribute('data-bg-pending', shortPath(path));
     }
   }
 
@@ -234,6 +237,8 @@
       section.dataset.glrBgProbed = '1';
       var probe = new Image();
       probe.onerror = function () {
+        // een trage 404 van een oud pad mag een net gekozen beeld niet als "ontbrekend" markeren
+        if (section.getAttribute('data-background-image') !== path) return;
         section.setAttribute('data-glr-bg-missing', path);
         applyBgPending(section);
       };

@@ -148,3 +148,21 @@ export function relativeAssetPath(deckPath, repoPath) {
   while (i < from.length && i < to.length - 1 && from[i] === to[i]) i += 1;
   return [...Array(from.length - i).fill('..'), ...to.slice(i)].join('/');
 }
+
+/** Kopieert tekst naar het klembord (met `execCommand`-terugval); geeft `true` bij succes. */
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}

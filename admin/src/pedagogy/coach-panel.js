@@ -5,7 +5,7 @@
  * sessie), acties doen nooit iets zonder klik, en na elke actie is er
  * "Ongedaan maken".
  */
-import { analyzeSlide } from './coach.js';
+import { analyzeSlide, analyzeDeck } from './coach.js';
 import { h } from '../ui/form-kit.js';
 import { escapeHtml } from '../ui/util.js';
 
@@ -27,12 +27,14 @@ function dismiss(slide, id) {
 
 /**
  * @param {HTMLElement} host
- * @param {{ state: object, applyCoach: Function, restoreCoach: Function, rerender: Function }} api
+ * @param {{ state: object, applyCoach: Function, restoreCoach: Function, openUi: Function, rerender: Function }} api
  */
 export function renderCoach(host, api) {
   const slide = api.state.currentSlide;
   if (!slide) return;
-  const tips = analyzeSlide(slide, api.state.selection).filter((t) => !isDismissed(slide, t.id));
+  const deck = api.state.deck;
+  const tips = [...analyzeSlide(slide, api.state.selection), ...(deck ? analyzeDeck(deck, api.state.currentIndex) : [])]
+    .filter((t) => !isDismissed(slide, t.id));
   const active = tips.filter((t) => !t.quiet).length;
 
   const box = h('details', 'pp-coach');
@@ -74,8 +76,11 @@ export function renderCoach(host, api) {
       const b = h('button', `pp-coach__btn${action.primary ? ' pp-coach__btn--primary' : ''}`, escapeHtml(action.label));
       b.type = 'button';
       b.addEventListener('click', () => {
-        const before = { slide, body: slide.body, note: slide.note, gap2: slide.gap2, label: action.label };
+        // Een `ui`-actie opent een dialoog (Gemini-prompt, blueprints) en wijzigt niets.
+        if (action.ui) { api.openUi(action.ui); return; }
+        const before = { slide, body: slide.body, note: slide.note, gap2: slide.gap2, attrs: slide.attrs, label: action.label };
         const result = action.run(slide.body, slide.noteText);
+        if (result.frontmatter && deck && deck.frontmatter) before.fm = { key: result.frontmatter.key, value: deck.frontmatter.get(result.frontmatter.key) };
         lastUndo = before;
         api.applyCoach({ ...result, label: action.label });
       });

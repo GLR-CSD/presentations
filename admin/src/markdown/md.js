@@ -51,5 +51,7 @@ md.renderer.rules.fence = (tokens, idx) => {
   const cls = lang ? ` class="language-${escapeHtml(lang)}"` : '';
   const ln = highlight ? ` data-line-numbers="${escapeHtml(highlight)}"` : '';
   const bi = token.meta && token.meta.bi != null ? ` data-bi="${token.meta.bi}"` : '';
-  return `<pre${bi}><code${ln}${cls}>${escapeHtml(token.content)}</code></pre>\n`;
+  // Losse `.element`-comment onder het blok (zie render.js): attributen horen op de <pre>.
+  const extra = ((token.meta && token.meta.preAttrs) || []).map(([k, v]) => ` ${k}="${escapeHtml(v)}"`).join('');
+  return `<pre${bi}${extra}><code${ln}${cls}>${escapeHtml(token.content)}</code></pre>\n`;
 };

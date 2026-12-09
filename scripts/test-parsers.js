@@ -261,7 +261,7 @@ function checkBody(body, where) {
 
 /* ---- (g) slide-templates: round-trip + elk onderdeel heeft een formulier ---- */
 {
-  ok(SLIDE_TEMPLATES.length === 14, '14 templates (9 basis + 4 afbeelding + lesplanning)');
+  ok(SLIDE_TEMPLATES.length === 17, '17 templates (9 basis + 4 afbeelding + lesplanning + 3 editoriale layouts)');
   ok(new Set(SLIDE_TEMPLATES.map((t) => t.kind)).size === SLIDE_TEMPLATES.length, 'template-kinds uniek');
   for (const tpl of SLIDE_TEMPLATES) checkBody(slideTemplateBody(tpl.kind, { number: 7, footerText: 'Vak · Test' }), `template ${tpl.kind}`);
   const kinds = Object.fromEntries(SLIDE_TEMPLATES.map((t) => [t.kind, slideTemplateBody(t.kind)]));
@@ -382,7 +382,7 @@ function checkBody(body, where) {
   const ft = C.findUnfocusedCode(termBody);
   ok(ft.length === 1 && ft[0].path, 'signalering: html-code gevonden');
   const tFocus = C.analyzeSlide({ body: termBody }).find((t) => t.id.startsWith('code')).actions[0].run(termBody, '');
-  ok(/data-line-numbers="[\d|-]+"/.test(tFocus.body) && tFocus.focus && tFocus.focus.field === 'Regel-highlights', 'signalering: data-line-numbers + focus');
+  ok(/data-line-numbers="[\d|-]+"/.test(tFocus.body) && tFocus.focus && tFocus.focus.field === 'Stapsgewijze regel-focus', 'signalering: data-line-numbers + focus');
 
   // AE-titel
   ok(C.titleTip({ body: '## Databases\n\nTekst.' }), 'AE-tip bij 1-woord-titel');

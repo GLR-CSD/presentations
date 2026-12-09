@@ -124,6 +124,7 @@ export class Workspace {
         if (!e.isFile() || !/\.md$/i.test(e.name)) continue;
         let text;
         try { text = fs.readFileSync(full, 'utf8'); } catch { continue; }
+        if (/^VISUAL_PROMPTS\.md$/i.test(e.name)) continue; // Gemini-beeldprompts, geen presentatie
         if (e.name !== 'slides.md' && !/^(---|<!--\s*frontmatter)/.test(text)) continue;
         const deck = parseDeck(text);
         const fm = deck.frontmatter ? deck.frontmatter.toObject() : {};

@@ -8,6 +8,7 @@
  */
 import { htmlBlock, commentBlock } from './snippets.js';
 import { EVIDENCE_PLACEHOLDER } from './templates.js';
+import { BLUEPRINTS, blueprintSvg } from './blueprints.js';
 
 const para = (text) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 const heading = (level) => () => ({ type: 'heading', attrs: { level }, content: [{ type: 'text', text: 'Nieuwe kop' }] });
@@ -73,6 +74,8 @@ export const BLOCKS = [
     { label: 'Videobestand (mp4/webm)', icon: 'play', html: '<figure class="video-wrap">\n  <video controls preload="metadata" src="assets/video.mp4" title="Beschrijf hier wat de video laat zien"></video>\n</figure>' },
     { label: 'YouTube / embed', icon: 'play', html: '<figure class="embed">\n  <iframe data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Titel van de video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>\n</figure>' },
   ] },
+  { id: 'diagram', label: 'Diagram', category: 'code', icon: 'layout-grid', tooltip: 'GLR SVG-blueprint als visueel bewijs: proces, afwegingsmatrix, gelaagde architectuur, misvatting of tijdlijn.',
+    variants: BLUEPRINTS.map((bp) => ({ label: bp.label, icon: bp.icon, blueprint: bp.id, html: blueprintSvg(bp.id) })) },
   { id: 'bar', label: 'Accentbalk', category: 'code', icon: 'bar', tooltip: 'Lime accentbalk als visueel anker (.bar).', html: '<div class="bar"></div>' },
   { id: 'pill', label: 'Pill', category: 'code', icon: 'pill', tooltip: 'Klein label in een pill-vorm.', html: '<p><span class="pill">Label</span></p>' },
 

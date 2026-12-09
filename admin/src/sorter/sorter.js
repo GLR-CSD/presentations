@@ -9,15 +9,19 @@ import { icon } from '../ui/icons.js';
 
 import { SLIDE_TEMPLATES } from '../blocks/templates.js';
 import { classifySlide, deckBalance } from '../pedagogy/phases.js';
+import { BLUEPRINTS } from '../blocks/blueprints.js';
+import { rhythmKind, monotonousRuns, MONOTONY_RUN } from '../pedagogy/visuals.js';
 
 export class SlideSorter {
-  constructor(container, { onSelect, onReorder, onAdd, onDelete, onDuplicate }) {
+  constructor(container, { onSelect, onReorder, onAdd, onDelete, onDuplicate, onMagicMove, onBlueprint }) {
     this.container = container;
     this.onSelect = onSelect;
     this.onReorder = onReorder;
     this.onAdd = onAdd;
     this.onDelete = onDelete;
     this.onDuplicate = onDuplicate;
+    this.onMagicMove = onMagicMove;
+    this.onBlueprint = onBlueprint;
     this.deck = null;
     this.baseUrl = '';
     this.currentIndex = 0;
@@ -40,6 +44,11 @@ export class SlideSorter {
     this.balance = document.createElement('div');
     this.balance.className = 'sorter-balance';
     this.container.appendChild(this.balance);
+
+    // Ritmestrook (wit / beeld / zwart): reeksen van meer dan 3 gewone witte slides worden onderstreept.
+    this.rhythm = document.createElement('div');
+    this.rhythm.className = 'sorter-rhythm';
+    this.container.appendChild(this.rhythm);
 
     this.list = document.createElement('ul');
     this.list.className = 'sorter-list';
@@ -93,6 +102,7 @@ export class SlideSorter {
       actions.className = 'sorter-actions';
       actions.append(
         this._actionBtn('Dupliceren', 'copy', () => this.onDuplicate && this.onDuplicate(i)),
+        this._actionBtn('Dupliceer voor Auto-Animate (Magic Move)', 'sparkles', () => this.onMagicMove && this.onMagicMove(i)),
         this._actionBtn('Nieuwe slide hierna', 'corner-down-right', () => this.onAdd && this.onAdd(i + 1, 'standard')),
         this._actionBtn('Verwijderen', 'trash', () => this.onDelete && this.onDelete(i), true),
       );
@@ -109,6 +119,7 @@ export class SlideSorter {
     this._fitThumbs();
     this._syncThumbScale();
     this._renderBalance();
+    this._renderRhythm();
   }
 
   /** Werkt de fase-badge van één slide en de balans-indicator bij (na een bewerking). */
@@ -118,6 +129,17 @@ export class SlideSorter {
     const badge = li && li.querySelector('.sorter-phase');
     if (badge && this.deck.slides[index]) this._setPhase(badge, this.deck.slides[index]);
     this._renderBalance();
+    this._renderRhythm();
+  }
+
+  _renderRhythm() {
+    const slides = this.deck ? this.deck.slides : [];
+    this.rhythm.hidden = slides.length < 2;
+    if (this.rhythm.hidden) return;
+    const long = new Set();
+    for (const r of monotonousRuns(slides)) for (let i = r.from; i <= r.to; i += 1) long.add(i);
+    this.rhythm.title = `Ritme: wissel wit, beeld en zwart. Meer dan ${MONOTONY_RUN} gewone witte slides achter elkaar (onderstreept) is eentonig.`;
+    this.rhythm.innerHTML = slides.map((s, i) => `<span class="sorter-rhythm__cell is-${rhythmKind(s)}${long.has(i) ? ' is-long' : ''}" title="Slide ${i + 1}"></span>`).join('');
   }
 
   _setPhase(el, slide) {
@@ -157,7 +179,10 @@ export class SlideSorter {
     return b;
   }
 
-  /** Template-kiezer: 9 didactische slide-types (3x3) als tegels met icoon. */
+  /** Opent de slide-type-kiezer (ook vanuit de coach). */
+  openTypeMenu(anchor, insertIndex) { this._openTypeMenu(anchor, insertIndex); }
+
+  /** Template-kiezer: didactische slide-types (3x3) als tegels met icoon, plus de SVG-blueprints. */
   _openTypeMenu(anchor, insertIndex) {
     document.querySelectorAll('.sorter-context--types').forEach((m) => m.remove());
     const menu = document.createElement('div');
@@ -182,6 +207,26 @@ export class SlideSorter {
       grid.appendChild(b);
     }
     menu.appendChild(grid);
+    const bpHead = document.createElement('div');
+    bpHead.className = 'sorter-context__head';
+    bpHead.textContent = 'SVG-blueprints (diagram als bewijs)';
+    menu.appendChild(bpHead);
+    const bpGrid = document.createElement('div');
+    bpGrid.className = 'tpl-grid';
+    for (const bp of BLUEPRINTS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tpl-tile';
+      b.innerHTML = `<span class="tpl-tile__ic">${icon(bp.icon, 22)}</span>`
+        + `<span class="tpl-tile__label">${bp.label}</span>`
+        + `<span class="tpl-tile__hint">${bp.hint}</span>`;
+      b.addEventListener('click', () => {
+        menu.remove();
+        if (this.onBlueprint) this.onBlueprint(insertIndex, bp.id);
+      });
+      bpGrid.appendChild(b);
+    }
+    menu.appendChild(bpGrid);
     const sub = document.createElement('button');
     sub.type = 'button';
     sub.className = 'tpl-sub';

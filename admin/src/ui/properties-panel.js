@@ -18,6 +18,8 @@ import { escapeHtml } from './util.js';
 import { renderCoach } from '../pedagogy/coach-panel.js';
 import { titleTip } from '../pedagogy/coach.js';
 import { NOTE_PROMPTS, appendNotePrompt } from '../pedagogy/note-prompts.js';
+import { detectLayout } from '../blocks/layouts.js';
+import { isAutoAnimate } from '../blocks/motion.js';
 
 const shiftLast = (p, d) => (p.length ? [...p.slice(0, -1), p[p.length - 1] + d] : p);
 
@@ -74,6 +76,7 @@ export class PropertiesPanel {
       state: this.state,
       applyCoach: (r) => this.api.applyCoach(r),
       restoreCoach: (snap) => this.api.restoreCoach(snap),
+      openUi: (kind) => this.api.openUi(kind),
       rerender: () => this.render(),
     };
   }
@@ -102,7 +105,10 @@ export class PropertiesPanel {
     } else {
       const form = markdownForm(block);
       if (!form) return false;
-      info = { label: form.label, icon: form.icon, badge: block.type, fields: form.fields };
+      info = { label: form.label, icon: form.icon, badge: block.type, fields: [...form.fields] };
+      if (block.type === 'codeBlock') {
+        info.fields.push({ kind: 'toggle', label: 'Grote letters voor de achterste rij', badge: '.code-lg', value: B.hasCodeLg(body, sel.blockIndex), applyBody: (b, i, v) => B.setCodeLg(b, i, v) });
+      }
       ctx = this.mdCtx(sel.blockIndex);
     }
 
@@ -144,11 +150,27 @@ export class PropertiesPanel {
       }
     }
 
-    // universele animatiestap-schakelaar
+    // "Verschijnen": alleen epistemische stijlen (stapsgewijs, spotlight, teken pad, doorstrepen, callout); geen bounce of spin.
     if (B.canFragment(body, sel)) {
-      const f = { kind: 'toggle', label: 'Toon pas na klik tijdens presentatie (Animatiestap / Fragment)', badge: '.fragment', value: B.isFragment(body, sel) };
+      const options = B.fragmentStyleOptions(body, sel);
+      const current = B.fragmentStyle(body, sel);
       const box = h('div', 'pp-fragment');
-      renderFields(box, [f], { apply: () => this.api.toggleFragment(), select() {}, repeater() {}, openItem: -1 });
+      box.dataset.fieldLabel = 'Verschijnen';
+      box.appendChild(h('div', 'pp-field__head', '<label class="pp-label">Verschijnen tijdens presentatie</label><span class="pp-badge">.fragment</span>'));
+      if (options.length > 2) {
+        const sel2 = h('select', 'pp-input');
+        for (const o of options) {
+          const opt = h('option', '', escapeHtml(o.label));
+          opt.value = o.id;
+          opt.selected = o.id === current;
+          sel2.appendChild(opt);
+        }
+        sel2.addEventListener('change', () => { this.api.setFragmentStyle(sel2.value); this.render(); });
+        box.appendChild(sel2);
+      } else {
+        const f = { kind: 'toggle', label: 'Toon pas na klik tijdens presentatie (Animatiestap / Fragment)', badge: '.fragment', value: current !== 'none' };
+        renderFields(box, [f], { apply: () => this.api.toggleFragment(), select() {}, repeater() {}, openItem: -1 });
+      }
       this.host.appendChild(box);
     }
 
@@ -272,6 +294,11 @@ export class PropertiesPanel {
       apply: (f, value, { redraw } = {}) => {
         const body = this.api.getBody();
         const block = B.blocksOf(body)[index];
+        if (f.applyBody) {
+          this.api.commitBody(f.applyBody(body, index, value), this.applyOpts(f, { blockIndex: index, path: [] }, redraw));
+          if (redraw) this.render();
+          return;
+        }
         if (!block || !f.applyMd) return;
         const nodes = f.applyMd(block, value);
         this.api.commitBody(B.replaceBlock(body, index, nodes), this.applyOpts(f, { blockIndex: index, path: [] }, redraw));
@@ -304,8 +331,12 @@ export class PropertiesPanel {
     head.appendChild(h('p', 'insp-help', 'Klik op een onderdeel op de slide om dat onderdeel te bewerken.'));
     root.appendChild(head);
 
+    /* layout */
+    root.appendChild(h('div', 'pp-section-title pp-section-title--first', 'Layout'));
+    this.renderLayout(root, a);
+
     /* thema */
-    root.appendChild(h('div', 'pp-section-title pp-section-title--first', 'Slide-thema'));
+    root.appendChild(h('div', 'pp-section-title', 'Slide-thema'));
     const cls = (a.class || '').split(/\s+/).filter(Boolean);
     const theme = a['data-state'] === 'pauze' ? 'pauze' : cls.includes('bleed') ? 'hero' : cls.includes('dark') ? 'donker' : 'licht';
     root.appendChild(segmented([
@@ -322,6 +353,10 @@ export class PropertiesPanel {
     /* achtergrondafbeelding */
     root.appendChild(h('div', 'pp-section-title', 'Achtergrondafbeelding'));
     this.renderBackgroundImage(root, a);
+
+    /* beweging */
+    root.appendChild(h('div', 'pp-section-title', 'Beweging'));
+    this.renderMotion(root, a);
 
     /* footer */
     root.appendChild(h('div', 'pp-section-title', 'Footer'));
@@ -358,6 +393,66 @@ export class PropertiesPanel {
     adv.appendChild(simpleField('text', { label: 'State', badge: 'data-state', value: a['data-state'] || '' }, set('data-state')));
     adv.appendChild(simpleField('text', { label: 'Zichtbaarheid', badge: 'data-visibility', value: a['data-visibility'] || '' }, set('data-visibility')));
     root.appendChild(adv);
+  }
+
+
+  /** Layout-modus: Standaard, Hero-scrim, Split-bleed of Dark pivot (attributen én body in één Undo-stap). */
+  renderLayout(root, a) {
+    const cur = detectLayout(a);
+    const apply = (mode, opts) => { this.api.applyLayout(mode, opts); this.render(); };
+    root.appendChild(segmented([
+      ['standard', 'Standaard', 'file-text'], ['scrim', 'Hero-scrim', 'hero'], ['split', 'Split-bleed', 'columns'], ['invert', 'Dark pivot', 'palette'],
+    ], cur.mode, (mode) => { if (mode !== cur.mode) apply(mode, {}); }));
+
+    if (cur.mode === 'scrim') {
+      root.appendChild(h('div', 'pp-sublabel', 'Scrim'));
+      root.appendChild(segmented([['left', 'Links'], ['bottom', 'Onder'], ['card', 'Kaart']], cur.variant, (variant) => apply('scrim', { variant, at: cur.at })));
+      if (cur.variant === 'card') {
+        root.appendChild(h('div', 'pp-sublabel', 'Kaart op'));
+        root.appendChild(segmented([['right', 'Rechts'], ['bottom', 'Onder']], cur.at, (at) => apply('scrim', { variant: 'card', at })));
+      }
+    } else if (cur.mode === 'split') {
+      root.appendChild(h('div', 'pp-sublabel', 'Beeld aan'));
+      root.appendChild(segmented([['right', 'Rechts'], ['left', 'Links']], cur.side, (side) => apply('split', { side, size: cur.size })));
+      root.appendChild(h('div', 'pp-sublabel', 'Verhouding beeld'));
+      root.appendChild(segmented([['50', '50/50'], ['60', '60%'], ['40', '40%']], cur.size, (size) => apply('split', { side: cur.side, size })));
+    }
+
+    const help = {
+      standard: 'Wit canvas. Wissel af met beeld en zwart, zodat het ritme blijft.',
+      scrim: 'Beeld over de hele slide met een verloop voor de tekst (hook, casus of transfervraag).',
+      split: 'Tekst naast een beeld dat tot de rand loopt: de kop is de bewering, het beeld het bewijs.',
+      invert: 'Donkere slide voor een Concept Test of een misvatting.',
+    }[cur.mode];
+    root.appendChild(h('p', 'insp-help', help));
+
+    if (cur.mode === 'scrim' || cur.mode === 'split') {
+      const b = h('button', 'pp-btn', `${icon('image', 14)}<span>Beeld kiezen / Gemini-prompt</span>`);
+      b.type = 'button';
+      b.addEventListener('click', () => this.api.openVisualDialog(cur.mode === 'split' ? 'split' : 'background'));
+      root.appendChild(b);
+      const hints = this.api.layoutHints ? this.api.layoutHints() : null;
+      if (hints && hints.slot && hints.flowImage) {
+        const use = h('button', 'pp-btn', `${icon('image', 14)}<span>Gebruik het beeld op deze slide als ${cur.mode === 'split' ? 'split-beeld' : 'hero-achtergrond'}</span>`);
+        use.type = 'button';
+        use.addEventListener('click', () => apply(cur.mode, { variant: cur.variant, at: cur.at, side: cur.side, size: cur.size }));
+        root.appendChild(use);
+      }
+    }
+  }
+
+  /** Beweging: Auto-Animate aan/uit en de Magic Move-kopie. Geen decoratieve effecten. */
+  renderMotion(root, a) {
+    root.appendChild(simpleField('toggle', { label: 'Auto-Animate: onderdelen met dezelfde data-id bewegen mee', badge: 'data-auto-animate', value: isAutoAnimate(a) }, (v) => {
+      this.api.updateSlideAttrs((obj) => { if (v) obj['data-auto-animate'] = ''; else delete obj['data-auto-animate']; }, { label: 'Auto-Animate aangepast' });
+      this.render();
+    }));
+    const b = h('button', 'pp-btn', `${icon('sparkles', 14)}<span>Dupliceer voor Auto-Animate (Magic Move)</span>`);
+    b.type = 'button';
+    b.title = 'Dupliceert deze slide direct erna en zet op beide slides data-auto-animate en overeenkomende data-id\'s (kop, blokken en footer).';
+    b.addEventListener('click', () => this.api.magicMove());
+    root.appendChild(b);
+    root.appendChild(h('p', 'insp-help', 'Pas op de tweede slide aan wat moet verschuiven, krimpen of oplichten: wat dezelfde data-id heeft, beweegt vanzelf.'));
   }
 
   /** Achtergrondafbeelding via reveal's data-background-*-attributen (`<!-- .slide: -->`). */

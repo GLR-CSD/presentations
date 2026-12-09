@@ -7,9 +7,11 @@
  */
 import { openModal } from './modal.js';
 import { icon } from './icons.js';
-import { escapeHtml, SUBJECT_PREFIXES, periodeForModule } from './util.js';
+import { escapeHtml, SUBJECT_PREFIXES, periodeForModule, copyText } from './util.js';
+import { downloadText } from '../storage/local.js';
 import { FRAMEWORKS, frameworkById } from '../pedagogy/frameworks.js';
 import { buildLessonPrompt, extractDeckMarkdown, LLM_TARGETS } from '../pedagogy/ai-prompt.js';
+import { collectVisualNeeds, buildVisualPromptsMd, VISUAL_PROMPTS_FILE } from '../pedagogy/visual-prompts.js';
 
 export const INPUT_NOTICE = 'Let op: Het `input/` mapje voor brondocumenten kan alleen lokaal worden uitgelezen en is in deze online versie niet beschikbaar. Plak de tekst van je brondocument of aantekeningen hieronder direct in het tekstvak.';
 
@@ -22,23 +24,6 @@ const mcpConfigs = () => {
     { title: 'Claude Code', hint: 'Open de repo-map: het bestand .mcp.json staat er al. Je hoeft alleen `npm install` te draaien.', json: { mcpServers: { 'glr-slides': { command: 'node', args: ['scripts/mcp-server.js'] } } } },
   ];
 };
-
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch { ok = false; }
-    ta.remove();
-    return ok;
-  }
-}
 
 const h = (tag, cls, html) => {
   const e = document.createElement(tag);
@@ -81,19 +66,76 @@ export function openAiAssistant(ctx) {
   const tabMcp = h('button', 'ai-tab', `${icon('terminal', 15)}<span>Koppeling voor desktop-apps</span><small>MCP voor Claude Desktop · Cursor · VS Code</small>`);
   tabBrowser.type = 'button';
   tabMcp.type = 'button';
-  tabs.append(tabBrowser, tabMcp);
+  const tabVisuals = h('button', 'ai-tab', `${icon('image', 15)}<span>Beeldprompts (deck)</span><small>VISUAL_PROMPTS.md voor je eigen Gemini Chat</small>`);
+  tabVisuals.type = 'button';
+  tabs.append(tabBrowser, tabMcp, ...(ctx.getDeck ? [tabVisuals] : []));
 
   const paneBrowser = h('div', 'ai-pane');
   const paneMcp = h('div', 'ai-pane');
+  const paneVisuals = h('div', 'ai-pane');
   paneMcp.hidden = true;
+  paneVisuals.hidden = true;
   const show = (which) => {
     paneBrowser.hidden = which !== 'browser';
     paneMcp.hidden = which !== 'mcp';
+    paneVisuals.hidden = which !== 'visuals';
     tabBrowser.classList.toggle('is-active', which === 'browser');
     tabMcp.classList.toggle('is-active', which === 'mcp');
+    tabVisuals.classList.toggle('is-active', which === 'visuals');
+    if (which === 'visuals') refreshVisuals();
   };
   tabBrowser.addEventListener('click', () => show('browser'));
   tabMcp.addEventListener('click', () => show('mcp'));
+  tabVisuals.addEventListener('click', () => show('visuals'));
+
+  /* ---------------------------------------------------------- tab 3: beeldprompts --- */
+  const visIntro = h('div', 'ai-intro', `<p>Bouw één <code>${VISUAL_PROMPTS_FILE}</code> met een Gemini-prompt voor elk <strong>ontbrekend beeld</strong>: elke <code>assets/…</code>-verwijzing zonder bestand en elke inhoudsslide zonder visueel bewijs. Geen API-sleutel nodig: je plakt de prompts zelf in je Gemini Chat. Afgevinkte (☑ ✅) onderdelen van een bestaand bestand blijven staan.</p>`);
+  const visCount = h('p', 'ai-hint');
+  const visCode = document.createElement('textarea');
+  visCode.className = 'ai-code';
+  visCode.readOnly = true;
+  visCode.rows = 14;
+  visCode.setAttribute('aria-label', `Voorbeeld van ${VISUAL_PROMPTS_FILE}`);
+  const visMsg = h('span', 'ai-msg');
+  const visCopy = h('button', 'studio-btn studio-btn--primary', `${icon('copy', 15)}<span>Kopieer ${VISUAL_PROMPTS_FILE}</span>`);
+  const visDownload = h('button', 'studio-btn', `${icon('upload', 15)}<span>Download</span>`);
+  const visSave = h('button', 'studio-btn', `${icon('circle-check', 15)}<span>Bewaar in deckmap</span>`);
+  for (const b of [visCopy, visDownload, visSave]) b.type = 'button';
+  const visRow = h('div', 'ai-actions');
+  visRow.append(visCopy, visDownload, visSave, visMsg);
+  paneVisuals.append(visIntro, visCount, visCode, visRow);
+
+  let visText = '';
+  const flash = (text, ok = true) => { visMsg.className = `ai-msg ai-msg--${ok ? 'ok' : 'err'}`; visMsg.textContent = text; };
+  async function refreshVisuals() {
+    flash('');
+    const deck = ctx.getDeck();
+    if (!deck) { visCount.textContent = 'Open eerst een presentatie.'; visCode.value = ''; return; }
+    visCount.textContent = 'Bezig met samenstellen…';
+    let existingAssets = null;
+    try { existingAssets = ctx.listAssets ? await ctx.listAssets() : null; } catch { existingAssets = null; }
+    const needs = collectVisualNeeds(deck, { existingAssets });
+    let existing = null;
+    try { existing = ctx.readDeckTextFile ? await ctx.readDeckTextFile(VISUAL_PROMPTS_FILE) : null; } catch { existing = null; }
+    visText = buildVisualPromptsMd({ title: ctx.deckTitle ? ctx.deckTitle() : 'Presentatie', needs, existing });
+    visCode.value = visText;
+    visCount.textContent = needs.length
+      ? `${needs.length} ${needs.length === 1 ? 'beeld' : 'beelden'} nodig${existing ? ' (bestaand bestand bijgewerkt; afgevinkte onderdelen blijven staan)' : ''}.`
+      : 'Geen ontbrekende beelden gevonden.';
+    visSave.disabled = !(ctx.canSaveToDeck && ctx.canSaveToDeck());
+    visSave.title = visSave.disabled ? 'Koppel een map of log in met GitHub (en sla het deck op in een map) om te kunnen bewaren.' : '';
+  }
+  visCopy.addEventListener('click', async () => {
+    const ok = await copyText(visText);
+    flash(ok ? 'Gekopieerd. Plak per slide de prompt in Gemini Chat.' : 'Kopiëren mislukt', ok);
+  });
+  visDownload.addEventListener('click', () => { downloadText(VISUAL_PROMPTS_FILE, visText); flash('Gedownload.'); });
+  visSave.addEventListener('click', async () => {
+    try {
+      const how = await ctx.saveDeckTextFile(VISUAL_PROMPTS_FILE, visText);
+      flash(how === 'staged' ? `${VISUAL_PROMPTS_FILE} staat klaar en gaat mee met Opslaan.` : `${VISUAL_PROMPTS_FILE} bewaard naast slides.md.`);
+    } catch (err) { flash(err.message, false); }
+  });
 
   /* ---------------------------------------------------------- tab 1 --- */
   const notice = h('div', 'ai-notice');
@@ -232,6 +274,6 @@ export function openAiAssistant(ctx) {
     paneMcp.append(box);
   }
 
-  modal.body.append(tabs, paneBrowser, paneMcp);
+  modal.body.append(tabs, paneBrowser, paneMcp, paneVisuals);
   return modal;
 }

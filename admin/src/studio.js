@@ -18,6 +18,11 @@ import * as T from './blocks/html-tree.js';
 import * as B from './blocks/block-ops.js';
 import { resolveTarget, describe } from './blocks/parsers.js';
 import { slideTemplateBody, deckFooterText } from './blocks/templates.js';
+import { applyLayout as computeLayout, detectLayout, slotOf, hasFlowImage } from './blocks/layouts.js';
+import { prepareMagicMove } from './blocks/motion.js';
+import { blueprintSlides, blueprintSvg } from './blocks/blueprints.js';
+import { inspectSlide } from './pedagogy/visual-prompts.js';
+import { setAssetOverride, clearAssetOverrides, hasAssetOverride, normalizeAssetPath } from './markdown/render.js';
 import { buildDeckMarkdown, frameworkById } from './pedagogy/frameworks.js';
 import { blockToMarkdown, bodyToDoc } from './markdown/bridge.js';
 import { PropertiesPanel } from './ui/properties-panel.js';
@@ -25,7 +30,7 @@ import { QuickBar } from './ui/quick-actions.js';
 import { Presenter } from './preview/presenter.js';
 import { parseDeck, serializeDeck, serializeSlideAttrs } from './state/deck.js';
 import { loadManifest, loadMediaManifest, fetchDeckMarkdown, fetchDeckCss } from './storage/manifest.js';
-import { supportsFileSystemAccess, pickDirectory, readFileFromDir, writeFileToDir, writeBlobToDir, downloadText, pickLocalFileForWrite, writeLocalFile, listInputFiles, readInputText } from './storage/local.js';
+import { supportsFileSystemAccess, pickDirectory, readFileFromDir, writeFileToDir, writeBlobToDir, downloadText, pickLocalFileForWrite, writeLocalFile, listInputFiles, readInputText, listFilesInDir, readFileFromDirIfExists } from './storage/local.js';
 import * as gh from './storage/github.js';
 import { icon } from './ui/icons.js';
 import { AuthGate } from './ui/auth-gate.js';
@@ -40,6 +45,8 @@ import { deckDepth, rewriteShellPrefix } from '../../scripts/lib/rewrite-prefix.
 import { mountDeployIndicator } from './ui/deploy-poller.js';
 import { openAiAssistant as showAiAssistant } from './ui/ai-assistant.js';
 import { parseOAuthHash, isOAuthMessage, loginUrl, loadStudioConfig, checkOAuthHealth } from './storage/oauth.js';
+
+const detectLayoutMode = (slide) => (slide ? detectLayout(slide.attrsData).mode : 'standard');
 
 const SHARED_BASE = '../shared/';
 const TOKEN_KEY = 'glr-gh-token';
@@ -67,6 +74,8 @@ export class Studio {
     this._txMeta = null;
     this._restoring = false;
     this.savedMarkdown = null;
+    /** Nog niet gecommitte bestanden (GitHub-modus): `repoPad → { blob?, text? }`; gaan mee met Opslaan. */
+    this.pendingFiles = new Map();
   }
 
   async init() {
@@ -248,6 +257,8 @@ export class Studio {
         });
       },
       onAdd: (index, kind) => this.addSlide(index, kind),
+      onMagicMove: (i) => this.magicMove(i),
+      onBlueprint: (index, id) => this.addBlueprint(index, id),
       onDelete: (i) => {
         if (!this.state.deck || this.state.deck.slides.length <= 1) return;
         this.transact({ label: 'Slide verwijderd' }, () => {
@@ -442,12 +453,19 @@ export class Studio {
       listInputFiles: local ? () => listInputFiles(this.dirHandle) : null,
       readInputText: local ? (name) => readInputText(this.dirHandle, name) : null,
       onLoadDeck: (markdown, info) => this.loadDeckFromAi(markdown, info),
+      // Tabblad "Beeldprompts (deck)": nodig om VISUAL_PROMPTS.md te bouwen en naast slides.md te bewaren.
+      getDeck: () => this.state.deck,
+      deckTitle: () => (this.state.deck && this.state.deck.frontmatter && this.state.deck.frontmatter.get('title')) || 'Presentatie',
+      listAssets: () => this.listDeckAssets(),
+      readDeckTextFile: (name) => this.readDeckTextFile(name),
+      saveDeckTextFile: (name, text) => this.saveDeckTextFile(name, text),
+      canSaveToDeck: () => this.canSaveToDeck(),
     });
   }
 
   /** Laadt een door een AI gegenereerd deck op het canvas (nog niet opgeslagen). */
   loadDeckFromAi(markdown, { title, prefix }) {
-    if (this.state.deck && this.state.deck.slides.some((s) => s.dirty)
+    if (this.hasUnsaved()
       && !window.confirm('Er zijn niet-opgeslagen wijzigingen. Toch de AI-presentatie laden?')) return false;
     const base = slugify(title) || 'ai-presentatie';
     const slug = !prefix || prefix === 'custom' ? base : `${prefix}_${base}`;
@@ -543,6 +561,9 @@ export class Studio {
     this.preview.setBaseUrl(dir ? `../${dir}` : '');
     this.sorter.baseUrl = dir ? `../${dir}` : '';
     setAssetBase(dir ? `../${dir}` : '');
+    // Beeld-overrides (blob-URL's) en gestagede bestanden horen bij het vorige deck.
+    clearAssetOverrides();
+    this.pendingFiles.clear();
     this.state.setDeck(deck, meta);
     this.el.deckname.textContent = (deck.frontmatter && deck.frontmatter.get('title')) || (meta && meta.path) || 'Naamloos deck';
     if (this.el.deckpath) this.el.deckpath.textContent = (meta && meta.path) || 'Nieuw concept (nog niet opgeslagen)';
@@ -641,9 +662,14 @@ export class Studio {
     if (this.state.deck) this.sorter.render(this.state.deck, this.state.currentIndex);
   }
 
+  /** Niet-opgeslagen slides of nog niet gecommitte beelden/bestanden. */
+  hasUnsaved() {
+    return !!this.state.deck && (this.state.deck.slides.some((s) => s.dirty) || this.pendingFiles.size > 0);
+  }
+
   renderStatus() {
     if (!this.state.deck) return;
-    const dirty = this.state.deck.slides.some((s) => s.dirty);
+    const dirty = this.hasUnsaved();
     const slideNo = this.state.currentIndex + 1;
     const source = (this.state.deckMeta && this.state.deckMeta.source) || '—';
     this.el.status.innerHTML = dirty
@@ -808,15 +834,25 @@ export class Studio {
       addFooter: () => this.addFooter(),
       applyCoach: (r) => this.applyCoach(r),
       restoreCoach: (snap) => this.restoreCoach(snap),
+      layoutHints: () => this.layoutHints(),
+      applyLayout: (mode, opts) => this.applyLayout(mode, opts),
+      openVisualDialog: (purpose) => this.openVisualDialog(purpose),
+      magicMove: () => this.magicMove(),
+      setFragmentStyle: (style) => this.setFragmentStyle(style),
+      openUi: (kind) => this.openCoachUi(kind),
     };
   }
 
-  /** Voert een actie van de Didactische Coach uit: `{ body, note, focus? }`. */
+  /**
+   * Voert een actie van de Didactische Coach uit: `{ body, note, focus?, attrs?, frontmatter?, ui? }`.
+   * `ui` opent een dialoog (Gemini-prompt, blueprints) en wijzigt niets.
+   */
   applyCoach(result) {
+    if (result.ui) { this.openCoachUi(result.ui); return; }
     this.transact({ label: `Coach: ${result.label || 'tip toegepast'}` }, () => this._applyCoach(result));
   }
 
-  _applyCoach({ body, note, focus }) {
+  _applyCoach({ body, note, focus, attrs, frontmatter }) {
     const slide = this.state.currentSlide;
     if (!slide) return;
     const noteChanged = note != null && note !== slide.noteText;
@@ -824,7 +860,12 @@ export class Studio {
       slide.setNote(note);
       this.state.markDirty();
     }
+    if (frontmatter && this.state.deck.frontmatter) {
+      this.state.deck.frontmatter.set(frontmatter.key, frontmatter.value);
+      this.state.markDirty();
+    }
     this.commitBody(body, { origin: 'panel' });
+    if (attrs) this._updateSlideAttrs((obj) => { for (const k of Object.keys(obj)) delete obj[k]; Object.assign(obj, attrs); });
     this.renderStatus();
     if (focus) {
       this.panel.focusFieldAfterRender(focus.field);
@@ -838,7 +879,7 @@ export class Studio {
     }
   }
 
-  /** "Ongedaan maken" van de laatste coach-actie: body én notitie exact terugzetten. */
+  /** "Ongedaan maken" van de laatste coach-actie: body, notitie, slide-attributen en frontmatter exact terugzetten. */
   restoreCoach(snap) {
     this.transact({ label: 'Coach-actie teruggedraaid' }, () => this._restoreCoach(snap));
   }
@@ -848,9 +889,12 @@ export class Studio {
     if (!slide || slide !== this.state.currentSlide) return;
     slide.note = snap.note;
     slide.gap2 = snap.gap2;
+    if (snap.attrs != null) slide.attrs = snap.attrs;
+    if (snap.fm && this.state.deck.frontmatter) this.state.deck.frontmatter.set(snap.fm.key, snap.fm.value);
     slide.dirty = true;
     this.state.markDirty();
     this.commitBody(snap.body, { origin: 'panel' });
+    if (snap.attrs != null) this._updateSlideAttrs(() => {});
     this.renderStatus();
     this.state.setSelection(null);
   }
@@ -1084,6 +1128,8 @@ export class Studio {
 
   insertBlockDef(def) {
     if (!this.state.deck) return toast('Open eerst een presentatie.', true);
+    // Een blueprint krijgt svg-id's die nog niet in het deck voorkomen (id's zijn documentbreed uniek).
+    if (def.blueprint) def = { ...def, html: blueprintSvg(def.blueprint, { existingText: this.deckMarkdown() }) };
     if (this.state.mode !== 'visual') { this._editorLabel = { label: `${def.label || 'Blok'} toegevoegd` }; insertBlock(this.editor, def); return; }
     const node = nodeFor(def);
     if (node) this.insertNodes(node, `${def.label || 'Blok'} toegevoegd`);
@@ -1264,7 +1310,9 @@ export class Studio {
       const label = path.split('/').slice(-2)[0] || path;
       try {
         await gh.connect(this.auth.token);
-        const commitSha = await gh.commitFiles(`feat: update ${label} via GLR Slide Studio`, [{ path, content: markdown, encoding: 'utf-8' }]);
+        const files = [{ path, content: markdown, encoding: 'utf-8' }, ...(await this.stagedCommitFiles())];
+        const commitSha = await gh.commitFiles(`feat: update ${label} via GLR Slide Studio`, files);
+        this.pendingFiles.clear();
         this.markSaved();
         toast('Opgeslagen op GitHub (main)');
         this.deployPoller.start({ commitSha, liveUrl: gh.pagesUrl(path) });
@@ -1318,6 +1366,256 @@ export class Studio {
 
 
 
+
+  /* ------------------------------------------------- deck-assets (beelden) */
+
+  /** Map van het deck in de repo (`presentations/…/`), of '' als het deck nog geen map heeft. */
+  deckDir() {
+    const p = this.deckPathForAssets();
+    return p ? p.slice(0, p.lastIndexOf('/') + 1) : '';
+  }
+
+  isGithubMode() { return this.auth.mode === 'github' && !!this.auth.token; }
+
+  /** Kan er in de deckmap geschreven worden (lokaal direct, GitHub gestaged)? */
+  canSaveToDeck() { return !!this.deckDir() && (this.isGithubMode() || !!this.dirHandle); }
+
+  /** Blob → base64 zonder `String.fromCharCode(...bytes)` (dat loopt bij grote PNG's op een RangeError). */
+  blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(reader.error || new Error('Bestand lezen mislukt.'));
+      reader.onload = () => resolve(String(reader.result).replace(/^data:[^,]*,/, ''));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  /** De gestagede bestanden als `commitFiles`-items (binair als base64, tekst als utf-8). */
+  async stagedCommitFiles() {
+    const out = [];
+    for (const [path, item] of this.pendingFiles) {
+      if (item.blob) out.push({ path, content: await this.blobToBase64(item.blob), encoding: 'base64' });
+      else out.push({ path, content: item.text, encoding: 'utf-8' });
+    }
+    return out;
+  }
+
+  /** PNG blijft ongewijzigd en svg wordt nooit gerasterd; andere rasters (jpeg/webp) gaan via canvas naar PNG. */
+  async finalAssetBlob(blob, relPath) {
+    if (blob.type === 'image/png') return { blob, relPath };
+    if (blob.type === 'image/svg+xml') return { blob, relPath: relPath.replace(/\.[a-z0-9]+$/i, '.svg') };
+    const bitmap = await createImageBitmap(blob);
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    canvas.getContext('2d').drawImage(bitmap, 0, 0);
+    const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!png) throw new Error('Het beeld kon niet naar PNG worden omgezet.');
+    return { blob: png, relPath: relPath.replace(/\.[a-z0-9]+$/i, '.png') };
+  }
+
+  /**
+   * Slaat een beeld op in de `assets/`-map van het deck. Lokale map: direct schrijven. GitHub: stagen en
+   * meenemen in de volgende Opslaan-commit. Daarna toont de preview het beeld meteen via een blob-URL.
+   * @returns {Promise<string>} het uiteindelijke relatieve pad (bijv. `assets/03-hook-x.png`)
+   */
+  async saveDeckAsset(blob, relPath) {
+    const wanted = normalizeAssetPath(relPath);
+    if (!/^assets\/[A-Za-z0-9._-]+$/.test(wanted)) throw new Error('Gebruik een pad als assets/03-hook-onderwerp.png (geen spaties of accenten).');
+    if (!this.deckDir()) throw new Error('Dit deck heeft nog geen map: sla het eerst op of open een deck uit de bibliotheek.');
+    if (!this.isGithubMode() && !this.dirHandle) throw new Error('Geen bestemming: log in met GitHub of koppel een map.');
+    const { blob: final, relPath: rel } = await this.finalAssetBlob(blob, wanted);
+    const repoPath = `${this.deckDir()}${rel}`;
+    if (this.isGithubMode()) this.pendingFiles.set(repoPath, { blob: final });
+    else await writeBlobToDir(this.dirHandle, repoPath, final);
+    setAssetOverride(rel, URL.createObjectURL(final));
+    this.refreshAssetViews();
+    toast(this.isGithubMode() ? `Beeld klaargezet (${rel}); het gaat mee met Opslaan.` : `Beeld opgeslagen: ${rel}`);
+    return rel;
+  }
+
+  /** Alle weergaven die een beeld tonen opnieuw opbouwen (preview, miniaturen, paneel, status). */
+  refreshAssetViews() {
+    this.preview.refreshAssets();
+    this.renderSorter();
+    this.applyEditorTheme();
+    if (this.panel) this.panel.render();
+    this.renderStatus();
+  }
+
+  /** Tekstbestand uit de deckmap (lokaal of GitHub-main), `null` als het (nog) niet bestaat. */
+  async readDeckTextFile(name) {
+    const path = `${this.deckDir()}${name}`;
+    if (!this.deckDir()) return null;
+    const staged = this.pendingFiles.get(path);
+    if (staged && staged.text != null) return staged.text;
+    if (this.isGithubMode()) { await gh.connect(this.auth.token); return gh.readTextFileIfExists(path); }
+    if (this.dirHandle) return readFileFromDirIfExists(this.dirHandle, path);
+    return null;
+  }
+
+  /** Schrijft een tekstbestand in de deckmap: lokaal direct, op GitHub gestaged tot Opslaan. */
+  async saveDeckTextFile(name, text) {
+    if (!this.canSaveToDeck()) throw new Error('Koppel een map of log in met GitHub (en sla het deck op in een map) om te kunnen bewaren.');
+    const path = `${this.deckDir()}${name}`;
+    if (this.isGithubMode()) { this.pendingFiles.set(path, { text }); this.renderStatus(); return 'staged'; }
+    await writeFileToDir(this.dirHandle, path, text);
+    return 'written';
+  }
+
+  /** Namen van de bestaande bestanden in `assets/` (map, GitHub, gestaged en net geplakt), t.o.v. de deckmap. */
+  async listDeckAssets() {
+    const dir = this.deckDir();
+    const set = new Set();
+    if (dir) {
+      let names = [];
+      if (this.isGithubMode()) { await gh.connect(this.auth.token); names = await gh.listDirNames(`${dir}assets`); }
+      else if (this.dirHandle) names = await listFilesInDir(this.dirHandle, `${dir}assets`);
+      for (const n of names) set.add(`assets/${n}`);
+      for (const path of this.pendingFiles.keys()) if (path.startsWith(`${dir}assets/`)) set.add(path.slice(dir.length));
+    }
+    return set;
+  }
+
+  /** Ontbreekt dit auto-benoemde beeld nog? Leest wat de preview al probeerde te laden (synchroon). */
+  isAssetMissing(path) {
+    const rel = normalizeAssetPath(path);
+    if (hasAssetOverride(rel)) return false;
+    const sec = this.preview && this.preview.ready ? this.preview._currentSection() : null;
+    if (!sec) return true;
+    const missingBg = sec.getAttribute('data-glr-bg-missing');
+    if (missingBg && missingBg.endsWith(rel)) return true;
+    if ([...sec.querySelectorAll('.visual-pending')].some((el) => (el.getAttribute('data-src') || '').endsWith(rel))) return true;
+    const bg = sec.getAttribute('data-background-image') || '';
+    if (bg.endsWith(rel)) return false;
+    return ![...sec.querySelectorAll('img')].some((im) => (im.getAttribute('src') || '').endsWith(rel) && im.style.display !== 'none');
+  }
+
+  /* ------------------------------------------- layout, beweging, blueprints */
+
+  /** Wisselt de layout van de huidige slide (attributen + body) in één Undo-stap. */
+  applyLayout(mode, opts = {}) {
+    const slide = this.state.currentSlide;
+    if (!slide) return;
+    const label = { standard: 'Layout: standaard', scrim: 'Layout: hero-scrim', split: 'Layout: split-bleed', invert: 'Layout: dark pivot' }[mode] || 'Layout aangepast';
+    const result = computeLayout({ attrs: slide.attrsData, body: slide.body }, mode, opts, {
+      number: this.state.currentIndex + 1,
+      isMissing: (p) => this.isAssetMissing(p),
+    });
+    this.transact({ label }, () => {
+      this.commitBody(result.body, { origin: 'panel', label, selection: null });
+      this.updateSlideAttrs((obj) => { for (const k of Object.keys(obj)) delete obj[k]; Object.assign(obj, result.attrs); }, { label });
+    });
+  }
+
+  /** Lege beeldplek van de huidige slide (hero-achtergrond of split-vlak), of null. */
+  emptySlot() {
+    const slide = this.state.currentSlide;
+    if (!slide) return null;
+    return slotOf({ attrs: slide.attrsData, body: slide.body }, (p) => this.isAssetMissing(p));
+  }
+
+  /** Voor het Layout-paneel: lege plek + of er een losse afbeelding in de tekst staat die haar kan vullen. */
+  layoutHints() {
+    const slide = this.state.currentSlide;
+    if (!slide) return { slot: null, flowImage: false };
+    return { slot: this.emptySlot(), flowImage: hasFlowImage(slide.body) };
+  }
+
+  /** Zet de verschijn-stijl (stapsgewijs, spotlight, teken pad, …) van het geselecteerde onderdeel. */
+  setFragmentStyle(style) {
+    const sel = this.state.selection;
+    const slide = this.state.currentSlide;
+    if (!sel || !slide) return;
+    this.commitBody(B.setFragmentStyle(slide.body, sel, style), { origin: 'action', selection: { ...sel }, label: 'Animatiestap aangepast' });
+  }
+
+  /** Dupliceert de slide als tweede stap van een Auto-Animate (Magic Move), met overeenkomende `data-id`'s. */
+  magicMove(index = this.state.currentIndex) {
+    if (!this.state.deck || !this.state.deck.slides[index]) return;
+    this.transact({ label: 'Auto-Animate (Magic Move) toegevoegd' }, () => {
+      if (!prepareMagicMove(this.state.deck, index)) return;
+      this.state.markDirty();
+      this.renderSorter();
+      this.preview.rebuild();
+      this.state.setCurrentIndex(index + 1);
+      this.renderStatus();
+    });
+    toast('Slide gedupliceerd voor Auto-Animate. Pas op de tweede slide aan wat moet bewegen.');
+  }
+
+  /** Voegt een SVG-blueprint toe (1–2 slides) op positie `index`. */
+  addBlueprint(index, id) {
+    if (!this.state.deck) return;
+    const at = Math.max(0, Math.min(index == null ? this.state.currentIndex + 1 : index, this.state.deck.slides.length));
+    const bodies = blueprintSlides(id, { number: at + 1, footerText: this.deckFooterText(), existingText: this.deckMarkdown() });
+    if (!bodies.length) return;
+    this.transact({ label: 'Blueprint toegevoegd' }, () => {
+      bodies.forEach((body, i) => this.state.deck.insertSlide(at + i, { body }));
+      this.state.markDirty();
+      this.renderSorter();
+      this.preview.rebuild();
+      this.state.setCurrentIndex(at);
+      this.renderStatus();
+    });
+  }
+
+  /** Opent de beeldkiezer op het Gemini-tabblad voor de achtergrond, het split-beeld of een losse afbeelding. */
+  openVisualDialog(purpose = 'background') {
+    const slide = this.state.currentSlide;
+    if (!slide) return toast('Open eerst een presentatie.', true);
+    showImageDialog({
+      mode: 'replace',
+      current: '',
+      deckPath: this.deckPathForAssets(),
+      loadMedia: () => loadMediaManifest(),
+      upload: this.canUpload() ? (file) => this.uploadImageFile(file) : undefined,
+      slideContext: inspectSlide(slide, this.state.currentIndex),
+      purpose,
+      startTab: 'gemini',
+      saveAsset: this.canSaveToDeck() ? (blob, rel) => this.saveDeckAsset(blob, rel) : null,
+      onPick: ({ src, alt }) => this.bindVisual(purpose, src, alt),
+    });
+  }
+
+  bindVisual(purpose, src, alt) {
+    const slide = this.state.currentSlide;
+    if (!slide) return;
+    if (purpose === 'background') {
+      this.updateSlideAttrs((obj) => {
+        obj['data-background-image'] = src;
+        if (!obj['data-background-size']) obj['data-background-size'] = 'cover';
+      }, { label: 'Achtergrondafbeelding aangepast' });
+      this.panel.render();
+      return;
+    }
+    if (purpose === 'split') {
+      const blocks = B.blocksOf(slide.body);
+      for (let bi = 0; bi < blocks.length; bi += 1) {
+        if (blocks[bi].type !== 'htmlBlock') continue;
+        const html = blocks[bi].attrs.html;
+        let img = null;
+        T.walk(T.parse(html), (el) => { if (!img && el.tag === 'img' && el.parent && T.hasClass(el.parent, 'split-media')) img = el; return !img; });
+        if (!img) continue;
+        let out = T.setAttr(html, img, 'src', src);
+        if (alt && !(T.getAttr(img, 'alt') || '').trim()) out = T.setAttr(out, T.nodeAt(T.parse(out), T.pathOf(img)), 'alt', alt);
+        this.commitBody(B.setHtmlAt(slide.body, bi, out), { origin: 'panel', label: 'Split-beeld aangepast' });
+        return;
+      }
+    }
+    this.insertFigure(src, '', alt);
+  }
+
+  /** Acties vanuit de coach die een dialoog openen i.p.v. de slide te wijzigen. */
+  openCoachUi(kind) {
+    if (kind === 'gemini') {
+      const mode = detectLayoutMode(this.state.currentSlide);
+      this.openVisualDialog(mode === 'split' ? 'split' : mode === 'scrim' ? 'background' : 'image');
+    } else if (kind === 'blueprints') {
+      this.sorter.openTypeMenu(this.sorter.headerBtn, this.state.currentIndex + 1);
+    }
+  }
+
   /* -------------------------------------------------------- afbeelding */
 
   /** Opent de afbeelding-dialoog (upload of URL) en plaatst een <figure>. */
@@ -1328,6 +1626,10 @@ export class Studio {
       deckPath: this.deckPathForAssets(),
       loadMedia: () => loadMediaManifest(),
       upload: this.canUpload() ? (file) => this.uploadImageFile(file) : undefined,
+      slideContext: this.state.currentSlide ? inspectSlide(this.state.currentSlide, this.state.currentIndex) : null,
+      saveAsset: this.canSaveToDeck() ? (blob, rel) => this.saveDeckAsset(blob, rel) : null,
+      slotHint: !target && this.emptySlot() ? `Dit beeld vult de lege ${this.emptySlot().kind === 'background' ? 'hero-achtergrond' : 'split-beeldplek'} (${this.emptySlot().path}).` : '',
+      purpose: 'image',
       onPick: ({ src, alt, caption }) => this.insertFigure(src, caption, alt, target),
     });
   }
@@ -1341,6 +1643,9 @@ export class Studio {
         deckPath: this.deckPathForAssets(),
         loadMedia: () => loadMediaManifest(),
         upload: this.canUpload() ? (file) => this.uploadImageFile(file) : undefined,
+        slideContext: this.state.currentSlide ? inspectSlide(this.state.currentSlide, this.state.currentIndex) : null,
+        saveAsset: this.canSaveToDeck() ? (blob, rel) => this.saveDeckAsset(blob, rel) : null,
+        purpose: 'image',
         onPick: (data) => resolve(data),
         onCancel: () => resolve(null),
       });
@@ -1386,6 +1691,13 @@ export class Studio {
       + '</figure>';
     const slide = this.state.currentSlide;
     if (!slide) return;
+    // Een hero- of split-slide met een lege beeldplek: het gekozen beeld vult die plek i.p.v. extra in de tekst te komen.
+    const slot = target ? null : this.emptySlot();
+    if (slot) {
+      this.bindVisual(slot.kind, src, alt);
+      toast(slot.kind === 'background' ? 'Beeld in de hero-achtergrond geplaatst.' : 'Beeld in het split-vlak geplaatst.');
+      return;
+    }
     const img = { src, alt, figureHtml };
     const placed = target
       ? B.insertImageInContainer(slide.body, target.blockIndex, target.containerPath, img)

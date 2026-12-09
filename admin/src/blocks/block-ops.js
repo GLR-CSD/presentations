@@ -12,6 +12,7 @@
  */
 import { bodyToDoc, docToBody } from '../markdown/bridge.js';
 import * as T from './html-tree.js';
+import { FRAGMENT_STYLES } from './motion.js';
 
 // Eén-plaats-geheugen: lees-paden (hover, balkstatus) parsen dezelfde body niet telkens opnieuw.
 let memo = { body: null, blocks: null };
@@ -329,4 +330,139 @@ export function setInlineFragment(content, on) {
     out.push({ type: 'text', text: ' ', marks: [] }, { type: 'inlineHtml', attrs: { html: '<!-- .element: class="fragment" -->' } });
   }
   return out;
+}
+
+/* ------------------------------------------------ epistemische fragmentstijlen --- */
+
+const FRAG_LABELS = {
+  none: 'Altijd zichtbaar',
+  fragment: 'Stapsgewijs (verschijnt bij klik)',
+  spotlight: 'Spotlight (rest dimt)',
+  'draw-path': 'Teken pad (lijn tekent zich)',
+  'strike-replace': 'Doorstrepen → correctie',
+  'callout-pop': 'Callout bij het bewijs',
+};
+const DRAW_TAGS = new Set(['path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse']);
+const STRIKE_TAGS = new Set(['p', 'h1', 'h2', 'h3', 'li']);
+
+/** Staat er een `.spotlight-stage` om dit element heen? */
+const inStage = (node) => { for (let p = node.parent; p && p.type === 'el'; p = p.parent) if (T.hasClass(p, 'spotlight-stage')) return true; return false; };
+
+/** Huidige stijl van het geselecteerde element: 'none' | 'fragment' | een van `FRAGMENT_STYLES`. */
+export function fragmentStyle(body, sel) {
+  const b = peek(body)[sel.blockIndex];
+  if (!b) return 'none';
+  if (!isHtml(b)) return isFragment(body, sel) ? 'fragment' : 'none';
+  const node = T.nodeAt(T.parse(b.attrs.html), sel.highlight);
+  if (!node) return 'none';
+  const style = FRAGMENT_STYLES.find((c) => T.hasClass(node, c));
+  if (style) return style;
+  return T.hasClass(node, 'fragment') ? 'fragment' : 'none';
+}
+
+/**
+ * Welke "Verschijnen"-opties passen bij dit element? Alleen epistemische stijlen: geen bounce, spin of zoom.
+ * @returns {Array<{ id:string, label:string }>}
+ */
+export function fragmentStyleOptions(body, sel) {
+  if (!canFragment(body, sel)) return [];
+  const ids = ['none', 'fragment'];
+  const b = peek(body)[sel.blockIndex];
+  if (isHtml(b)) {
+    const node = T.nodeAt(T.parse(b.attrs.html), sel.highlight);
+    if (node) {
+      const parent = node.parent;
+      const hasParent = parent && parent.type === 'el';
+      // Spotlight komt nooit op een <svg>-root: dat zou <defs> en assen dimmen. Alleen een html-ouder of <g>.
+      if (inStage(node) || (hasParent && parent.tag !== 'svg')) ids.push('spotlight');
+      if (DRAW_TAGS.has(node.tag)) ids.push('draw-path');
+      const kids = T.elementChildren(node);
+      const pair = kids.some((k) => T.hasClass(k, 'was')) && kids.some((k) => T.hasClass(k, 'now'));
+      if (pair || STRIKE_TAGS.has(node.tag)) ids.push('strike-replace');
+      if (T.hasClass(node, 'callout-tag')) ids.push('callout-pop');
+    }
+  }
+  return ids.map((id) => ({ id, label: FRAG_LABELS[id] }));
+}
+
+/** Zet de verschijn-stijl van het geselecteerde element. Verwijdert alleen fragment-klassen, nooit andere. */
+export function setFragmentStyle(body, sel, style) {
+  if (!canFragment(body, sel)) return body;
+  const b = peek(body)[sel.blockIndex];
+  if (!isHtml(b)) {
+    // Markdown: alleen aan/uit via de `.element`-comment.
+    return (style === 'none') === !isFragment(body, sel) ? body : toggleFragmentSelection(body, sel);
+  }
+  const path = sel.highlight;
+  let html = b.attrs.html;
+  let node = T.nodeAt(T.parse(html), path);
+  if (!node) return body;
+  const drop = new Set(['fragment', ...FRAGMENT_STYLES]);
+  const kept = T.classesOf(node).filter((c) => !drop.has(c));
+  const wanted = style === 'none' ? [] : ['fragment', ...(FRAGMENT_STYLES.includes(style) ? [style] : [])];
+  const next = [...kept, ...wanted];
+  html = next.length ? T.setAttr(html, node, 'class', next.join(' ')) : T.removeAttr(html, node, 'class');
+  node = T.nodeAt(T.parse(html), path);
+
+  if (style === 'spotlight' && node && !inStage(node) && node.parent && node.parent.type === 'el' && node.parent.tag !== 'svg') {
+    html = T.setClass(html, node.parent, 'spotlight-stage', true);
+  } else if (style === 'draw-path' && node && !T.hasAttr(node, 'pathlength')) {
+    html = T.setAttr(html, node, 'pathLength', '1');
+  } else if (style === 'strike-replace' && node) {
+    const kids = T.elementChildren(node);
+    if (!(kids.some((k) => T.hasClass(k, 'was')) && kids.some((k) => T.hasClass(k, 'now')))) {
+      html = T.setInnerHtml(html, node, `<span class="was">${T.innerHtml(html, node)}</span><span class="now"></span>`);
+    }
+  }
+  return setHtmlAt(body, sel.blockIndex, html);
+}
+
+/* --------------------------------------------------------------- .code-lg --- */
+
+const ELEMENT_COMMENT = /^<!--\s*\.element:\s*([\s\S]*?)-->$/;
+
+function parseElementComment(text) {
+  const m = ELEMENT_COMMENT.exec(String(text).trim());
+  if (!m) return null;
+  const attrs = [];
+  const re = /([A-Za-z_:][-\w:.]*)\s*=\s*"([^"]*)"/g;
+  let a;
+  while ((a = re.exec(m[1]))) attrs.push([a[1], a[2]]);
+  return attrs;
+}
+const elementComment = (attrs) => `<!-- .element: ${attrs.map(([k, v]) => `${k}="${v}"`).join(' ')} -->`;
+
+/** Heeft het Markdown-codeblok op index i een `<!-- .element: class="code-lg" -->` direct eronder? */
+export function hasCodeLg(body, i) {
+  const blocks = peek(body);
+  const next = blocks[i + 1];
+  if (!blocks[i] || blocks[i].type !== 'codeBlock' || !next || next.type !== 'commentBlock') return false;
+  const attrs = parseElementComment(next.attrs.comment);
+  return !!attrs && attrs.some(([k, v]) => k === 'class' && v.split(/\s+/).includes('code-lg'));
+}
+
+/** Zet `code-lg` aan/uit via een strakke `.element`-comment onder de fence (blijft Markdown-verliesvrij). */
+export function setCodeLg(body, i, on) {
+  const blocks = blocksOf(body);
+  if (!blocks[i] || blocks[i].type !== 'codeBlock') return body;
+  const next = blocks[i + 1];
+  const attrs = next && next.type === 'commentBlock' ? parseElementComment(next.attrs.comment) : null;
+  if (on) {
+    if (attrs) {
+      const idx = attrs.findIndex(([k]) => k === 'class');
+      if (idx >= 0) { if (!attrs[idx][1].split(/\s+/).includes('code-lg')) attrs[idx][1] = `${attrs[idx][1]} code-lg`.trim(); } else attrs.unshift(['class', 'code-lg']);
+      blocks[i + 1] = { type: 'commentBlock', attrs: { comment: elementComment(attrs), tight: !!next.attrs.tight } };
+    } else {
+      blocks.splice(i + 1, 0, { type: 'commentBlock', attrs: { comment: '<!-- .element: class="code-lg" -->', tight: true } });
+    }
+  } else if (attrs) {
+    const idx = attrs.findIndex(([k]) => k === 'class');
+    if (idx >= 0) {
+      const rest = attrs[idx][1].split(/\s+/).filter((c) => c && c !== 'code-lg');
+      if (rest.length) attrs[idx][1] = rest.join(' '); else attrs.splice(idx, 1);
+      if (attrs.length) blocks[i + 1] = { type: 'commentBlock', attrs: { comment: elementComment(attrs), tight: !!next.attrs.tight } };
+      else blocks.splice(i + 1, 1);
+    }
+  }
+  return toBody(blocks);
 }

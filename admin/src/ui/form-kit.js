@@ -78,8 +78,18 @@ function textField(f, ctx) {
   input.type = 'text';
   input.value = f.value == null ? '' : String(f.value);
   if (f.placeholder) input.placeholder = f.placeholder;
-  input.addEventListener('input', () => ctx.apply(f, input.value, { redraw: false }));
+  const warn = el('p', 'pp-warn');
+  warn.hidden = true;
+  // Met `validate(value)` (→ foutmelding of '') wordt een ongeldige waarde niet toegepast maar getoond.
+  input.addEventListener('input', () => {
+    const msg = f.validate ? f.validate(input.value) : '';
+    warn.hidden = !msg;
+    warn.textContent = msg || '';
+    input.classList.toggle('is-invalid', !!msg);
+    if (!msg) ctx.apply(f, input.value, { redraw: false });
+  });
   w.appendChild(input);
+  w.appendChild(warn);
   return w;
 }
 

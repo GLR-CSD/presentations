@@ -108,6 +108,27 @@ export async function readTextFile(path, opts = {}) {
   return { text: decodeBase64(data.content), sha: data.sha };
 }
 
+/** Namen van de bestanden in een map van de repo (leeg als de map niet bestaat). */
+export async function listDirNames(path, opts = {}) {
+  const { owner, repo, branch } = { ...DEFAULT_REPO, ...opts };
+  try {
+    const res = await client().rest.repos.getContent({ owner, repo, path: path.replace(/\/+$/, ''), ref: branch });
+    return Array.isArray(res.data) ? res.data.filter((x) => x.type === 'file').map((x) => x.name) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Leest een tekstbestand; `null` als het niet bestaat. */
+export async function readTextFileIfExists(path, opts = {}) {
+  try {
+    return (await readTextFile(path, opts)).text;
+  } catch (err) {
+    if (err && err.status === 404) return null;
+    throw err;
+  }
+}
+
 /** Haalt de frontmatter-metadata van een deck op (zonder het hele bestand te tonen). */
 export async function readDeckMeta(path, opts = {}) {
   const { text } = await readTextFile(path, opts);
