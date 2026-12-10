@@ -20,6 +20,13 @@ const sharedRoot = path.join(root, 'shared');
 export const PDF_RELEASE_TAG = 'pdfs';
 export const DECKTAPE_IMAGE = 'ghcr.io/astefanutti/decktape:3.17.0';
 export const EXPORT_SIZE = '1920x1080';
+/**
+ * DeckTape-argumenten vóór de url. Het subcommando `reveal` is nodig: zonder
+ * dat draait DeckTape `automatic`, zet het Reveal's `fragments` op undefined en
+ * blijven fragmenten verborgen. Met `reveal` (standaard `fragments: false`)
+ * staat elke slide op één pagina in eindstand, met alle klik-inhoud zichtbaar.
+ */
+export const DECKTAPE_ARGS = ['reveal', '--chrome-arg=--allow-file-access-from-files', '--size', EXPORT_SIZE];
 export const HASH_LEN = 16;
 const LABEL_SEP = ' · ';
 
@@ -82,7 +89,7 @@ export function computeSharedHash() {
   if (sharedHashCache) return sharedHashCache;
   const sharedDir = sharedRoot;
   const h = crypto.createHash('sha256');
-  h.update(`decktape=${DECKTAPE_IMAGE}\nsize=${EXPORT_SIZE}\n`);
+  h.update(`decktape=${DECKTAPE_IMAGE}\nargs=${DECKTAPE_ARGS.join(' ')}\n`);
   h.update(`shared=${hashTree(sharedDir, {
     exclude: (abs) => {
       const rel = path.relative(sharedDir, abs).split(path.sep).join('/');

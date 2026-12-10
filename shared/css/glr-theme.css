@@ -792,15 +792,15 @@ figure img,.video-wrap video{border-radius:0}
 
 /* ------------------------------------------------- print / pdf
    Drie routes naar een pdf, met elk een eigen signaal:
-   - DeckTape (pdfs.yml): rendert op SCHERM-media, zet fragmenten uit en laat
-     ze in beginstand staan. glr-plugins.js zet daarom html.glr-pdf zodra de
-     browser geautomatiseerd is (navigator.webdriver) of met ?pdf.
+   - DeckTape (pdfs.yml): draait met het reveal-subcommando, dat fragmenten
+     uitzet. Alle .fragment-elementen staan dan zichtbaar, één pagina per
+     slide. Rendert op SCHERM-media; glr-plugins.js zet daarom html.glr-pdf
+     zodra de browser geautomatiseerd is (navigator.webdriver) of met ?pdf.
    - reveal's eigen ?print-pdf (html.print-pdf).
    - gewoon afdrukken uit de browser (@media print).
    In alle drie tonen de nieuwe bouwstenen hun eindstand: getekende paden,
    labels, doorgestreepte misvatting + correctie, ongedimde code en
-   spotlight zonder verduistering. (Gewone .fragment-lijsten laten we aan
-   reveal/DeckTape over.) */
+   spotlight zonder verduistering. */
 @media print{
   .reveal .slides .fragment:is(.draw-path,.callout-pop,.spotlight,.spot),
   .strike-replace .was,.strike-replace .now,.reveal .hljs.has-highlights tr{transition:none!important;animation:none!important}
@@ -828,8 +828,8 @@ html:is(.glr-pdf,.print-pdf) .strike-replace .now{opacity:1}
 html:is(.glr-pdf,.print-pdf) .reveal .spotlight-stage .spotlight,
 html:is(.glr-pdf,.print-pdf) .reveal .spotlight-stage .spotlight-dim{opacity:1!important;outline:none!important}
 html:is(.glr-pdf,.print-pdf) .reveal .slides .fragment.spot{display:none!important}
-/* DeckTape (.glr-pdf) toont de ring per fragmentstap; de platgeslagen ?print-pdf heeft geen actief fragment */
-html.print-pdf .spotlight-ring{opacity:0!important}
+/* Platgeslagen pdf: er is geen actief fragment, dus geen spotlight-ring */
+html:is(.glr-pdf,.print-pdf) .spotlight-ring{opacity:0!important}
 html:is(.glr-pdf,.print-pdf) .reveal .hljs.has-highlights tr:not(.highlight-line){opacity:1}
 
 /* ?print-pdf: reveal forceert display:block op elke slide, waardoor de flex-kolom
