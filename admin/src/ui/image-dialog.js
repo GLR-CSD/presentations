@@ -17,7 +17,7 @@ import { openModal } from './modal.js';
 import { icon } from './icons.js';
 import { escapeHtml, relativeAssetPath, copyText } from './util.js';
 import { ICON_VARIANTS, TECH_CATEGORIES, searchTechIcons, techIconDataUri } from './tech-icons.js';
-import { PRESETS, ROLES, RATIOS, SAFE_ZONES, buildGeminiPrompt, assetTarget, ANTI_TEXT } from '../pedagogy/visual-prompts.js';
+import { PRESETS, ROLES, RATIOS, SAFE_ZONES, buildGeminiPrompt, assetTarget, stockSearchUrls, ANTI_TEXT } from '../pedagogy/visual-prompts.js';
 import { segmented } from './form-kit.js';
 
 const LIB_CATEGORIES = ['Gedeeld', 'Design', 'Interface', 'Beroeps', 'MVI', 'WebXR', 'Uploads', 'Overig'];
@@ -293,7 +293,9 @@ export function openImageDialog({ mode = 'insert', current = '', deckPath = '', 
     preview.readOnly = true;
     preview.rows = 8;
     preview.setAttribute('aria-label', 'Gemini-prompt (Engels)');
+    let updateStock = () => {};
     const refresh = () => {
+      updateStock();
       preview.value = buildGeminiPrompt({ preset: state.preset, subject: state.subject, heading: ctxInfo.heading, ratio: state.ratio, layout: state.zone });
       if (!state.targetEdited) targetEl.value = deriveTarget();
       const shown = panel.querySelector('.gemini-target');
@@ -340,11 +342,26 @@ export function openImageDialog({ mode = 'insert', current = '', deckPath = '', 
 
     const stock = document.createElement('div');
     stock.className = 'image-stock';
-    const q = encodeURIComponent(state.subject.trim());
-    stock.innerHTML = '<span class="form-row__hint">Liever een echte foto? Zoek gratis (zoekterm = je onderwerp-regel):</span> '
-      + `<a href="https://unsplash.com/s/photos/${q}" target="_blank" rel="noopener noreferrer">Unsplash</a> · `
-      + `<a href="https://www.pexels.com/search/${q}/" target="_blank" rel="noopener noreferrer">Pexels</a> · `
-      + `<a href="https://openverse.org/search/image?q=${q}" target="_blank" rel="noopener noreferrer">Openverse</a>`;
+    const stockHint = document.createElement('span');
+    stockHint.className = 'form-row__hint';
+    const stockA = {};
+    stock.append(stockHint, ' ');
+    [['unsplash', 'Unsplash'], ['pexels', 'Pexels'], ['openverse', 'Openverse']].forEach(([key, label], i) => {
+      const a = document.createElement('a');
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = label;
+      stockA[key] = a;
+      if (i) stock.append(' · ');
+      stock.append(a);
+    });
+    updateStock = () => {
+      const term = state.subject.trim() || ctxInfo.heading || '';
+      const urls = stockSearchUrls(term);
+      for (const key of Object.keys(stockA)) stockA[key].href = urls[key];
+      stockHint.textContent = term ? `Liever een echte foto? Zoek gratis op “${term}”:` : 'Liever een echte foto? Zoek gratis:';
+    };
+    updateStock();
     const tasl = document.createElement('details');
     tasl.className = 'image-tasl';
     tasl.innerHTML = '<summary>TASL-bronvermelding (stockfoto)</summary>';
