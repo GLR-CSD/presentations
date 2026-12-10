@@ -152,7 +152,7 @@ Note: Rode-draad-voorbeeld voor de theorie. Het is bewust niet jullie eigen proj
   </g>
 </svg>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">04</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">05</span></div>
 
 Note: Optionele verdieping, alleen tonen als iemand vraagt hoe de tabellen samenhangen. Eén user heeft meerdere items, één item meerdere reserveringen en één user doet meerdere reserveringen. Daarna met pijl rechts verder naar de route. Tijd: buiten de planning.
 
@@ -188,7 +188,7 @@ Note: Optionele verdieping, alleen tonen als iemand vraagt hoe de tabellen samen
 
 <p class="lede">Het gevaar zit tussen de stappen: een slechte overgang geeft vage issues, en dan staan developers te wachten.</p>
 
-<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">05</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">06</span></div>
 
 Note: Voorkennis activeren. Vraag: wat weten jullie nog van de bouwworkflow in 5 stappen? Laat een student de stappen noemen. De route kennen ze; we zoomen in op de overgangen. Vandaag: oogsten en knippen (groen). Ready maken is les 2, verdelen is les 3. Bouwen op een feature-branch gebeurt daarna in de projectwerktijd. Bij de volgende slide krimpt deze route naar een balk bovenin: zo zien ze steeds waar ze zijn. Tijd: 08:00–10:00.
 
@@ -254,7 +254,7 @@ Note: Voorkennis activeren. Vraag: wat weten jullie nog van de bouwworkflow in 5
   </g>
 </svg>
 
-<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">06</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">07</span></div>
 
 Note: De route is nu een balk bovenin geworden: we zitten in stap 1, oogsten. Elk document levert een ander soort werk op. Handig om niets te vergeten: loop je docs langs en vraag per document: welke issues komen hieruit? Voorbeeld Buurtbieb: uit 01-empathize "buren willen weten of een ladder echt beschikbaar is" komt een story over beschikbaarheid. Uit het ERD komt een issue "Tabel reservations aanmaken". Per klik tekent een pijl zich en verschijnt het soort werk (4 klikken). Tijd: 10:00–12:30.
 
@@ -300,7 +300,7 @@ Note: De route is nu een balk bovenin geworden: we zitten in stap 1, oogsten. El
 
 <div class="defbox" style="margin-top:14px"><span class="k">Testbare eis</span><p>Iemand anders kan zien of het werkt — zonder jou iets te vragen.</p></div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">07</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">08</span></div>
 
 Note: Laat het voorbeeld van links naar rechts zien (3 klikken). Een bevinding is wat je hebt gezien of gehoord. Klik 1: de bevinding wordt een eis; een eis zegt wat het systeem moet doen, met een test erbij. Klik 2: de eis wordt een issue, de taak voor een developer. Klik 3: de beugel onderaan laat zien dat de bron blijft meelopen. Wijs op de defbox: dit is de definitie die ze zo meteen nodig hebben. Tijd: 12:30–14:30.
 
@@ -335,7 +335,7 @@ Note: Laat het voorbeeld van links naar rechts zien (3 klikken). Een bevinding i
 
 <p class="lede fragment strike-replace" data-fragment-index="4" style="margin-top:14px"><span class="was">“De website ziet er mooi uit.”</span><span class="now">“De hoofdtekst is minstens 24 px en zwart op wit.”</span></p>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">08</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">09</span></div>
 
 Note: Denk-deel: 30 seconden alleen, 30 seconden met de buurman, dan klassikaal. Klik 1: eis 2 krijgt een groen kader en het label "goed". Klik 2: eis 4. Klik 3: bij eis 1 en 3 verschijnt de reden "niet meetbaar", zodat de betekenis nooit alleen aan kleur hangt. Klik 4: de vuistregel. Klik 5: eis 3 wordt doorgestreept en hersteld tot een eis met een meetbare grens: zo zien ze hoe je een vage eis repareert. De titel is bewust een vraag, zodat het antwoord niet vooraf verklapt wordt. "Snel" en "mooi" kun je niet meten; dus is niemand het eens over wanneer het af is. Tijd: 14:30–17:00.
 
@@ -379,7 +379,7 @@ Note: Denk-deel: 30 seconden alleen, 30 seconden met de buurman, dan klassikaal.
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">09</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">10</span></div>
 
 Note: Bronvermelding kost tien seconden per issue en levert veel op. Bij de beoordeling laat je zien dat je bouwt wat uit het onderzoek volgt. Als de scope krimpt, zie je direct welke issues door onderzoek onderbouwd zijn en welke "leuk-om-te-hebben". Het formaat: een regel "Bron:" bovenaan de beschrijving. Acceptatiecriteria en afhankelijkheden komen in les 2 aan bod; vandaag gaat het alleen om de bron. Klik 1: het issue verschijnt. Klik 2: label bij de bron. Klik 3: label bij de status: dit issue is onderbouwd en blijft, ook als de tijd opraakt. Tijd: 17:00–19:30.
 
@@ -401,22 +401,22 @@ Note: Bronvermelding kost tien seconden per issue en levert veel op. Bij de beoo
 
 <p class="lede" style="margin-top:22px">Epic = een groot onderdeel van je project. Daar komen straks meerdere issues onder.</p>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">10</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">11</span></div>
 
-Note: Dit is het eindproduct van werkblok 1, en tegelijk het bestand dat studenten zo meteen zelf aanmaken: docs/06-eisen.md in hun repo, precies in deze Markdown-vorm. Loop met de pijltjes of klikken door de regels: eerst de kop, dan per rij. Laat zien dat elke regel drie dingen heeft: waar het vandaan komt, wat er moet gebeuren (testbaar), en bij welk groot onderdeel het hoort. Na deze slide gaan teams zelf aan de slag. Tijd: 19:30–22:00.
+Note: Dit is het eindproduct van werkblok 1, en tegelijk het formaat dat studenten zo meteen in hun kladbestand gebruiken (later komt het in docs/06-eisen.md in de repo), precies in deze Markdown-vorm. Loop met de pijltjes of klikken door de regels: eerst de kop, dan per rij. Laat zien dat elke regel drie dingen heeft: waar het vandaan komt, wat er moet gebeuren (testbaar), en bij welk groot onderdeel het hoort. Na deze slide gaan teams zelf aan de slag. Tijd: 19:30–22:00.
 
 ---
 
 <!-- .slide: class="slide-invert" -->
 
 <p class="kicker">Werkblok 1 · Oogsten · 12 minuten</p>
-<h2 class="title title--sm">Werkblok 1: oogst zes testbare eisen uit drie documenten</h2>
+<h2 class="title title--sm">Werkblok 1: verdeel de bronnen en oogst testbare eisen</h2>
 <div class="row" style="align-items:center;margin-top:10px">
 <div class="col" style="flex:1 1 58%">
 <ul class="check">
-  <li>Maak <code>docs/06-eisen.md</code> aan met de kolommen <strong>Bron · Eis · Epic</strong>.</li>
-  <li>Loop minstens <strong>drie documenten</strong> langs: <strong>01 t/m 05</strong>, moodboard of ERD.</li>
-  <li>Schrijf minstens <strong>zes testbare eisen</strong> op, elk met bron en epic.</li>
+  <li><strong>Verdeel</strong> in je team de <strong>zeven bronnen</strong> (01 t/m 05, moodboard, ERD) zonder overlap.</li>
+  <li>Loop <strong>individueel</strong> jouw eigen bron(nen) langs in een <strong>kladbestand</strong>.</li>
+  <li>Schrijf individueel minstens <strong>drie testbare eisen</strong> op met <strong>Bron · Eis · Epic</strong>.</li>
 </ul>
 </div>
 <div class="col" style="flex:1 1 42%;align-items:center">
@@ -436,9 +436,9 @@ Note: Dit is het eindproduct van werkblok 1, en tegelijk het bestand dat student
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">11</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">12</span></div>
 
-Note: Start de timer en de werkfase. Het doel is bewust beperkt: zes eisen uit minstens drie documenten, niet alle zeven documenten. De rest maken teams af in de projectwerktijd. Het formaat van het bestand stond op de vorige slide; teams kunnen dat terugbladeren (pijl links). Loop rond en stel steeds dezelfde twee vragen: waar komt deze eis vandaan? En: hoe test je dit? Let op eisen als "mooi" of "snel". Rond 28:00 (na ongeveer zes minuten) kort checken of elk team het bestand heeft aangemaakt. Tijd: 22:00–34:00.
+Note: Start de timer en de werkfase. Teams verdelen eerst de zeven bronnen zonder overlap (1 à 2 minuten), daarna oogst iedereen individueel minstens drie testbare eisen uit de eigen bron(nen) in een kladbestand. Zo ontstaat geen dubbel werk of merge-conflict: docs/06-eisen.md maken ze pas in de projectwerktijd aan. Het formaat stond op de vorige slide; teams kunnen dat terugbladeren (pijl links). Loop rond en stel steeds dezelfde twee vragen: waar komt deze eis vandaan? En: hoe test je dit? Let op eisen als "mooi" of "snel". Rond 28:00 (na ongeveer zes minuten) kort checken of elk team de bronnen heeft verdeeld en iedereen een kladbestand heeft. Tijd: 22:00–34:00.
 
 ---
 
@@ -488,7 +488,7 @@ Note: Start de timer en de werkfase. Het doel is bewust beperkt: zes eisen uit m
   </g>
 </svg>
 
-<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">12</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">13</span></div>
 
 Note: Eerst de abstracte uitleg, zonder voorbeeld. Stap 2 van de route is knippen. Teken eventueel op het bord een taart: horizontaal snijden geeft lagen (alleen bodem, alleen room). De negen blokjes zijn drie onderdelen (A, B, C) in drie lagen: scherm, PHP en tabel. Per laag bouwen betekent: eerst alle tabellen, dan alle PHP, dan alle schermen. Pas in de laatste stap werkt er iets. Iedereen wacht op de laag eronder. Klik niet: de volgende slide laat dezelfde blokjes schuiven. Tijd: 34:00–34:45.
 ---
@@ -539,7 +539,7 @@ Note: Eerst de abstracte uitleg, zonder voorbeeld. Stap 2 van de route is knippe
   </g>
 </svg>
 
-<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">13</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">14</span></div>
 
 Note: Dezelfde negen blokjes schuiven naar een andere groepering: verticaal snijden geeft punten waar je alles van proeft. Een taartpunt raakt scherm, PHP en tabel, maar alleen het stukje dat nodig is. Na elke punt werkt er iets dat je kunt laten zien, ook als de tijd op is. Terug en weer vooruit (pijl links, pijl rechts) toont de verschuiving opnieuw. Straks doen we dit nog eens met Buurtbieb erin. Tijd: 34:45–35:30.
 ---
@@ -590,7 +590,7 @@ Note: Dezelfde negen blokjes schuiven naar een andere groepering: verticaal snij
   </g>
 </svg>
 
-<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">14</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">15</span></div>
 
 Note: Nu dezelfde uitleg met Buurtbieb erin. De negen blokjes zijn drie functies (toevoegen, bekijken, reserveren) in drie lagen. Per laag bouwen betekent: eerst alle tabellen (users, items, reservations), dan alle PHP, dan alle schermen. Pas in de laatste stap kun je iets laten zien. Vraag: wat heb je na de PHP-laag als de tijd op is? Klik niet: de volgende slide laat dezelfde blokjes schuiven. Tijd: 35:30–36:15.
 ---
@@ -641,7 +641,7 @@ Note: Nu dezelfde uitleg met Buurtbieb erin. De negen blokjes zijn drie functies
   </g>
 </svg>
 
-<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">15</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">16</span></div>
 
 Note: Zelfde blokjes, nu per taartpunt: toevoegen, bekijken en reserveren zijn elk een stukje scherm + PHP + tabel. Na elke punt werkt er iets dat je kunt laten zien, ook als de tijd op is. Nuance: één verticaal issue bouwt één persoon, dus front-end en back-end hoeven niet over twee mensen verdeeld te worden. Dat komt terug in les 3. Terug en weer vooruit (pijl links, pijl rechts) toont de verschuiving opnieuw. Tijd: 36:15–37:00.
 
@@ -682,7 +682,7 @@ Note: Zelfde blokjes, nu per taartpunt: toevoegen, bekijken en reserveren zijn e
   </g>
 </svg>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">16</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">17</span></div>
 
 Note: Vier gereedschappen. Je hoeft ze niet allemaal te gebruiken. Per klik licht één kwadrant op en dimmen de andere (4 klikken). Geef bij elke manier het Buurtbieb-voorbeeld. 1 Per scherm: lijst, detailpagina en formulier zijn drie issues (spullen-lijst, spullen-detail, spullen-formulier). 2 Per actie: toevoegen, bekijken, wijzigen en verwijderen zijn aparte issues; een spul toevoegen is iets anders dan verwijderen. 3 Eerst als alles goed gaat: fouten en uitzonderingen komen later; reserveren als de datum vrij is, en "datum bezet" is een eigen issue. 4 Per variant: elke manier van doen is een issue; zoeken op naam en zoeken op categorie. Laat studenten nu al nadenken welke manier bij hun eigen project past; dat hebben ze zo nodig in werkblok 1B. Tijd: 37:00–40:00.
 
@@ -710,7 +710,7 @@ Note: Vier gereedschappen. Je hoeft ze niet allemaal te gebruiken. Per klik lich
   </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">17</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">18</span></div>
 
 Note: Een lichte versie van INVEST, het bekende Agile-acroniem. Houd het bij deze drie. Als een issue één van de drie niet haalt, is het nog niet goed geknipt. Per klik (3 klikken) wordt het slechte voorbeeld doorgestreept en verschijnt de verbeterde versie. Onafhankelijk: je kunt beginnen zonder dat een ander eerst klaar is. Klein: past het niet in een dag, knip dan nog een keer. Testbaar: iemand anders ziet of het werkt. Vooral "testbaar" wordt vaak vergeten. De ✗ en ✓ zijn bewust tekens naast de kleur, zodat de betekenis ook zonder kleur te lezen is. Tijd: 40:00–42:30.
 
@@ -741,7 +741,7 @@ Note: Een lichte versie van INVEST, het bekende Agile-acroniem. Houd het bij dez
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">18</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">19</span></div>
 
 Note: Start de timer (4 minuten werken). Loop rond en let op studenten die in lagen knippen ("database maken"). Gebruik daarna ongeveer 1 minuut: vraag 2 of 3 tweetallen hun lijst voor te lezen. Het antwoord staat op de volgende slide. Tijd: 42:30–47:30.
 
@@ -804,7 +804,7 @@ Note: Start de timer (4 minuten werken). Loop rond en let op studenten die in la
 
 <p class="lede fragment strike-replace" data-fragment-index="6" style="margin-top:14px"><span class="was">Veelgemaakte fout: “Reserveringstabel maken” als losse stap.</span><span class="now">De tabel zit ín punt 3.</span></p>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">19</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">20</span></div>
 
 Note: Dit is één mogelijke knip, geen enige juiste. Vergelijk met wat studenten bedachten (5 klikken, één taartpunt per klik; de drie balkjes zijn scherm, PHP en tabel, net als de blokjes op de vorige slides). Let op dat "Datum al bezet" bewust apart staat: het is een uitzondering, dus later. Klik 6: de veelgemaakte fout wordt doorgestreept. "Reserveringstabel maken" als losse stap is een laag; de tabel hoort in taartpunt 3. Houd het tempo hoog: na deze slide gaan teams meteen zelf knippen. Tijd: 47:30–50:00.
 
@@ -817,8 +817,8 @@ Note: Dit is één mogelijke knip, geen enige juiste. Vergelijk met wat studente
 <div class="row" style="align-items:center;margin-top:10px">
 <div class="col" style="flex:1 1 58%">
 <ul class="check">
-  <li>Kies met je team <strong>één grote eis of epic</strong> uit jullie verse <code>docs/06-eisen.md</code>.</li>
-  <li>Knip die onder de tabel in <strong>3 tot 4 verticale taartpunten</strong>: scherm, PHP en tabel in één punt.</li>
+  <li>Kies met je team <strong>één grote eis of epic</strong> uit jullie zojuist geoogste eisen.</li>
+  <li>Knip die samen op in <strong>3 tot 4 verticale taartpunten</strong>: scherm, PHP en tabel in één punt.</li>
   <li>Toets elk punt: <strong>onafhankelijk, klein, testbaar</strong>?</li>
 </ul>
 </div>
@@ -839,9 +839,9 @@ Note: Dit is één mogelijke knip, geen enige juiste. Vergelijk met wat studente
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">20</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">21</span></div>
 
-Note: Nu op het eigen project. Teams kiezen één epic uit hun eigen oogsttabel en knippen die grof in 3 tot 4 taartpunten, als lijstje onder de tabel in docs/06-eisen.md. Het hoeft nog geen volledig issue te zijn; uitschrijven doen ze in les 2. Loop rond en let op lagen ("database maken", "alle schermen stylen"). Teams die snel klaar zijn, doen een tweede epic. Tijd: 50:00–58:00.
+Note: Nu op het eigen project. Teams kiezen samen één epic uit de zojuist geoogste eisen (uit de kladbestanden) en knippen die grof in 3 tot 4 taartpunten, als lijstje in een kladbestand. Het hoeft nog geen volledig issue te zijn; uitschrijven doen ze in les 2. Loop rond en let op lagen ("database maken", "alle schermen stylen"). Teams die snel klaar zijn, doen een tweede epic. Tijd: 50:00–58:00.
 
 ---
 
@@ -869,7 +869,7 @@ Note: Nu op het eigen project. Teams kiezen één epic uit hun eigen oogsttabel 
   </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">21</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">22</span></div>
 
 Note: Vingers 1-2-3 tegelijk: A, B of C. Tel de vingers en vraag een student met een afwijkend antwoord het te beargumenteren. Klik 1: B krijgt een groen kader, het label "goed" en de uitleg. Klik 2: bij A en C verschijnt "laag" met de reden. Dit is de formatieve check op leerdoel B. Zie je veel fouten, benadruk dan in de projectwerktijd nogmaals "scherm + PHP + tabel in één punt". Tijd: 58:00–59:00.
 
@@ -880,11 +880,11 @@ Note: Vingers 1-2-3 tegelijk: A, B of C. Tel de vingers en vraag een student met
 <p class="kicker kicker--lime">Brug naar de projectwerktijd</p>
 <h2 class="title title--sm">Een eis is testbaar en heeft een bron, een taartpunt heeft scherm, PHP en tabel</h2>
 <ul class="check">
-  <li>Vul <code>docs/06-eisen.md</code> aan voor <strong>alle zeven bronnen</strong>: 01 t/m 05, moodboard en ERD.</li>
-  <li>Knip <strong>elke epic grof</strong> op in taartpunten.</li>
-  <li><strong>Commit en push</strong> naar de repo.</li>
+  <li><strong>Setup op main:</strong> één teamlid zet <code>docs/06-eisen.md</code> klaar met vaste kopjes per bron en epic.</li>
+  <li><strong>Oogsten (branch + PR):</strong> vul jouw toegewezen bronnen in en laat een teamgenoot je PR toetsen op testbaarheid.</li>
+  <li><strong>Knippen (branch + PR):</strong> verdeel de epics, knip jouw epic op in taartpunten en merge na peer review.</li>
 </ul>
 <p class="lede">Volgende les: jullie taartpunten ready maken in GitHub.</p>
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">22</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">23</span></div>
 
-Note: Sluit af en koppel terug aan de leerdoelen A en B: de kop is de samenvatting van de les. De opdracht voor de aansluitende projectwerktijd is concreet: docs/06-eisen.md compleet voor alle zeven bronnen, elke epic grof geknipt, gecommit en gepusht. Dit is ook de voorbereiding op les 2, waar we de taartpunten omzetten naar issues die ready zijn. Studenten die niets pushen, hebben in les 2 niets om mee te werken. Tijd: 59:00–60:00.
+Note: Sluit af en koppel terug aan de leerdoelen A en B: de kop is de samenvatting van de les. De opdracht voor de aansluitende projectwerktijd is concreet: een GitHub Flow-groepsopdracht zonder merge-conflicts. Eén teamlid zet op main docs/06-eisen.md klaar met vaste kopjes per bron en epic. Daarna oogst iedereen zijn eigen bronnen op een branch met PR, die een teamgenoot toetst op testbaarheid. Tot slot verdelen teams de epics en knippen ze die op in taartpunten, weer via branch en PR met peer review. Dit is ook de voorbereiding op les 2, waar we de taartpunten omzetten naar issues die ready zijn. Studenten die niets mergen, hebben in les 2 niets om mee te werken. Tijd: 59:00–60:00.
