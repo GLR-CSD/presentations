@@ -757,6 +757,24 @@ figure img,.video-wrap video{border-radius:0}
 .reveal .hljs.has-highlights .hljs-ln-numbers{color:#B5B5B5;opacity:1}
 .reveal pre.code-lg,.reveal .code-lg pre{font-size:24px}
 
+/* ------------------------------------------------- code: hoog contrast (beamer)
+   Monokai-tokens zijn op zwart te donker (commentaar 3,4:1) en niet-actieve regels
+   bij regel-focus stonden op 0.32. Alles hieronder haalt minimaal 7:1 op #000;
+   de actieve regel blijft herkenbaar aan de groene balk en vol wit. */
+.reveal pre code,.reveal .hljs{color:#FFFFFF}
+.reveal .hljs-comment,.reveal .hljs-quote{color:#C8C8C8}
+.reveal .hljs-keyword,.reveal .hljs-selector-tag,.reveal .hljs-name,.reveal .hljs-tag{color:#FF7DAA}
+.reveal .hljs-number,.reveal .hljs-literal,.reveal .hljs-bullet,.reveal .hljs-symbol,.reveal .hljs-link{color:#CDB4FF}
+.reveal .hljs-string,.reveal .hljs-regexp,.reveal .hljs-addition{color:#F5EA8C}
+.reveal .hljs-attr,.reveal .hljs-attribute,.reveal .hljs-title,.reveal .hljs-section,.reveal .hljs-selector-class,.reveal .hljs-selector-id{color:#B6F23A}
+.reveal .hljs-built_in,.reveal .hljs-type,.reveal .hljs-params,.reveal .hljs-variable,.reveal .hljs-template-variable{color:#8FE3FF}
+.reveal .hljs-meta,.reveal .hljs-deletion,.reveal .hljs-doctag{color:#E6E6E6}
+.reveal .hljs.has-highlights tr:not(.highlight-line){opacity:.62}
+.reveal .hljs.has-highlights .hljs-ln-numbers{color:#E0E0E0}
+/* highlight.js bouwt regels als <table><td>; de algemene tabelstijl (td #444, ook op donkere dia's) mag daar niet in doorwerken */
+.reveal table.hljs-ln td{color:inherit !important;border:0;background:none}
+.reveal table.hljs-ln td.hljs-ln-numbers{color:#E0E0E0 !important}
+
 /* ------------------------------------------------- toegankelijkheid: minder beweging */
 @media (prefers-reduced-motion:reduce){
   .reveal .slides section,.reveal .slide-background{transition:none!important}
