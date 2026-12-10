@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DECKTAPE_IMAGE, DECKTAPE_ARGS } from './lib/pdf-assets.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const presentationsRoot = path.join(root, 'presentations');
@@ -51,9 +52,9 @@ for (const deck of decks) {
   // gedeelde map. Daarom mounten we de hele repo-root op /slides, zodat die
   // verwijzing binnen de container klopt.
   const relPath = path.relative(root, deck).split(path.sep).join('/');
-  // --allow-file-access-from-files: Markdown-decks laden `slides.md` via XHR,
-  // wat Chromium op file:// anders blokkeert (resultaat: lege PDF).
-  const chromeArg = '--chrome-arg=--allow-file-access-from-files';
+  // DECKTAPE_ARGS (gedeeld met CI): het `reveal`-subcommando zet fragmenten uit zodat
+  // elke slide in eindstand staat, en --allow-file-access-from-files laat Markdown-decks
+  // `slides.md` via XHR laden (anders blokkeert Chromium dat op file:// en wordt de PDF leeg).
   // Zonder ?showNotes=true: de PDF bevat alleen de slides, geen sprekernotities.
   const localUrl = pathToFileURL(path.join(deck, 'index.html')).href;
   const dockerUrl = `file:///slides/${relPath}/index.html`;
@@ -64,11 +65,10 @@ for (const deck of decks) {
   if (typeof process.getuid === 'function' && typeof process.getgid === 'function') {
     dockerArgs.push('--user', `${process.getuid()}:${process.getgid()}`, '-e', 'HOME=/tmp');
   }
-  dockerArgs.push('-v', `${root}:/slides`, 'ghcr.io/astefanutti/decktape:3.17.0', chromeArg,
-    '--size', '1920x1080', dockerUrl, `/slides/${relPath}/presentation.pdf`);
+  dockerArgs.push('-v', `${root}:/slides`, DECKTAPE_IMAGE, ...DECKTAPE_ARGS, dockerUrl, `/slides/${relPath}/presentation.pdf`);
 
   const args = useLocal
-    ? [chromeArg, '--size', '1920x1080', localUrl, 'presentation.pdf']
+    ? [...DECKTAPE_ARGS, localUrl, 'presentation.pdf']
     : dockerArgs;
   const command = useLocal ? 'decktape' : 'docker';
 

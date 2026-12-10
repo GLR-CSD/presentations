@@ -201,7 +201,7 @@ Schrijf de HTML in een split-slide en in een `scrim-card__panel` **zonder lege r
 - Beweging is alleen voor signalering, opbouw en continuïteit (Mayer: signalering, segmentatie, ruimtelijke nabijheid). Decoratieve beweging is verboden (coherentieprincipe: ze voegt extraneous load toe): geen `data-transition` zoals `cube`, `zoom`, `concave`, `convex` of wipes, geen vlieg-in vanaf de rand, geen stuiteren of draaien, geen lussen die op een stilstaande dia blijven bewegen.
 - Waar het leren erom vraagt, is epistemische beweging juist verplicht: `data-auto-animate` voor een toestandswissel of inzoomen van een overzicht, `spotlight` om de aandacht te sturen, `draw-path` voor oorzaak-gevolg, gestapelde code (`[1-3|5-8]`) en `strike-replace` / `callout-pop` voor misvatting en label.
 - Auto-animate staat in de template op `cubic-bezier(0.22, 1, 0.36, 1)` en 0,55 s; verander dat niet per deck.
-- Bij `prefers-reduced-motion` valt alles terug op direct wisselen. In de pdf (DeckTape, `?pdf` of afdrukken) tonen `draw-path`, `callout-pop`, `strike-replace` en de code hun eindstand, zonder dimmen. Gewone `.fragment`-elementen blijven in de pdf in beginstand (DeckTape draait zonder `--fragments`).
+- Bij `prefers-reduced-motion` valt alles terug op direct wisselen. In de pdf (DeckTape, `?pdf` of afdrukken) tonen `draw-path`, `callout-pop`, `strike-replace` en de code hun eindstand, zonder dimmen. Elke slide staat in de pdf in eindstand: alle `.fragment`-elementen zijn zichtbaar, één pagina per slide (DeckTape draait met het `reveal`-subcommando, zonder `--fragments`).
 - De scrim zit op de achtergrondlaag, niet op de slide zelf; zet dus geen eigen `background` op een `slide-hero-scrim`.
 
 ## Diagrammen: SVG-blueprints

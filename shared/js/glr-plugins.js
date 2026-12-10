@@ -260,12 +260,19 @@
   }
 
   /* ------------------------------------------------------ pdf-export --- */
-  /* DeckTape rendert op scherm-media en laat fragmenten in beginstand staan.
-     html.glr-pdf laat de nieuwe bouwstenen daarom hun eindstand tonen
-     (zie "print / pdf" in glr-theme.css). Ook handmatig met ?pdf. */
+  /* DeckTape draait met het reveal-subcommando (scripts/lib/pdf-assets.js) en
+     zet fragmenten daarmee uit: elke slide staat op één pagina met alle
+     klik-inhoud zichtbaar. html.glr-pdf laat de nieuwe bouwstenen daarbij hun
+     eindstand tonen (zie "print / pdf" in glr-theme.css). Ook handmatig met
+     ?pdf; dan zetten we fragmenten zelf uit, zodat je de pdf-weergave in een
+     gewone browser kunt controleren. */
   function initExportMode() {
     if (navigator.webdriver || /[?&]pdf(=|&|$)/.test(location.search)) {
       document.documentElement.classList.add('glr-pdf');
+      var R = window.Reveal;
+      if (R && R.on && R.configure) {
+        R.on('ready', function () { R.configure({ fragments: false }); });
+      }
     }
   }
   initExportMode();

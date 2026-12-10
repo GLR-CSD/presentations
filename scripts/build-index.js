@@ -695,7 +695,7 @@ ${groupsHtml || empty}
           <li>Druk op <strong>S</strong> voor de sprekersnotities in een apart venster.</li>
           <li>Druk op <strong>B</strong> om op de slides te tekenen (chalkboard), op <strong>C</strong> voor de notitie-canvas en op <strong>Del</strong> om het bord te wissen.</li>
           <li>Formules tussen <code>$…$</code> worden automatisch als wiskunde weergegeven.</li>
-          <li>Met <strong>PDF</strong> download je een statische versie van de presentatie (inclusief sprekersnotities).</li>
+          <li>Met <strong>PDF</strong> download je een statische versie van de presentatie, met alle klik-inhoud zichtbaar.</li>
         </ul>
         <p class="help-link">Nieuw met reveal.js? De <a href="https://revealjs.com/" target="_blank" rel="noopener noreferrer">officiële reveal.js-documentatie</a> legt alle sneltoetsen, plugins en het maken van slides uit.</p>
       </details>

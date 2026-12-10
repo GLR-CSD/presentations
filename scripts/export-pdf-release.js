@@ -19,7 +19,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import {
-  root, sourcePresentationsRoot, DECKTAPE_IMAGE, EXPORT_SIZE, PDF_RELEASE_TAG,
+  root, sourcePresentationsRoot, DECKTAPE_IMAGE, DECKTAPE_ARGS, PDF_RELEASE_TAG,
   pdfRepo, pdfAssetName, makeLabel, computeDeckHash, listPdfAssets,
 } from './lib/pdf-assets.js';
 
@@ -82,8 +82,7 @@ function render(rel) {
   const relPath = `presentations/${rel}`;
   const a = ['run', '--rm'];
   if (typeof process.getuid === 'function') a.push('--user', `${process.getuid()}:${process.getgid()}`, '-e', 'HOME=/tmp');
-  a.push('-v', `${distDir}:/slides`, DECKTAPE_IMAGE,
-    '--chrome-arg=--allow-file-access-from-files', '--size', EXPORT_SIZE,
+  a.push('-v', `${distDir}:/slides`, DECKTAPE_IMAGE, ...DECKTAPE_ARGS,
     `file:///slides/${relPath}/index.html`, `/slides/${relPath}/presentation.pdf`);
   return new Promise((resolve) => {
     const p = spawn('docker', a, { cwd: path.join(distPresentationsRoot, rel), stdio: 'inherit' });
