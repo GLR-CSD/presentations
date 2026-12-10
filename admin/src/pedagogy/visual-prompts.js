@@ -229,10 +229,21 @@ const DONE = /[☑✅]|\[x\]/i;
 
 const quote = (s) => String(s || '').replace(/"/g, '”');
 
+/** Zoek-URL's voor gratis stockfoto's; zonder term vallen ze terug op de lege zoekpagina. */
+export function stockSearchUrls(term) {
+  const q = encodeURIComponent(String(term || '').replace(/\s+/g, ' ').trim());
+  return {
+    unsplash: `https://unsplash.com/s/photos/${q}`,
+    pexels: q ? `https://www.pexels.com/search/${q}/` : 'https://www.pexels.com/search/',
+    openverse: `https://openverse.org/search/image?q=${q}`,
+  };
+}
+
 function entryMd(need, prompt) {
   const zone = SAFE_ZONES[need.safeZone] || SAFE_ZONES.standard;
   const p = PRESETS[need.preset] || PRESETS[1];
   const search = `${assetSlug(need.heading).replace(/-/g, ' ')} ${ALT_SEARCH[p.id]}`.trim();
+  const url = stockSearchUrls(search);
   return [
     `## ${need.nn} · ${ROLE_LABEL[need.role] || 'Beeld'}: "${quote(need.heading) || 'zonder titel'}"`,
     '',
@@ -246,7 +257,7 @@ function entryMd(need, prompt) {
     prompt,
     '```',
     '',
-    `**Optioneel · gratis alternatief**: zoek op *${search}* op Unsplash, Pexels of Openverse. Noteer **T**itle, **A**uthor, **S**ource en **L**icense (TASL) op de bronnenslide.`,
+    `**Optioneel · gratis alternatief**: zoek op *${search}*: [Unsplash](${url.unsplash}) · [Pexels](${url.pexels}) · [Openverse](${url.openverse}). Noteer **T**itle, **A**uthor, **S**ource en **L**icense (TASL) op de bronnenslide.`,
   ].join('\n');
 }
 

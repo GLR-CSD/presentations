@@ -6,7 +6,7 @@ import path from 'node:path';
 import { parseDeck } from '../admin/src/state/deck.js';
 import {
   ANTI_TEXT, SWATCH_GUARD, assetSlug, assetTarget, inspectSlide, buildGeminiPrompt, collectVisualNeeds,
-  buildVisualPromptsMd, mergeVisualPrompts, isVisualPromptsFile,
+  buildVisualPromptsMd, mergeVisualPrompts, isVisualPromptsFile, stockSearchUrls,
 } from '../admin/src/pedagogy/visual-prompts.js';
 import { Workspace } from './mcp/workspace.js';
 
@@ -17,6 +17,11 @@ ok(assetSlug('Één Café: Ärger & Überleben!') === assetSlug('Een Cafe Arger 
 ok(/^[a-z0-9-]+$/.test(assetSlug('Wat is een “casus” voor jou?')), 'assetSlug is ASCII kebab-case');
 ok(assetTarget(3, 'hook', 'Gebroken brug') === 'assets/03-hook-gebroken-brug.png', `assetTarget: ${assetTarget(3, 'hook', 'Gebroken brug')}`);
 ok(assetTarget(12, 'onzin', 'x').includes('-illustratie-'), 'onbekende rol valt terug op illustratie');
+
+const su = stockSearchUrls('team planning & board');
+ok(su.unsplash === 'https://unsplash.com/s/photos/team%20planning%20%26%20board', `unsplash-url: ${su.unsplash}`);
+ok(su.pexels === 'https://www.pexels.com/search/team%20planning%20%26%20board/', `pexels-url: ${su.pexels}`);
+ok(su.openverse === 'https://openverse.org/search/image?q=team%20planning%20%26%20board', `openverse-url: ${su.openverse}`);
 
 const SRC = [
   '<!-- frontmatter\ntitle: "Mijn deck"\n-->', '',
@@ -61,6 +66,8 @@ ok((merged.match(/☑/g) || []).length >= doneCount, 'merge behoudt ☑');
 ok(merged.startsWith('# Beeldprompts · '), 'merge begint nog steeds met kop');
 ok(mergeVisualPrompts(done.replace(/☑/g, '✅'), md).includes('✅'), 'merge behoudt ✅');
 ok(mergeVisualPrompts(null, md) === md, 'merge zonder bestaand bestand geeft het gegenereerde terug');
+
+ok(/\[Unsplash\]\(https:\/\/unsplash\.com\/s\/photos\/[^)\s]+\)/.test(md) && /\[Openverse\]\(https:\/\/openverse\.org\/search\/image\?q=[^)\s]+\)/.test(md), 'VISUAL_PROMPTS.md bevat zoeklinks met zoekterm');
 
 // VISUAL_PROMPTS.md is nooit een presentatie (ook niet als hij met frontmatter begint).
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'glr-vp-'));
