@@ -10,41 +10,76 @@ tags: ["Beroeps", "Agile", "Design Thinking", "Eisen", "User Stories", "Vertical
 
 <!-- .slide: class="slide-hero-scrim scrim-left" data-background-image="assets/01-hook-ontwerp-eisen.png" data-background-size="cover" -->
 
-<div class="bar" style="margin-top:150px"></div>
-
+<div class="bar"></div>
 <p class="kicker kicker--lime">Beroeps 2 · Les 1 van 3 · 60 min</p>
-
-<h1 class="title title--xl" style="color:#fff">Van ontwerp naar eisen</h1>
-
-<p class="lede" style="color:#EDEDED;font-size:30px"></p>
-
+<h1 class="title title--xl">Van ontwerp naar eisen</h1>
+<p class="lede">Van bevinding naar testbare eis, en van eis naar taartpunt.</p>
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">01</span></div>
 
-Note: Welkom bij les 1 van 3. Elke les is 60 minuten en eindigt met een opdracht voor de projectwerktijd die direct volgt; wat studenten leren passen ze meteen toe op hun eigen groepsproject. Laat studenten bij binnenkomst bij hun team zitten met laptop, repo en de Design Thinking-documenten (docs/) open. Les 1 gaat over stap 1 (Oogsten) en stap 2 (Knippen) van de bouwroute. Les 2 gaat over Ready maken, les 3 over Verdelen. Tijdlijn: 00:00–10:00 opening, haak, leerdoelen, route en casus · 10:00–22:00 blok A (van document naar eis) · 22:00–34:00 werkblok 1 (oogsten) · 34:00–50:00 blok B (knippen, check-in en uitwerking) · 50:00–58:00 werkblok 1B (knippen op eigen project) · 58:00–60:00 exit-check en brug naar de projectwerktijd. Alle slides zijn ingepland, ook de verticale: sla niets over. Tijd: 00:00–01:00.
+Note: Welkom bij les 1 van 3. Elke les is 60 minuten en eindigt met een opdracht voor de projectwerktijd die direct volgt; wat studenten leren passen ze meteen toe op hun eigen groepsproject. Laat studenten bij binnenkomst bij hun team zitten met laptop, repo en de Design Thinking-documenten (docs/) open. Les 1 gaat over stap 1 (Oogsten) en stap 2 (Knippen) van de bouwroute. Les 2 gaat over Ready maken, les 3 over Verdelen. Tijdlijn: 00:00–10:00 opening, haak, leerdoelen, casus en route · 10:00–22:00 blok A (van document naar eis) · 22:00–34:00 werkblok 1 (oogsten) · 34:00–50:00 blok B (knippen, check-in en uitwerking) · 50:00–58:00 werkblok 1B (knippen op eigen project) · 58:00–60:00 exit-check en brug naar de projectwerktijd. Alle hoofdslides zijn ingepland: sla niets over. De ene verticale slide (ERD, pijl omlaag bij de casus) is optioneel. Tijd: 00:00–01:00.
 
 ---
 
-<!-- .slide: class="dark" data-background-color="#111111" -->
+<!-- .slide: class="slide-invert" -->
 
-<div class="bar" style="margin-top:40px"></div>
-<p class="kicker kicker--lime">Herkenbaar? · Maandagochtend, 10:15</p>
-<h2 class="title title--sm" style="color:#fff;max-width:1050px">Eén issue “Maak de website” laat vier developers vastlopen</h2>
-<svg viewBox="0 0 1142 360" width="100%" style="max-height:360px;margin-top:6px" role="img" aria-label="Het issue 'Maak de website' en vier developers: één bouwt de database, één wacht op tabelnamen, twee bouwen allebei de header." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Eén vaag issue, vier developers, drie problemen</title>
-<rect x="391" y="0" width="360" height="62" rx="0" fill="#8FE507"/>
-<text x="571" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#111111">Issue: “Maak de website”</text>
-<g stroke="#6B7280" stroke-width="2" stroke-dasharray="6 6" fill="none"><path d="M571 62 L143 112"/><path d="M571 62 L428 112"/><path d="M571 62 L714 112"/><path d="M571 62 L999 112"/></g>
-<g fill="#FFFFFF"><circle cx="143" cy="140" r="28"/><circle cx="428" cy="140" r="28"/><circle cx="714" cy="140" r="28"/><circle cx="999" cy="140" r="28"/></g>
-<g font-size="26" font-weight="700" fill="#111111" text-anchor="middle"><text x="143" y="149">S</text><text x="428" y="149">N</text><text x="714" y="149">D</text><text x="999" y="149">L</text></g>
-<g fill="#1C1C1C" stroke="#6B7280" stroke-width="2"><rect x="13" y="184" width="260" height="84" rx="0"/><rect x="298" y="184" width="260" height="84" rx="0"/><rect x="584" y="184" width="260" height="84" rx="0"/><rect x="869" y="184" width="260" height="84" rx="0"/></g>
-<g font-size="23" fill="#FFFFFF" text-anchor="middle"><text x="143" y="219">Bouwt de</text><text x="143" y="248" font-weight="700">database</text><text x="428" y="219">Wacht op de</text><text x="428" y="248" font-weight="700">tabelnamen</text><text x="714" y="219">Bouwt de</text><text x="714" y="248" font-weight="700">header</text><text x="999" y="219">Bouwt óók de</text><text x="999" y="248" font-weight="700">header</text></g>
-<g class="fragment"><rect x="298" y="184" width="260" height="84" rx="0" fill="none" stroke="#FF8A7D" stroke-width="4"/><text x="428" y="305" text-anchor="middle" font-size="24" font-weight="700" fill="#FF8A7D">1 · Wachten</text></g>
-<g class="fragment"><path d="M584 280 L1129 280" stroke="#FF8A7D" stroke-width="4"/><text x="857" y="312" text-anchor="middle" font-size="24" font-weight="700" fill="#FF8A7D">2 · Dubbel werk = merge-conflict</text></g>
-<g class="fragment"><text x="571" y="351" text-anchor="middle" font-size="26" font-weight="700" fill="#8FE507">3 · Niemand weet wanneer de website “af” is</text></g>
+<p class="kicker">Herkenbaar? · Maandagochtend, 10:15</p>
+<h2 class="title title--sm" style="max-width:1050px">Eén issue “Maak de website” laat vier developers vastlopen</h2>
+<svg viewBox="0 0 1142 352" role="img" aria-labelledby="hk-t hk-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:24px">
+  <title id="hk-t">Eén vaag issue, vier developers, drie problemen</title>
+  <desc id="hk-d">Het issue Maak de website gaat naar vier developers. De eerste bouwt de database, de tweede wacht op de tabelnamen, de derde en de vierde bouwen allebei de header. Gevolgen: wachten, dubbel werk met een merge-conflict, en niemand weet wanneer de website af is.</desc>
+  <g fill="currentColor">
+    <rect x="391" y="0" width="360" height="56" style="fill:var(--mark)"/>
+    <text x="571" y="37" text-anchor="middle" font-size="28" font-weight="700" style="fill:var(--key)">Issue: “Maak de website”</text>
+    <g class="fragment draw-path" data-fragment-index="1" fill="none" stroke="currentColor" stroke-width="3">
+      <path pathLength="1" d="M571 56 L143 98"/>
+      <path pathLength="1" d="M571 56 L428 98"/>
+      <path pathLength="1" d="M571 56 L714 98"/>
+      <path pathLength="1" d="M571 56 L999 98"/>
+    </g>
+    <g fill-opacity="0.1" stroke="currentColor" stroke-width="2">
+      <circle cx="143" cy="124" r="26"/>
+      <circle cx="428" cy="124" r="26"/>
+      <circle cx="714" cy="124" r="26"/>
+      <circle cx="999" cy="124" r="26"/>
+    </g>
+    <g font-size="26" font-weight="700" text-anchor="middle">
+      <text x="143" y="133">S</text>
+      <text x="428" y="133">N</text>
+      <text x="714" y="133">D</text>
+      <text x="999" y="133">L</text>
+    </g>
+    <g fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2">
+      <rect x="13" y="160" width="260" height="80"/>
+      <rect x="298" y="160" width="260" height="80"/>
+      <rect x="584" y="160" width="260" height="80"/>
+      <rect x="869" y="160" width="260" height="80"/>
+    </g>
+    <g font-size="23" text-anchor="middle">
+      <text x="143" y="194">Bouwt de</text><text x="143" y="224" font-weight="700">database</text>
+      <text x="428" y="194">Wacht op de</text><text x="428" y="224" font-weight="700">tabelnamen</text>
+      <text x="714" y="194">Bouwt de</text><text x="714" y="224" font-weight="700">header</text>
+      <text x="999" y="194">Bouwt óók de</text><text x="999" y="224" font-weight="700">header</text>
+    </g>
+    <g class="fragment" data-fragment-index="2">
+      <rect x="298" y="160" width="260" height="80" fill="none" stroke="currentColor" stroke-width="5"/>
+      <rect x="298" y="254" width="260" height="40" style="fill:var(--mark)"/>
+      <text x="428" y="282" text-anchor="middle" font-size="24" font-weight="700" style="fill:var(--key)">1 · Wachten</text>
+    </g>
+    <g class="fragment" data-fragment-index="3">
+      <rect x="584" y="160" width="260" height="80" fill="none" stroke="currentColor" stroke-width="5"/>
+      <rect x="869" y="160" width="260" height="80" fill="none" stroke="currentColor" stroke-width="5"/>
+      <rect x="584" y="254" width="545" height="40" style="fill:var(--mark)"/>
+      <text x="856" y="282" text-anchor="middle" font-size="24" font-weight="700" style="fill:var(--key)">2 · Dubbel werk = merge-conflict</text>
+    </g>
+    <g class="fragment" data-fragment-index="4">
+      <rect x="191" y="308" width="760" height="44" style="fill:var(--mark)"/>
+      <text x="571" y="338" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--key)">3 · Niemand weet wanneer de website “af” is</text>
+    </g>
+  </g>
 </svg>
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">02</span></div>
 
-Note: Aandacht trekken met een herkenbaar probleem. Vraag: wie heeft dit zelf meegemaakt in het groepsproject? Laat 2 of 3 studenten reageren (ongeveer 1 minuut). Onthul daarna de drie gevolgen per klik: wachten, dubbel werk, niemand weet wanneer het af is. Sluit af met: hoe komt dat? Het ontwerp is er wél, maar het is niet vertaald naar werk dat je kunt verdelen. Dat repareren we in drie lessen; vandaag het eerste deel. Tijd: 01:00–04:00.
+Note: Aandacht trekken met een herkenbaar probleem. Vraag: wie heeft dit zelf meegemaakt in het groepsproject? Laat 2 of 3 studenten reageren (ongeveer 1 minuut). Vier klikken: (1) het ene vage issue gaat naar vier mensen tegelijk, (2) wachten, (3) dubbel werk = merge-conflict, (4) niemand weet wanneer het af is. Sluit af met: hoe komt dat? Het ontwerp is er wél, maar het is niet vertaald naar werk dat je kunt verdelen. Dat repareren we in drie lessen; vandaag het eerste deel. Tijd: 01:00–04:00.
 
 ---
 
@@ -65,79 +100,163 @@ Note: Doelen benoemen. Vandaag alleen A en B. C en D komen in de volgende twee l
 
 ---
 
-<p class="kicker">Waar zitten we · De route in vijf stappen</p>
+<!-- .slide: class="slide-split-bleed split-image-left split-40" -->
 
-## Vandaag oefen je stap 1 en 2 van de route
-
-<svg viewBox="0 0 1142 250" width="100%" style="max-height:250px;margin-top:20px" role="img" aria-label="Route in vijf stappen: oogsten, knippen, ready maken, verdelen en bouwen. Oogsten en knippen oefen je vandaag in les 1, ready maken is les 2, verdelen is les 3 en bouwen doe je in de projectwerktijd." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Route: oogsten, knippen, ready maken, verdelen, bouwen</title>
-<g><rect x="0" y="30" width="202" height="130" rx="0" fill="#8FE507"/><text x="18" y="82" font-size="30" font-weight="700" fill="#111111">1</text><text x="18" y="114" font-size="26" font-weight="700" fill="#111111">Oogsten</text><text x="18" y="143" font-size="19" fill="#243A06">Eisen uit je docs</text></g>
-<g><rect x="235" y="30" width="202" height="130" rx="0" fill="#8FE507"/><text x="253" y="82" font-size="30" font-weight="700" fill="#111111">2</text><text x="253" y="114" font-size="26" font-weight="700" fill="#111111">Knippen</text><text x="253" y="143" font-size="19" fill="#243A06">Kleine issues</text></g>
-<g><rect x="470" y="30" width="202" height="130" rx="0" fill="#F4F4F6"/><text x="488" y="82" font-size="30" font-weight="700" fill="#4B5563">3</text><text x="488" y="114" font-size="26" font-weight="700" fill="#111111">Ready maken</text><text x="488" y="143" font-size="19" fill="#4B5563">Klaar om te bouwen</text></g>
-<g><rect x="705" y="30" width="202" height="130" rx="0" fill="#F4F4F6"/><text x="723" y="82" font-size="30" font-weight="700" fill="#4B5563">4</text><text x="723" y="114" font-size="26" font-weight="700" fill="#111111">Verdelen</text><text x="723" y="143" font-size="19" fill="#4B5563">Iedereen eigen werk</text></g>
-<g><rect x="940" y="30" width="202" height="130" rx="0" fill="#FFFFFF" stroke="#6B7280" stroke-width="2" stroke-dasharray="8 6"/><text x="958" y="82" font-size="30" font-weight="700" fill="#4B5563">5</text><text x="958" y="114" font-size="26" font-weight="700" fill="#4B5563">Bouwen</text><text x="958" y="143" font-size="19" fill="#4B5563">Branch, code, PR</text></g>
-<g stroke="#111111" stroke-width="3" fill="none"><path d="M208 95 L229 95 L222 88 M229 95 L222 102"/><path d="M443 95 L464 95 L457 88 M464 95 L457 102"/><path d="M678 95 L699 95 L692 88 M699 95 L692 102"/><path d="M913 95 L934 95 L927 88 M934 95 L927 102"/></g>
-<path d="M0 195 L437 195" stroke="#416900" stroke-width="5"/><text x="0" y="232" font-size="24" font-weight="700" fill="#416900">Vandaag · Les 1</text>
-<path d="M470 195 L672 195" stroke="#6B7280" stroke-width="5"/><text x="470" y="232" font-size="22" font-weight="700" fill="#4B5563">Les 2</text>
-<path d="M705 195 L907 195" stroke="#6B7280" stroke-width="5"/><text x="705" y="232" font-size="22" font-weight="700" fill="#4B5563">Les 3</text>
-<path d="M940 195 L1142 195" stroke="#6B7280" stroke-width="5" stroke-dasharray="8 6"/><text x="940" y="232" font-size="22" font-weight="700" fill="#4B5563">Projectwerktijd</text>
-</svg>
-
-<p class="lede">Het gevaar zit tussen de stappen: een slechte overgang geeft vage issues, en dan staan developers te wachten.</p>
-
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">04</span></div>
-
-Note: Voorkennis activeren. Vraag: wat weten jullie nog van de bouwworkflow in 5 stappen? Laat een student de stappen noemen. De route kennen ze; we zoomen in op de overgangen. Vandaag: oogsten en knippen. Ready maken is les 2, verdelen is les 3. Bouwen op een feature-branch gebeurt daarna in de projectwerktijd. Tijd: 05:30–07:30.
-
----
-
+<div class="split-text">
 <p class="kicker">Ons voorbeeld · Buurtbieb</p>
-
-## Buurtbieb: buren lenen spullen van elkaar
-
-<div class="row" style="margin-top:6px;align-items:center">
-<div class="col" style="flex:1 1 46%">
-<div class="rows" style="margin-top:10px">
+<h2 class="title">Buurtbieb: buren lenen spullen van elkaar</h2>
+<div class="rows" style="margin-top:18px;gap:12px">
   <div class="listrow"><span class="n">1</span><div><h3>Account</h3><p>Registreren, inloggen, profiel.</p></div></div>
   <div class="listrow"><span class="n">2</span><div><h3>Spullen aanbieden en zoeken</h3><p>Een boormachine of ladder toevoegen en vinden.</p></div></div>
   <div class="listrow"><span class="n">3</span><div><h3>Reserveren en teruggeven</h3><p>Aanvragen, goedkeuren, terugmelden.</p></div></div>
 </div>
-<p class="small" style="margin-top:18px">PHP + MySQL · drie tabellen uit het ERD.</p>
+<p class="small" style="margin-top:14px">PHP + MySQL · tabellen <code>users</code>, <code>items</code>, <code>reservations</code></p>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">04</span></div>
 </div>
-<div class="col" style="flex:1 1 54%">
-<svg viewBox="0 0 520 380" width="100%" style="max-height:400px" role="img" aria-label="ERD van Buurtbieb: users, items en reservations. Een user heeft meerdere items, een item heeft meerdere reserveringen en een user doet meerdere reserveringen." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>ERD Buurtbieb</title>
-<path d="M220 70 L300 70" stroke="#111111" stroke-width="3" fill="none"/><text x="226" y="60" font-size="17" fill="#4B5563">1</text><text x="282" y="60" font-size="17" fill="#4B5563">n</text>
-<path d="M400 160 L400 215 L380 235" stroke="#111111" stroke-width="3" fill="none"/>
-<path d="M120 160 L120 270 L170 270" stroke="#111111" stroke-width="3" fill="none"/>
-<g><rect x="20" y="10" width="200" height="150" rx="0" fill="#F4F4F6"/><rect x="20" y="10" width="200" height="42" rx="0" fill="#8FE507"/><text x="36" y="39" font-size="22" font-weight="700" fill="#111111">users</text><g font-size="20" fill="#424936"><text x="36" y="84">id</text><text x="36" y="112">naam</text><text x="36" y="140">email</text></g></g>
-<g><rect x="300" y="10" width="200" height="150" rx="0" fill="#F4F4F6"/><rect x="300" y="10" width="200" height="42" rx="0" fill="#8FE507"/><text x="316" y="39" font-size="22" font-weight="700" fill="#111111">items</text><g font-size="20" fill="#424936"><text x="316" y="84">id</text><text x="316" y="112">user_id</text><text x="316" y="140">title · photo</text></g></g>
-<g><rect x="170" y="215" width="240" height="150" rx="0" fill="#F4F4F6"/><rect x="170" y="215" width="240" height="42" rx="0" fill="#8FE507"/><text x="186" y="244" font-size="22" font-weight="700" fill="#111111">reservations</text><g font-size="20" fill="#424936"><text x="186" y="289">item_id · user_id</text><text x="186" y="317">begin · eind</text><text x="186" y="345">status</text></g></g>
+<div class="split-media"><img src="assets/04-split-buurtbieb-ladder.png" alt="Een buurman geeft een ladder over een tuinhek aan zijn buurvrouw." width="512" height="720" style="--img-pos:50% 50%"></div>
+
+Note: Rode-draad-voorbeeld voor de theorie. Het is bewust niet jullie eigen project, zodat we vrij kunnen oefenen en jullie het daarna op het eigen project toepassen. Drie epics (grote onderdelen), drie tabellen. Het is een verzonnen casus. Wil je het ERD laten zien (alleen als de klas ernaar vraagt of de database nog vers is)? Ga dan met pijl omlaag naar de optionele verdiepingsslide. Tijd: 05:30–08:00.
+
+--
+
+<p class="kicker">Verdieping · ERD van Buurtbieb</p>
+
+## Drie tabellen, twee koppelingen met users
+
+<svg viewBox="0 0 1142 346" role="img" aria-labelledby="erd-t erd-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:18px">
+  <title id="erd-t">ERD van Buurtbieb</title>
+  <desc id="erd-d">Drie tabellen: users, items en reservations. Een user heeft meerdere items, een item heeft meerdere reserveringen en een user doet meerdere reserveringen.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M305 75 H 837"/>
+    <path d="M991 154 V 271 H 725"/>
+    <path d="M151 154 V 271 H 417"/>
+  </g>
+  <g fill="currentColor" font-size="22" font-weight="700">
+    <text x="313" y="64">1</text><text x="815" y="64">n</text>
+    <text x="1001" y="184">1</text><text x="735" y="260">n</text>
+    <text x="161" y="184">1</text><text x="391" y="260">n</text>
+  </g>
+  <g fill="currentColor">
+    <rect x="1" y="0" width="300" height="150" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <rect x="1" y="0" width="300" height="44" style="fill:var(--mark)"/>
+    <text x="20" y="31" style="font-family:var(--font-display);font-weight:800;fill:var(--key)" font-size="26">users</text>
+    <g font-size="22"><text x="20" y="82">id</text><text x="20" y="110">naam</text><text x="20" y="138">email</text></g>
+    <rect x="841" y="0" width="300" height="150" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <rect x="841" y="0" width="300" height="44" style="fill:var(--mark)"/>
+    <text x="860" y="31" style="font-family:var(--font-display);font-weight:800;fill:var(--key)" font-size="26">items</text>
+    <g font-size="22"><text x="860" y="82">id</text><text x="860" y="110">user_id</text><text x="860" y="138">title · photo</text></g>
+    <rect x="421" y="196" width="300" height="150" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <rect x="421" y="196" width="300" height="44" style="fill:var(--mark)"/>
+    <text x="440" y="227" style="font-family:var(--font-display);font-weight:800;fill:var(--key)" font-size="26">reservations</text>
+    <g font-size="22"><text x="440" y="278">item_id · user_id</text><text x="440" y="306">begin · eind</text><text x="440" y="334">status</text></g>
+  </g>
 </svg>
-</div>
-</div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">05</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">04</span></div>
 
-Note: Rode-draad-voorbeeld voor de theorie. Het is bewust niet jullie eigen project, zodat we vrij kunnen oefenen en jullie het daarna op het eigen project toepassen. Drie epics (grote onderdelen), drie tabellen. Het is een verzonnen casus. Tijd: 07:30–10:00.
+Note: Optionele verdieping, alleen tonen als iemand vraagt hoe de tabellen samenhangen. Eén user heeft meerdere items, één item meerdere reserveringen en één user doet meerdere reserveringen. Daarna met pijl rechts verder naar de route. Tijd: buiten de planning.
 
 ---
 
-<p class="kicker">Blok A · Van document naar eis</p>
+<!-- .slide: data-auto-animate -->
 
-## Elk ontwerpdocument levert een ander soort werk op
+<p class="kicker">Waar zitten we · De route in vijf stappen</p>
 
-<svg viewBox="0 0 1142 390" width="100%" style="max-height:390px;margin-top:14px" role="img" aria-label="Vier documenten uit je ontwerp en het soort issues dat ze opleveren: user stories, schermen, wat eerst moet en stijl en database." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Documenten en de issues die ze opleveren</title>
-<g class="fragment" data-fragment-index="0"><rect x="0" y="0" width="330" height="84" rx="0" fill="#111111"/><text x="22" y="50" font-size="24" font-weight="700" fill="#FFFFFF">01-empathize · 02-define</text><path d="M340 42 L388 42 M376 32 L388 42 L376 52" stroke="#416900" stroke-width="4" fill="none"/><rect x="400" y="0" width="742" height="84" rx="0" fill="#F4F4F6"/><text x="422" y="36" font-size="25" font-weight="700" fill="#111111">User stories</text><text x="422" y="66" font-size="20" fill="#424936">Buurtbieb: “Als buurtbewoner wil ik zien of een ladder vrij is”</text></g>
-<g class="fragment" data-fragment-index="1"><rect x="0" y="102" width="330" height="84" rx="0" fill="#111111"/><text x="22" y="152" font-size="24" font-weight="700" fill="#FFFFFF">03-ideate · 04-prototype</text><path d="M340 144 L388 144 M376 134 L388 144 L376 154" stroke="#416900" stroke-width="4" fill="none"/><rect x="400" y="102" width="742" height="84" rx="0" fill="#F4F4F6"/><text x="422" y="138" font-size="25" font-weight="700" fill="#111111">Schermen</text><text x="422" y="168" font-size="20" fill="#424936">Buurtbieb: overzicht, detailpagina en formulier zijn drie issues</text></g>
-<g class="fragment" data-fragment-index="2"><rect x="0" y="204" width="330" height="84" rx="0" fill="#111111"/><text x="22" y="254" font-size="24" font-weight="700" fill="#FFFFFF">05-test</text><path d="M340 246 L388 246 M376 236 L388 246 L376 256" stroke="#416900" stroke-width="4" fill="none"/><rect x="400" y="204" width="742" height="84" rx="0" fill="#8FE507"/><text x="422" y="240" font-size="25" font-weight="700" fill="#111111">Wat eerst moet</text><text x="422" y="270" font-size="20" fill="#243A06">Buurtbieb: testpersoon vond de ladder niet → zoekbalk bovenaan</text></g>
-<g class="fragment" data-fragment-index="3"><rect x="0" y="306" width="330" height="84" rx="0" fill="#111111"/><text x="22" y="356" font-size="24" font-weight="700" fill="#FFFFFF">Moodboard · ERD</text><path d="M340 348 L388 348 M376 338 L388 348 L376 358" stroke="#416900" stroke-width="4" fill="none"/><rect x="400" y="306" width="742" height="84" rx="0" fill="#8FE507"/><text x="422" y="342" font-size="25" font-weight="700" fill="#111111">Stijl en database</text><text x="422" y="372" font-size="20" fill="#243A06">Buurtbieb: kleuren als CSS-variabelen · tabel <tspan font-weight="700">reservations</tspan></text></g>
+## Vandaag oefen je stap 1 en 2 van de route <!-- .element: data-id="title" -->
+
+<div class="step-map">
+  <div class="step is-active" data-id="r1">1 · Oogsten</div>
+  <div class="step is-active" data-id="r2">2 · Knippen</div>
+  <div class="step" data-id="r3">3 · Ready maken</div>
+  <div class="step" data-id="r4">4 · Verdelen</div>
+  <div class="step" data-id="r5">5 · Bouwen</div>
+</div>
+<svg viewBox="0 0 1142 70" role="img" aria-labelledby="rt-t rt-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="rt-t">Welke les hoort bij welke stap</title>
+  <desc id="rt-d">Oogsten en knippen oefen je vandaag in les 1. Ready maken is les 2, verdelen is les 3 en bouwen doe je in de projectwerktijd.</desc>
+  <g fill="currentColor">
+    <rect x="0" y="0" width="447" height="10" style="fill:var(--mark)"/>
+    <text x="0" y="44" style="font-family:var(--font-display);font-weight:800" font-size="26">Vandaag · Les 1</text>
+    <rect x="463" y="0" width="216" height="10" fill-opacity="0.35"/>
+    <text x="463" y="44" font-size="24" font-weight="700">Les 2</text>
+    <rect x="695" y="0" width="216" height="10" fill-opacity="0.35"/>
+    <text x="695" y="44" font-size="24" font-weight="700">Les 3</text>
+    <path d="M926 5 H 1142" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="8 6"/>
+    <text x="926" y="44" font-size="24" font-weight="700">Projectwerktijd</text>
+  </g>
 </svg>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">06</span></div>
+<p class="lede">Het gevaar zit tussen de stappen: een slechte overgang geeft vage issues, en dan staan developers te wachten.</p>
 
-Note: Elk document levert een ander soort werk op. Handig om niets te vergeten: loop je docs langs en vraag per document: welke issues komen hieruit? Voorbeeld Buurtbieb: uit 01-empathize "buren willen weten of een ladder echt beschikbaar is" komt een story over beschikbaarheid. Uit het ERD komt een issue "Tabel reservations aanmaken". Onthul de vier rijen één voor één (4 klikken). Tijd: 10:00–12:30.
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">05</span></div>
+
+Note: Voorkennis activeren. Vraag: wat weten jullie nog van de bouwworkflow in 5 stappen? Laat een student de stappen noemen. De route kennen ze; we zoomen in op de overgangen. Vandaag: oogsten en knippen (groen). Ready maken is les 2, verdelen is les 3. Bouwen op een feature-branch gebeurt daarna in de projectwerktijd. Bij de volgende slide krimpt deze route naar een balk bovenin: zo zien ze steeds waar ze zijn. Tijd: 08:00–10:00.
+
+---
+
+<!-- .slide: data-auto-animate -->
+
+<div class="context-strip">
+  <div class="step is-active" data-id="r1">1 · Oogsten</div>
+  <div class="step" data-id="r2">2 · Knippen</div>
+  <div class="step" data-id="r3">3 · Ready maken</div>
+  <div class="step" data-id="r4">4 · Verdelen</div>
+  <div class="step" data-id="r5">5 · Bouwen</div>
+</div>
+
+## Elk ontwerpdocument levert een ander soort werk op <!-- .element: data-id="title" -->
+
+<svg viewBox="0 0 1142 346" role="img" aria-labelledby="dc-t dc-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="dc-t">Documenten en de issues die ze opleveren</title>
+  <desc id="dc-d">Vier documenten uit je ontwerp en het soort werk dat ze opleveren: 01-empathize en 02-define leveren user stories op, 03-ideate en 04-prototype schermen, 05-test wat eerst moet, en moodboard en ERD stijl en database.</desc>
+  <defs><marker id="dc-pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+  <g fill="currentColor">
+    <g fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2">
+      <rect x="1" y="0" width="370" height="76"/>
+      <rect x="1" y="90" width="370" height="76"/>
+      <rect x="1" y="180" width="370" height="76"/>
+      <rect x="1" y="270" width="370" height="76"/>
+    </g>
+    <g style="font-family:var(--font-mono);font-weight:600" font-size="22">
+      <text x="20" y="45">01-empathize · 02-define</text>
+      <text x="20" y="135">03-ideate · 04-prototype</text>
+      <text x="20" y="225">05-test</text>
+      <text x="20" y="315">Moodboard · ERD</text>
+    </g>
+    <path class="fragment draw-path" data-fragment-index="1" pathLength="1" d="M379 38 H 432" fill="none" stroke="currentColor" stroke-width="4" marker-end="url(#dc-pijl)"/>
+    <g class="fragment" data-fragment-index="1">
+      <rect x="440" y="0" width="702" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect x="440" y="0" width="10" height="76" style="fill:var(--mark)"/>
+      <text x="470" y="32" style="font-family:var(--font-display);font-weight:800" font-size="26">User stories</text>
+      <text x="470" y="62" font-size="22">“Als buurtbewoner wil ik zien of een ladder vrij is”</text>
+    </g>
+    <path class="fragment draw-path" data-fragment-index="2" pathLength="1" d="M379 128 H 432" fill="none" stroke="currentColor" stroke-width="4" marker-end="url(#dc-pijl)"/>
+    <g class="fragment" data-fragment-index="2">
+      <rect x="440" y="90" width="702" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect x="440" y="90" width="10" height="76" style="fill:var(--mark)"/>
+      <text x="470" y="122" style="font-family:var(--font-display);font-weight:800" font-size="26">Schermen</text>
+      <text x="470" y="152" font-size="22">Overzicht, detailpagina en formulier: drie issues</text>
+    </g>
+    <path class="fragment draw-path" data-fragment-index="3" pathLength="1" d="M379 218 H 432" fill="none" stroke="currentColor" stroke-width="4" marker-end="url(#dc-pijl)"/>
+    <g class="fragment" data-fragment-index="3">
+      <rect x="440" y="180" width="702" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect x="440" y="180" width="10" height="76" style="fill:var(--mark)"/>
+      <text x="470" y="212" style="font-family:var(--font-display);font-weight:800" font-size="26">Wat eerst moet</text>
+      <text x="470" y="242" font-size="22">Testpersoon vond de ladder niet → zoekbalk bovenaan</text>
+    </g>
+    <path class="fragment draw-path" data-fragment-index="4" pathLength="1" d="M379 308 H 432" fill="none" stroke="currentColor" stroke-width="4" marker-end="url(#dc-pijl)"/>
+    <g class="fragment" data-fragment-index="4">
+      <rect x="440" y="270" width="702" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect x="440" y="270" width="10" height="76" style="fill:var(--mark)"/>
+      <text x="470" y="302" style="font-family:var(--font-display);font-weight:800" font-size="26">Stijl en database</text>
+      <text x="470" y="332" font-size="22">Kleuren als CSS-variabelen · tabel reservations</text>
+    </g>
+  </g>
+</svg>
+
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">06</span></div>
+
+Note: De route is nu een balk bovenin geworden: we zitten in stap 1, oogsten. Elk document levert een ander soort werk op. Handig om niets te vergeten: loop je docs langs en vraag per document: welke issues komen hieruit? Voorbeeld Buurtbieb: uit 01-empathize "buren willen weten of een ladder echt beschikbaar is" komt een story over beschikbaarheid. Uit het ERD komt een issue "Tabel reservations aanmaken". Per klik tekent een pijl zich en verschijnt het soort werk (4 klikken). Tijd: 10:00–12:30.
 
 ---
 
@@ -145,21 +264,49 @@ Note: Elk document levert een ander soort werk op. Handig om niets te vergeten: 
 
 ## Elke bevinding wordt een eis die je kunt testen
 
-<svg viewBox="0 0 1142 270" width="100%" style="max-height:270px;margin-top:20px" role="img" aria-label="Een bevinding uit de test wordt een testbare eis en daarna een issue met bron." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Bevinding, eis, issue</title>
-<g font-size="18" font-weight="700" fill="#416900" letter-spacing="1.5"><text x="0" y="18">BEVINDING</text><text x="406" y="18">EIS</text><text x="812" y="18">ISSUE</text></g>
-<g><rect x="0" y="32" width="330" height="200" rx="0" fill="#F4F4F6"/><text x="22" y="76" font-size="24" font-weight="700" fill="#111111">Testpersoon 2 kon</text><text x="22" y="106" font-size="24" font-weight="700" fill="#111111">de ladder niet vinden.</text><text x="22" y="200" font-size="19" fill="#4B5563">Bron: 05-test.md</text></g>
-<g class="fragment"><path d="M340 132 L396 132 M382 120 L396 132 L382 144" stroke="#111111" stroke-width="4" fill="none"/><text x="368" y="104" text-anchor="middle" font-size="17" fill="#4B5563">testbaar</text><rect x="406" y="32" width="330" height="200" rx="0" fill="#8FE507"/><text x="428" y="76" font-size="24" font-weight="700" fill="#111111">Je kunt zoeken op naam.</text><text x="428" y="118" font-size="20" fill="#243A06">Test: typ “ladder” →</text><text x="428" y="146" font-size="20" fill="#243A06">de ladder staat in de lijst.</text></g>
-<g class="fragment"><path d="M746 132 L802 132 M788 120 L802 132 L788 144" stroke="#111111" stroke-width="4" fill="none"/><text x="774" y="104" text-anchor="middle" font-size="17" fill="#4B5563">één taak</text><rect x="812" y="32" width="330" height="200" rx="0" fill="#111111"/><text x="834" y="76" font-size="24" font-weight="700" fill="#8FE507">#6 Zoekbalk op de</text><text x="834" y="106" font-size="24" font-weight="700" fill="#8FE507">overzichtspagina</text><text x="834" y="200" font-size="19" fill="#E4E4E4">Bron: 05-test.md</text></g>
+<svg viewBox="0 0 1142 300" role="img" aria-labelledby="bv-t bv-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="bv-t">Bevinding, eis, issue</title>
+  <desc id="bv-d">Een bevinding uit de test, testpersoon 2 kon de ladder niet vinden, wordt een testbare eis, je kunt zoeken op naam, en daarna een issue, zoekbalk op de overzichtspagina. De bron 05-test.md blijft in elke stap staan.</desc>
+  <defs><marker id="bv-pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+  <g fill="currentColor">
+    <g style="font-family:var(--font-mono);font-weight:600" font-size="22">
+      <text x="1" y="24">BEVINDING</text>
+      <text x="417" y="24">EIS</text>
+      <text x="833" y="24">ISSUE</text>
+    </g>
+    <rect x="1" y="40" width="308" height="200" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <rect x="1" y="40" width="308" height="8"/>
+    <g font-size="24" font-weight="700"><text x="22" y="92">Testpersoon 2 kon</text><text x="22" y="122">de ladder niet</text><text x="22" y="152">vinden.</text></g>
+    <text x="22" y="222" style="font-family:var(--font-mono);font-weight:600" font-size="22">Bron: 05-test.md</text>
+    <path class="fragment draw-path" data-fragment-index="1" pathLength="1" d="M317 140 H 407" fill="none" stroke="currentColor" stroke-width="4" marker-end="url(#bv-pijl)"/>
+    <g class="fragment" data-fragment-index="1">
+      <text x="362" y="112" text-anchor="middle" font-size="22">testbaar</text>
+      <rect x="417" y="40" width="308" height="200" style="fill:var(--mark)"/>
+      <g font-size="24" font-weight="700" style="fill:var(--key)"><text x="438" y="92">Je kunt zoeken</text><text x="438" y="122">op naam.</text></g>
+      <g font-size="22" style="fill:var(--key)"><text x="438" y="172">Test: typ “ladder”.</text><text x="438" y="200">Dan staat de ladder</text><text x="438" y="228">in de lijst.</text></g>
+    </g>
+    <path class="fragment draw-path" data-fragment-index="2" pathLength="1" d="M733 140 H 823" fill="none" stroke="currentColor" stroke-width="4" marker-end="url(#bv-pijl)"/>
+    <g class="fragment" data-fragment-index="2">
+      <text x="778" y="112" text-anchor="middle" font-size="22">één taak</text>
+      <rect x="833" y="40" width="308" height="200" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect x="833" y="40" width="308" height="8"/>
+      <g font-size="24" font-weight="700"><text x="854" y="92">#6 Zoekbalk op de</text><text x="854" y="122">overzichtspagina</text></g>
+      <text x="854" y="222" style="font-family:var(--font-mono);font-weight:600" font-size="22">Bron: 05-test.md</text>
+    </g>
+    <path class="fragment draw-path" data-fragment-index="3" pathLength="1" d="M16 252 V 266 H 1126 V 252" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text class="fragment" data-fragment-index="3" x="571" y="294" text-anchor="middle" font-size="24" font-weight="700">De bron blijft in elke stap staan</text>
+  </g>
 </svg>
 
-<div class="defbox" style="margin-top:16px"><span class="k">Testbare eis</span><p>Iemand anders kan zien of het werkt — zonder jou iets te vragen.</p></div>
+<div class="defbox" style="margin-top:14px"><span class="k">Testbare eis</span><p>Iemand anders kan zien of het werkt — zonder jou iets te vragen.</p></div>
 
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">07</span></div>
 
-Note: Laat het voorbeeld van links naar rechts zien (2 klikken). Een bevinding is wat je hebt gezien of gehoord. Een eis zegt wat het systeem moet doen, met een test erbij. Een issue is de taak voor een developer. Let op: de bron blijft meelopen. Wijs op de defbox: dit is de definitie die ze zo meteen nodig hebben. Tijd: 12:30–14:30.
+Note: Laat het voorbeeld van links naar rechts zien (3 klikken). Een bevinding is wat je hebt gezien of gehoord. Klik 1: de bevinding wordt een eis; een eis zegt wat het systeem moet doen, met een test erbij. Klik 2: de eis wordt een issue, de taak voor een developer. Klik 3: de beugel onderaan laat zien dat de bron blijft meelopen. Wijs op de defbox: dit is de definitie die ze zo meteen nodig hebben. Tijd: 12:30–14:30.
 
 ---
+
+<!-- .slide: class="slide-invert" -->
 
 <p class="kicker">Check-in · 2,5 minuten · Klik om te controleren</p>
 
@@ -184,11 +331,13 @@ Note: Laat het voorbeeld van links naar rechts zien (2 klikken). Een bevinding i
   </div>
 </div>
 
-<p class="body fragment" data-fragment-index="3" style="margin-top:24px"><strong>Vuistregel:</strong> een getal, tekst of duidelijke handeling maakt een eis testbaar — “snel” en “mooi” niet.</p>
+<p class="body fragment" data-fragment-index="3" style="margin-top:22px"><strong>Vuistregel:</strong> een getal of duidelijke handeling maakt een eis testbaar.</p>
+
+<p class="lede fragment strike-replace" data-fragment-index="4" style="margin-top:14px"><span class="was">“De website ziet er mooi uit.”</span><span class="now">“De hoofdtekst is minstens 24 px en zwart op wit.”</span></p>
 
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">08</span></div>
 
-Note: Denk-deel: 30 seconden alleen, 30 seconden met de buurman, dan klassikaal. Klik 1: eis 2 krijgt een groen kader en het label "goed". Klik 2: eis 4. Klik 3: bij eis 1 en 3 verschijnt de reden "niet meetbaar", zodat de betekenis nooit alleen aan kleur hangt. Klik 4: de vuistregel. De titel is bewust een vraag, zodat het antwoord niet vooraf verklapt wordt. "Snel" en "mooi" kun je niet meten; dus is niemand het eens over wanneer het af is. Tijd: 14:30–17:00.
+Note: Denk-deel: 30 seconden alleen, 30 seconden met de buurman, dan klassikaal. Klik 1: eis 2 krijgt een groen kader en het label "goed". Klik 2: eis 4. Klik 3: bij eis 1 en 3 verschijnt de reden "niet meetbaar", zodat de betekenis nooit alleen aan kleur hangt. Klik 4: de vuistregel. Klik 5: eis 3 wordt doorgestreept en hersteld tot een eis met een meetbare grens: zo zien ze hoe je een vage eis repareert. De titel is bewust een vraag, zodat het antwoord niet vooraf verklapt wordt. "Snel" en "mooi" kun je niet meten; dus is niemand het eens over wanneer het af is. Tijd: 14:30–17:00.
 
 ---
 
@@ -205,26 +354,34 @@ Note: Denk-deel: 30 seconden alleen, 30 seconden met de buurman, dan klassikaal.
 </div>
 <p class="body" style="margin-top:22px">Met een bron kun je <strong>uitleggen waarom</strong> je iets bouwt. En je weet wat je mag schrappen als de tijd opraakt.</p>
 </div>
-<div class="col fragment" style="flex:1 1 66%">
-<svg viewBox="0 0 640 330" width="100%" style="max-height:340px" role="img" aria-label="Een issue op GitHub met titel, user story en een gemarkeerde regel Bron die verwijst naar 05-test.md." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Issue met bron</title>
-<rect x="2" y="2" width="636" height="326" rx="10" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="2"/>
-<text x="26" y="48" font-size="27" font-weight="700" fill="#111111">Zoekbalk op de overzichtspagina</text><text x="600" y="48" text-anchor="end" font-size="27" fill="#4B5563">#6</text>
-<rect x="26" y="66" width="74" height="30" rx="15" fill="#1A7F37"/><text x="63" y="87" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">Open</text>
-<path d="M2 116 L638 116" stroke="#D0D7DE" stroke-width="2"/>
-<text x="26" y="156" font-size="21" fill="#424936"><tspan font-weight="700">Als</tspan> buurtbewoner <tspan font-weight="700">wil ik</tspan> zoeken op naam,</text>
-<text x="26" y="186" font-size="21" fill="#424936"><tspan font-weight="700">zodat</tspan> ik snel een ladder vind.</text>
-<rect x="14" y="208" width="612" height="74" rx="0" fill="#8FE507"/>
-<text x="28" y="238" font-size="21" font-weight="700" fill="#111111">Bron: 05-test.md</text>
-<text x="28" y="266" font-size="20" fill="#243A06">Testpersoon 2 kon de ladder niet vinden.</text>
-<text x="26" y="312" font-size="17" fill="#4B5563">Criteria en afhankelijkheden voeg je toe in les 2.</text>
+<div class="col" style="flex:1 1 66%">
+<div class="evidence-stage fragment" data-fragment-index="1">
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="bn-t bn-d" style="width:100%;height:auto;display:block">
+  <title id="bn-t">Issue met bron</title>
+  <desc id="bn-d">Een issue op GitHub met titel Zoekbalk op de overzichtspagina, een user story en een gemarkeerde regel Bron die verwijst naar 05-test.md.</desc>
+  <g fill="currentColor">
+    <rect x="2" y="2" width="636" height="296" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="26" y="46" font-size="27" font-weight="700">Zoekbalk op de overzichtspagina</text>
+    <text x="612" y="46" text-anchor="end" font-size="27" fill-opacity="0.6">#6</text>
+    <rect x="26" y="64" width="74" height="32" rx="16"/>
+    <text x="63" y="86" text-anchor="middle" font-size="19" font-weight="700" style="fill:var(--sheet)">Open</text>
+    <path d="M2 112 H 638" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="26" y="146" font-size="22"><tspan font-weight="700">Als</tspan> buurtbewoner <tspan font-weight="700">wil ik</tspan> zoeken op naam,</text>
+    <text x="26" y="176" font-size="22"><tspan font-weight="700">zodat</tspan> ik snel een ladder vind.</text>
+    <rect x="14" y="196" width="612" height="86" style="fill:var(--mark)"/>
+    <text x="30" y="228" font-size="22" font-weight="700" style="fill:var(--key)">Bron: 05-test.md</text>
+    <text x="30" y="260" font-size="22" style="fill:var(--key)">Testpersoon 2 kon de ladder niet vinden.</text>
+  </g>
 </svg>
+<span class="callout-tag fragment callout-pop" data-fragment-index="2" style="--x:45%;--y:68%;font-size:19px">Dit is de reden</span>
+<span class="callout-tag fragment callout-pop" data-fragment-index="3" style="--x:18%;--y:21.5%;font-size:19px">Onderbouwd: blijft</span>
+</div>
 </div>
 </div>
 
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">09</span></div>
 
-Note: Bronvermelding kost tien seconden per issue en levert veel op. Bij de beoordeling laat je zien dat je bouwt wat uit het onderzoek volgt. Als de scope krimpt, zie je direct welke issues door onderzoek onderbouwd zijn en welke "leuk-om-te-hebben". Het formaat: een regel "Bron:" bovenaan de beschrijving. Acceptatiecriteria en afhankelijkheden komen in les 2 aan bod; vandaag gaat het alleen om de bron. Eén klik onthult het issue. Tijd: 17:00–19:30.
+Note: Bronvermelding kost tien seconden per issue en levert veel op. Bij de beoordeling laat je zien dat je bouwt wat uit het onderzoek volgt. Als de scope krimpt, zie je direct welke issues door onderzoek onderbouwd zijn en welke "leuk-om-te-hebben". Het formaat: een regel "Bron:" bovenaan de beschrijving. Acceptatiecriteria en afhankelijkheden komen in les 2 aan bod; vandaag gaat het alleen om de bron. Klik 1: het issue verschijnt. Klik 2: label bij de bron. Klik 3: label bij de status: dit issue is onderbouwd en blijft, ook als de tijd opraakt. Tijd: 17:00–19:30.
 
 ---
 
@@ -232,35 +389,34 @@ Note: Bronvermelding kost tien seconden per issue en levert veel op. Bij de beoo
 
 ## Je oogsttabel koppelt elke eis aan een bron en een epic
 
-<table style="width:100%;margin-top:26px">
-<thead><tr><th>Bron</th><th>Eis (testbaar)</th><th>Epic</th></tr></thead>
-<tbody>
-<tr><td><code>01-empathize</code></td><td>Een buurtbewoner ziet of een ladder nu vrij is.</td><td>Spullen</td></tr>
-<tr><td><code>02-define</code></td><td>Je kunt je registreren met e-mail en wachtwoord.</td><td>Account</td></tr>
-<tr><td><code>05-test</code></td><td>Zoeken op “ladder” laat binnen 1 seconde de ladder zien.</td><td>Spullen</td></tr>
-<tr><td><code>ERD</code></td><td>Tabel <code>reservations</code> bewaart begin- en einddatum.</td><td>Reserveren</td></tr>
-</tbody>
-</table>
+```markdown [1-2|3|4|5|6]
+| Bron         | Eis (testbaar)                                  | Epic       |
+|--------------|-------------------------------------------------|------------|
+| 01-empathize | Buurtbewoner ziet of een ladder vrij is         | Spullen    |
+| 02-define    | Registreren kan met e-mail en wachtwoord        | Account    |
+| 05-test      | Zoeken op “ladder” toont de ladder binnen 1 s   | Spullen    |
+| ERD          | Tabel reservations bewaart begin- en einddatum  | Reserveren |
+```
+<!-- .element: class="code-lg" -->
 
-<p class="lede" style="margin-top:26px">Epic = een groot onderdeel van je project. Daar komen straks meerdere issues onder.</p>
+<p class="lede" style="margin-top:22px">Epic = een groot onderdeel van je project. Daar komen straks meerdere issues onder.</p>
 
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">10</span></div>
 
-Note: Dit is het eindproduct van werkblok 1. Laat zien dat elke regel drie dingen heeft: waar het vandaan komt, wat er moet gebeuren (testbaar), en bij welk groot onderdeel het hoort. Zeg erbij dat studenten zo meteen dit bestand zelf aanmaken: docs/06-eisen.md in hun repo. Na deze slide gaan teams zelf aan de slag. Tijd: 19:30–22:00.
+Note: Dit is het eindproduct van werkblok 1, en tegelijk het bestand dat studenten zo meteen zelf aanmaken: docs/06-eisen.md in hun repo, precies in deze Markdown-vorm. Loop met de pijltjes of klikken door de regels: eerst de kop, dan per rij. Laat zien dat elke regel drie dingen heeft: waar het vandaan komt, wat er moet gebeuren (testbaar), en bij welk groot onderdeel het hoort. Na deze slide gaan teams zelf aan de slag. Tijd: 19:30–22:00.
 
 ---
 
-<!-- .slide: class="dark" data-background-color="#111111" -->
+<!-- .slide: class="slide-invert" -->
 
-<div class="bar" style="margin-top:50px"></div>
-<p class="kicker kicker--lime">Werkblok 1 · Oogsten · 12 minuten</p>
-<h2 class="title title--sm" style="color:#fff">Werkblok 1: oogst zes testbare eisen uit drie documenten</h2>
+<p class="kicker">Werkblok 1 · Oogsten · 12 minuten</p>
+<h2 class="title title--sm">Werkblok 1: oogst zes testbare eisen uit drie documenten</h2>
 <div class="row" style="align-items:center;margin-top:10px">
 <div class="col" style="flex:1 1 58%">
 <ul class="check">
-  <li style="color:#EDEDED">Maak <code>docs/06-eisen.md</code> aan met de kolommen <strong style="color:#fff">Bron · Eis · Epic</strong>.</li>
-  <li style="color:#EDEDED">Loop minstens <strong style="color:#fff">drie documenten</strong> langs: <strong style="color:#fff">01 t/m 05</strong>, moodboard of ERD.</li>
-  <li style="color:#EDEDED">Schrijf minstens <strong style="color:#fff">zes testbare eisen</strong> op, elk met bron en epic.</li>
+  <li>Maak <code>docs/06-eisen.md</code> aan met de kolommen <strong>Bron · Eis · Epic</strong>.</li>
+  <li>Loop minstens <strong>drie documenten</strong> langs: <strong>01 t/m 05</strong>, moodboard of ERD.</li>
+  <li>Schrijf minstens <strong>zes testbare eisen</strong> op, elk met bron en epic.</li>
 </ul>
 </div>
 <div class="col" style="flex:1 1 42%;align-items:center">
@@ -282,35 +438,212 @@ Note: Dit is het eindproduct van werkblok 1. Laat zien dat elke regel drie dinge
 
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">11</span></div>
 
-Note: Start de timer en de werkfase. Het doel is bewust beperkt: zes eisen uit minstens drie documenten, niet alle zeven documenten. De rest maken teams af in de projectwerktijd. Loop rond en stel steeds dezelfde twee vragen: waar komt deze eis vandaan? En: hoe test je dit? Let op eisen als "mooi" of "snel". Rond 28:00 (na ongeveer zes minuten) kort checken of elk team het bestand heeft aangemaakt. Tijd: 22:00–34:00.
+Note: Start de timer en de werkfase. Het doel is bewust beperkt: zes eisen uit minstens drie documenten, niet alle zeven documenten. De rest maken teams af in de projectwerktijd. Het formaat van het bestand stond op de vorige slide; teams kunnen dat terugbladeren (pijl links). Loop rond en stel steeds dezelfde twee vragen: waar komt deze eis vandaan? En: hoe test je dit? Let op eisen als "mooi" of "snel". Rond 28:00 (na ongeveer zes minuten) kort checken of elk team het bestand heeft aangemaakt. Tijd: 22:00–34:00.
 
 ---
 
-<p class="kicker">Blok B · Opknippen</p>
+<!-- .slide: data-auto-animate -->
 
-## Knip in taartpunten, niet in lagen
+<div class="context-strip">
+  <div class="step" data-id="r1">1 · Oogsten</div>
+  <div class="step is-active" data-id="r2">2 · Knippen</div>
+  <div class="step" data-id="r3">3 · Ready maken</div>
+  <div class="step" data-id="r4">4 · Verdelen</div>
+  <div class="step" data-id="r5">5 · Bouwen</div>
+</div>
 
-<svg viewBox="0 0 1142 370" width="100%" style="max-height:370px;margin-top:10px" role="img" aria-label="Links een taart in lagen: eerst de database, dan PHP, dan schermen; pas aan het einde werkt er iets. Rechts een taart in punten: elke punt heeft een scherm, PHP en een tabel en werkt direct." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Lagen versus taartpunten</title>
-<text x="60" y="28" font-size="25" font-weight="700" fill="#111111">Per laag</text>
-<g><rect x="60" y="48" width="440" height="70" rx="0" fill="#8FE507"/><text x="82" y="92" font-size="23" font-weight="700" fill="#111111">3 · Alle schermen</text><rect x="60" y="124" width="440" height="70" rx="0" fill="#76B800"/><text x="82" y="168" font-size="23" font-weight="700" fill="#111111">2 · Alle PHP-logica</text><rect x="60" y="200" width="440" height="70" rx="0" fill="#416900"/><text x="82" y="244" font-size="23" font-weight="700" fill="#FFFFFF">1 · De hele database</text></g>
-<text x="60" y="318" font-size="22" fill="#B42318" font-weight="700">Niets werkt tot het einde.</text>
-<text x="60" y="348" font-size="20" fill="#4B5563">Iedereen wacht op de laag eronder.</text>
-<g class="fragment">
-<text x="640" y="28" font-size="25" font-weight="700" fill="#111111">Per taartpunt</text>
-<g><rect x="640" y="48" width="150" height="70" rx="0" fill="#8FE507"/><rect x="640" y="124" width="150" height="70" rx="0" fill="#76B800"/><rect x="640" y="200" width="150" height="70" rx="0" fill="#416900"/></g>
-<g><rect x="800" y="48" width="150" height="70" rx="0" fill="#8FE507"/><rect x="800" y="124" width="150" height="70" rx="0" fill="#76B800"/><rect x="800" y="200" width="150" height="70" rx="0" fill="#416900"/></g>
-<g><rect x="960" y="48" width="150" height="70" rx="0" fill="#8FE507"/><rect x="960" y="124" width="150" height="70" rx="0" fill="#76B800"/><rect x="960" y="200" width="150" height="70" rx="0" fill="#416900"/></g>
-<g font-size="19" fill="#111111" text-anchor="middle"><text x="715" y="90">scherm</text><text x="875" y="90">scherm</text><text x="1035" y="90">scherm</text><text x="715" y="166">PHP</text><text x="875" y="166">PHP</text><text x="1035" y="166">PHP</text></g>
-<g font-size="19" fill="#FFFFFF" text-anchor="middle"><text x="715" y="242">tabel</text><text x="875" y="242">tabel</text><text x="1035" y="242">tabel</text></g>
-<g font-size="20" font-weight="700" fill="#111111" text-anchor="middle"><text x="715" y="300">Toevoegen</text><text x="875" y="300">Bekijken</text><text x="1035" y="300">Reserveren</text></g>
-<text x="640" y="348" font-size="22" font-weight="700" fill="#416900">Na elke punt werkt er iets dat je kunt laten zien.</text>
-</g>
+## Per laag werkt er pas aan het eind iets <!-- .element: data-id="title" -->
+
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:14px">
+  <div style="display:flex;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s1" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · A</div>
+    <div data-id="b-s2" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · B</div>
+    <div data-id="b-s3" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · C</div>
+  </div>
+  <div style="display:flex;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-p1" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · A</div>
+    <div data-id="b-p2" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · B</div>
+    <div data-id="b-p3" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · C</div>
+  </div>
+  <div style="display:flex;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-t1" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · A</div>
+    <div data-id="b-t2" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · B</div>
+    <div data-id="b-t3" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · C</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 1142 80" role="img" aria-labelledby="la-t la-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="la-t">Bouwvolgorde per laag</title>
+  <desc id="la-d">Drie lagen met elk drie onderdelen A, B en C. Je bouwt eerst de tabel-laag, dan de PHP-laag, dan de scherm-laag. Pas bij de derde stap werkt er iets.</desc>
+  <g fill="currentColor">
+    <rect x="0" y="0" width="368" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <text x="18" y="32" font-size="24" font-weight="700">1 · Tabel-laag</text>
+    <text x="18" y="62" font-size="22">nog niets te zien</text>
+    <rect x="387" y="0" width="368" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <text x="405" y="32" font-size="24" font-weight="700">2 · PHP-laag</text>
+    <text x="405" y="62" font-size="22">nog niets te zien</text>
+    <rect x="774" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="792" y="32" font-size="24" font-weight="700" style="fill:var(--key)">3 · Scherm-laag</text>
+    <text x="792" y="62" font-size="22" style="fill:var(--key)">nu pas werkt iets</text>
+  </g>
 </svg>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">12</span></div>
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">12</span></div>
 
-Note: Het belangrijkste inzicht van de les. Teken eventueel op het bord een taart: horizontaal snijden geeft lagen (alleen bodem, alleen room), verticaal snijden geeft punten waar je alles van proeft. Een verticaal issue raakt scherm, PHP en database, maar alleen het stukje dat nodig is. Nuance: één verticaal issue bouwt één persoon, dus front-end en back-end hoeven niet over twee mensen verdeeld te worden. Dat komt terug in les 3. Eén klik toont de rechterkant. Tijd: 34:00–37:00.
+Note: Eerst de abstracte uitleg, zonder voorbeeld. Stap 2 van de route is knippen. Teken eventueel op het bord een taart: horizontaal snijden geeft lagen (alleen bodem, alleen room). De negen blokjes zijn drie onderdelen (A, B, C) in drie lagen: scherm, PHP en tabel. Per laag bouwen betekent: eerst alle tabellen, dan alle PHP, dan alle schermen. Pas in de laatste stap werkt er iets. Iedereen wacht op de laag eronder. Klik niet: de volgende slide laat dezelfde blokjes schuiven. Tijd: 34:00–34:45.
+---
+
+<!-- .slide: data-auto-animate -->
+
+<div class="context-strip">
+  <div class="step" data-id="r1">1 · Oogsten</div>
+  <div class="step is-active" data-id="r2">2 · Knippen</div>
+  <div class="step" data-id="r3">3 · Ready maken</div>
+  <div class="step" data-id="r4">4 · Verdelen</div>
+  <div class="step" data-id="r5">5 · Bouwen</div>
+</div>
+
+## Per taartpunt werkt er na elke punt iets <!-- .element: data-id="title" -->
+
+<div style="display:flex;gap:16px;margin-top:14px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s1" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · A</div>
+    <div data-id="b-p1" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · A</div>
+    <div data-id="b-t1" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · A</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s2" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · B</div>
+    <div data-id="b-p2" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · B</div>
+    <div data-id="b-t2" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · B</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s3" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · C</div>
+    <div data-id="b-p3" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · C</div>
+    <div data-id="b-t3" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · C</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 1142 80" role="img" aria-labelledby="pa-t pa-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="pa-t">Bouwvolgorde per taartpunt</title>
+  <desc id="pa-d">Onderdeel A, B en C zijn elk een taartpunt met scherm, PHP en tabel. Na elke punt werkt er iets dat je kunt laten zien.</desc>
+  <g fill="currentColor">
+    <rect x="0" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="18" y="32" font-size="24" font-weight="700" style="fill:var(--key)">1 · A</text>
+    <text x="18" y="62" font-size="22" style="fill:var(--key)">✓ werkt, te laten zien</text>
+    <rect x="387" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="405" y="32" font-size="24" font-weight="700" style="fill:var(--key)">2 · B</text>
+    <text x="405" y="62" font-size="22" style="fill:var(--key)">✓ werkt, te laten zien</text>
+    <rect x="774" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="792" y="32" font-size="24" font-weight="700" style="fill:var(--key)">3 · C</text>
+    <text x="792" y="62" font-size="22" style="fill:var(--key)">✓ werkt, te laten zien</text>
+  </g>
+</svg>
+
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">13</span></div>
+
+Note: Dezelfde negen blokjes schuiven naar een andere groepering: verticaal snijden geeft punten waar je alles van proeft. Een taartpunt raakt scherm, PHP en tabel, maar alleen het stukje dat nodig is. Na elke punt werkt er iets dat je kunt laten zien, ook als de tijd op is. Terug en weer vooruit (pijl links, pijl rechts) toont de verschuiving opnieuw. Straks doen we dit nog eens met Buurtbieb erin. Tijd: 34:45–35:30.
+---
+
+<!-- .slide: data-auto-animate data-auto-animate-restart -->
+
+<div class="context-strip">
+  <div class="step" data-id="r1">1 · Oogsten</div>
+  <div class="step is-active" data-id="r2">2 · Knippen</div>
+  <div class="step" data-id="r3">3 · Ready maken</div>
+  <div class="step" data-id="r4">4 · Verdelen</div>
+  <div class="step" data-id="r5">5 · Bouwen</div>
+</div>
+
+## Buurtbieb per laag: pas laat werkt er iets <!-- .element: data-id="title" -->
+
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:14px">
+  <div style="display:flex;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s1" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · Toevoegen</div>
+    <div data-id="b-s2" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · Bekijken</div>
+    <div data-id="b-s3" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · Reserveren</div>
+  </div>
+  <div style="display:flex;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-p1" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · Toevoegen</div>
+    <div data-id="b-p2" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · Bekijken</div>
+    <div data-id="b-p3" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · Reserveren</div>
+  </div>
+  <div style="display:flex;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-t1" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · Toevoegen</div>
+    <div data-id="b-t2" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · Bekijken</div>
+    <div data-id="b-t3" style="flex:1;padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · Reserveren</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 1142 80" role="img" aria-labelledby="ln-t ln-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="ln-t">Bouwvolgorde per laag</title>
+  <desc id="ln-d">Bij Buurtbieb eerst alle tabellen, dan alle PHP, dan alle schermen. Pas bij de derde stap werkt er iets dat je kunt laten zien.</desc>
+  <g fill="currentColor">
+    <rect x="0" y="0" width="368" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <text x="18" y="32" font-size="24" font-weight="700">1 · Alle tabellen</text>
+    <text x="18" y="62" font-size="22">nog niets te zien</text>
+    <rect x="387" y="0" width="368" height="76" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+    <text x="405" y="32" font-size="24" font-weight="700">2 · Alle PHP-logica</text>
+    <text x="405" y="62" font-size="22">nog niets te zien</text>
+    <rect x="774" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="792" y="32" font-size="24" font-weight="700" style="fill:var(--key)">3 · Alle schermen</text>
+    <text x="792" y="62" font-size="22" style="fill:var(--key)">nu pas werkt iets</text>
+  </g>
+</svg>
+
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">14</span></div>
+
+Note: Nu dezelfde uitleg met Buurtbieb erin. De negen blokjes zijn drie functies (toevoegen, bekijken, reserveren) in drie lagen. Per laag bouwen betekent: eerst alle tabellen (users, items, reservations), dan alle PHP, dan alle schermen. Pas in de laatste stap kun je iets laten zien. Vraag: wat heb je na de PHP-laag als de tijd op is? Klik niet: de volgende slide laat dezelfde blokjes schuiven. Tijd: 35:30–36:15.
+---
+
+<!-- .slide: data-auto-animate -->
+
+<div class="context-strip">
+  <div class="step" data-id="r1">1 · Oogsten</div>
+  <div class="step is-active" data-id="r2">2 · Knippen</div>
+  <div class="step" data-id="r3">3 · Ready maken</div>
+  <div class="step" data-id="r4">4 · Verdelen</div>
+  <div class="step" data-id="r5">5 · Bouwen</div>
+</div>
+
+## Buurtbieb per taartpunt: elke punt werkt <!-- .element: data-id="title" -->
+
+<div style="display:flex;gap:16px;margin-top:14px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s1" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · Toevoegen</div>
+    <div data-id="b-p1" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · Toevoegen</div>
+    <div data-id="b-t1" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · Toevoegen</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s2" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · Bekijken</div>
+    <div data-id="b-p2" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · Bekijken</div>
+    <div data-id="b-t2" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · Bekijken</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px;border:4px solid var(--mark)">
+    <div data-id="b-s3" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--sheet);color:var(--key);border:2px solid var(--key)">scherm · Reserveren</div>
+    <div data-id="b-p3" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--stock);color:var(--key);border:2px solid var(--key)">PHP · Reserveren</div>
+    <div data-id="b-t3" style="padding:12px 16px;font-family:var(--font-mono);font-weight:600;font-size:22px;line-height:1.1;background:var(--film);color:#fff;border:2px solid var(--key)">tabel · Reserveren</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 1142 80" role="img" aria-labelledby="pt-t pt-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:14px">
+  <title id="pt-t">Bouwvolgorde per taartpunt</title>
+  <desc id="pt-d">Toevoegen, bekijken en reserveren zijn elk een taartpunt met scherm, PHP en tabel. Na elke punt werkt er iets dat je kunt laten zien.</desc>
+  <g fill="currentColor">
+    <rect x="0" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="18" y="32" font-size="24" font-weight="700" style="fill:var(--key)">1 · Toevoegen</text>
+    <text x="18" y="62" font-size="22" style="fill:var(--key)">✓ werkt, te laten zien</text>
+    <rect x="387" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="405" y="32" font-size="24" font-weight="700" style="fill:var(--key)">2 · Bekijken</text>
+    <text x="405" y="62" font-size="22" style="fill:var(--key)">✓ werkt, te laten zien</text>
+    <rect x="774" y="0" width="368" height="76" style="fill:var(--mark)"/>
+    <text x="792" y="32" font-size="24" font-weight="700" style="fill:var(--key)">3 · Reserveren</text>
+    <text x="792" y="62" font-size="22" style="fill:var(--key)">✓ werkt, te laten zien</text>
+  </g>
+</svg>
+
+<div class="footer" data-id="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">15</span></div>
+
+Note: Zelfde blokjes, nu per taartpunt: toevoegen, bekijken en reserveren zijn elk een stukje scherm + PHP + tabel. Na elke punt werkt er iets dat je kunt laten zien, ook als de tijd op is. Nuance: één verticaal issue bouwt één persoon, dus front-end en back-end hoeven niet over twee mensen verdeeld te worden. Dat komt terug in les 3. Terug en weer vooruit (pijl links, pijl rechts) toont de verschuiving opnieuw. Tijd: 36:15–37:00.
 
 ---
 
@@ -318,16 +651,40 @@ Note: Het belangrijkste inzicht van de les. Teken eventueel op het bord een taar
 
 ## Een te grote eis knip je op vier manieren
 
-<div class="rows">
-  <div class="listrow fragment"><span class="n">1</span><div><h3>Per scherm</h3><p>Lijst, detailpagina en formulier zijn drie issues. <em>Buurtbieb: spullen-lijst, spullen-detail, spullen-formulier.</em></p></div></div>
-  <div class="listrow fragment"><span class="n">2</span><div><h3>Per actie</h3><p>Toevoegen, bekijken, wijzigen en verwijderen zijn aparte issues. <em>Buurtbieb: een spul toevoegen is iets anders dan verwijderen.</em></p></div></div>
-  <div class="listrow fragment"><span class="n">3</span><div><h3>Eerst als alles goed gaat</h3><p>Fouten en uitzonderingen komen later. <em>Buurtbieb: reserveren als de datum vrij is. “Datum bezet” is een eigen issue.</em></p></div></div>
-  <div class="listrow fragment"><span class="n">4</span><div><h3>Per variant</h3><p>Elke manier van doen is een issue. <em>Buurtbieb: zoeken op naam en zoeken op categorie.</em></p></div></div>
-</div>
+<svg viewBox="0 0 1142 334" role="img" aria-labelledby="vm-t vm-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:22px">
+  <title id="vm-t">Vier manieren om een eis te knippen</title>
+  <desc id="vm-d">Per scherm: lijst, detail, formulier. Per actie: toevoegen is iets anders dan verwijderen. Eerst als alles goed gaat: datum bezet komt later. Per variant: zoeken op naam of categorie.</desc>
+  <g class="spotlight-stage" fill="currentColor">
+    <g class="fragment spotlight" data-fragment-index="1" style="outline:none">
+      <rect x="0" y="0" width="565" height="158" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect class="spotlight-ring" x="3" y="3" width="559" height="152"/>
+      <text x="28" y="68" style="font-family:var(--font-display);font-weight:800" font-size="32">1 · Per scherm</text>
+      <text x="28" y="116" font-size="24">Lijst, detail, formulier</text>
+    </g>
+    <g class="fragment spotlight" data-fragment-index="2" style="outline:none">
+      <rect x="577" y="0" width="565" height="158" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect class="spotlight-ring" x="580" y="3" width="559" height="152"/>
+      <text x="605" y="68" style="font-family:var(--font-display);font-weight:800" font-size="32">2 · Per actie</text>
+      <text x="605" y="116" font-size="24">Toevoegen is niet verwijderen</text>
+    </g>
+    <g class="fragment spotlight" data-fragment-index="3" style="outline:none">
+      <rect x="0" y="176" width="565" height="158" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect class="spotlight-ring" x="3" y="179" width="559" height="152"/>
+      <text x="28" y="244" style="font-family:var(--font-display);font-weight:800" font-size="32">3 · Eerst als alles goed gaat</text>
+      <text x="28" y="292" font-size="24">“Datum bezet” komt later</text>
+    </g>
+    <g class="fragment spotlight" data-fragment-index="4" style="outline:none">
+      <rect x="577" y="176" width="565" height="158" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <rect class="spotlight-ring" x="580" y="179" width="559" height="152"/>
+      <text x="605" y="244" style="font-family:var(--font-display);font-weight:800" font-size="32">4 · Per variant</text>
+      <text x="605" y="292" font-size="24">Zoeken op naam of categorie</text>
+    </g>
+  </g>
+</svg>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">13</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">16</span></div>
 
-Note: Vier gereedschappen. Je hoeft ze niet allemaal te gebruiken. Onthul ze één voor één (4 klikken) en geef bij elke regel het Buurtbieb-voorbeeld dat op de slide staat. Laat studenten nu al nadenken welke regel bij hun eigen project past; dat hebben ze zo nodig in werkblok 1B. Tijd: 37:00–40:00.
+Note: Vier gereedschappen. Je hoeft ze niet allemaal te gebruiken. Per klik licht één kwadrant op en dimmen de andere (4 klikken). Geef bij elke manier het Buurtbieb-voorbeeld. 1 Per scherm: lijst, detailpagina en formulier zijn drie issues (spullen-lijst, spullen-detail, spullen-formulier). 2 Per actie: toevoegen, bekijken, wijzigen en verwijderen zijn aparte issues; een spul toevoegen is iets anders dan verwijderen. 3 Eerst als alles goed gaat: fouten en uitzonderingen komen later; reserveren als de datum vrij is, en "datum bezet" is een eigen issue. 4 Per variant: elke manier van doen is een issue; zoeken op naam en zoeken op categorie. Laat studenten nu al nadenken welke manier bij hun eigen project past; dat hebben ze zo nodig in werkblok 1B. Tijd: 37:00–40:00.
 
 ---
 
@@ -338,37 +695,31 @@ Note: Vier gereedschappen. Je hoeft ze niet allemaal te gebruiken. Onthul ze é�
 <div class="cards">
   <div class="glr-card">
     <span class="k">Onafhankelijk</span>
-    <h3>Staat op zichzelf</h3>
-    <p style="font-size:21px">Je kunt beginnen zonder dat een ander eerst klaar is.</p>
-    <p style="font-size:21px;margin-top:14px;color:#B42318"><strong>✗</strong> “Reserveren” terwijl de detailpagina nog niet bestaat.</p>
-    <p style="font-size:21px;margin-top:8px;color:#416900"><strong>✓</strong> “Spullen-overzicht” met dummy-data.</p>
+    <h3>Je wacht op niemand</h3>
+    <p class="fragment strike-replace" data-fragment-index="1" style="font-size:21px;margin-top:10px"><span class="was">✗ “Reserveren” zonder detailpagina.</span><span class="now">✓ “Spullen-overzicht” met dummy-data.</span></p>
   </div>
   <div class="glr-card">
     <span class="k">Klein</span>
     <h3>Maximaal één dag</h3>
-    <p style="font-size:21px">Past het niet in een dag? Knip nog een keer.</p>
-    <p style="font-size:21px;margin-top:14px;color:#B42318"><strong>✗</strong> “Het hele accountsysteem.”</p>
-    <p style="font-size:21px;margin-top:8px;color:#416900"><strong>✓</strong> “Registreren met e-mail en wachtwoord.”</p>
+    <p class="fragment strike-replace" data-fragment-index="2" style="font-size:21px;margin-top:10px"><span class="was">✗ “Het hele accountsysteem.”</span><span class="now">✓ “Registreren met e-mail en wachtwoord.”</span></p>
   </div>
   <div class="glr-card glr-card--accent">
     <span class="k">Testbaar</span>
     <h3>Je kunt “af” aanwijzen</h3>
-    <p style="font-size:21px">Iemand anders ziet of het werkt.</p>
-    <p style="font-size:21px;margin-top:14px"><strong>✗</strong> “Maak het mooi.”</p>
-    <p style="font-size:21px;margin-top:8px"><strong>✓</strong> “Knoppen zijn minstens 44 × 44 px.”</p>
+    <p class="fragment strike-replace" data-fragment-index="3" style="font-size:21px;margin-top:10px"><span class="was">✗ “Maak het mooi.”</span><span class="now">✓ “Knoppen zijn minstens 44 × 44 px.”</span></p>
   </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">14</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">17</span></div>
 
-Note: Een lichte versie van INVEST, het bekende Agile-acroniem. Houd het bij deze drie. Als een issue één van de drie niet haalt, is het nog niet goed geknipt. Vooral "testbaar" wordt vaak vergeten. De ✗ en ✓ zijn bewust tekens naast de kleur, zodat de betekenis ook zonder kleur te lezen is. Tijd: 40:00–42:30.
+Note: Een lichte versie van INVEST, het bekende Agile-acroniem. Houd het bij deze drie. Als een issue één van de drie niet haalt, is het nog niet goed geknipt. Per klik (3 klikken) wordt het slechte voorbeeld doorgestreept en verschijnt de verbeterde versie. Onafhankelijk: je kunt beginnen zonder dat een ander eerst klaar is. Klein: past het niet in een dag, knip dan nog een keer. Testbaar: iemand anders ziet of het werkt. Vooral "testbaar" wordt vaak vergeten. De ✗ en ✓ zijn bewust tekens naast de kleur, zodat de betekenis ook zonder kleur te lezen is. Tijd: 40:00–42:30.
 
 ---
 
+<!-- .slide: class="slide-invert" -->
+
 <p class="kicker">Check-in · Denk – deel · 4 minuten</p>
-
-## Knip “spullen lenen” in minstens vier taartpunten
-
+<h2 class="title title--sm">Knip “spullen lenen” in minstens vier taartpunten</h2>
 <div class="row" style="align-items:center;margin-top:6px">
 <div class="col" style="flex:1 1 58%">
 <p class="lede">“Als buurtbewoner wil ik spullen kunnen lenen.” Schrijf alleen of met z’n tweeën minstens <strong>vier</strong> verticale issues op. Controleer elk issue: onafhankelijk, klein, testbaar?</p>
@@ -390,9 +741,9 @@ Note: Een lichte versie van INVEST, het bekende Agile-acroniem. Houd het bij dez
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">15</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">18</span></div>
 
-Note: Start de timer (4 minuten werken). Loop rond en let op studenten die in lagen knippen ("database maken"). Gebruik daarna ongeveer 1 minuut: vraag 2 of 3 tweetallen hun lijst voor te lezen. Het antwoord staat op de volgende slide (pijl omlaag). Tijd: 42:30–47:30.
+Note: Start de timer (4 minuten werken). Loop rond en let op studenten die in lagen knippen ("database maken"). Gebruik daarna ongeveer 1 minuut: vraag 2 of 3 tweetallen hun lijst voor te lezen. Het antwoord staat op de volgende slide. Tijd: 42:30–47:30.
 
 ---
 
@@ -400,33 +751,75 @@ Note: Start de timer (4 minuten werken). Loop rond en let op studenten die in la
 
 ## Vijf taartpunten maken “spullen lenen” bouwbaar
 
-<svg viewBox="0 0 1142 290" width="100%" style="max-height:290px;margin-top:20px" role="img" aria-label="Vijf issues voor lenen: spullen-overzicht, spullen-detail, reservering aanvragen, aanvraag goedkeuren en, later, datum al bezet. Elk issue bevat een scherm, PHP en een tabel." font-family="Atkinson Hyperlegible Next, sans-serif">
-<title>Vijf verticale issues voor “spullen lenen”</title>
-<g class="fragment"><rect x="0" y="0" width="205" height="230" rx="0" fill="#F4F4F6"/><text x="16" y="42" font-size="30" font-weight="700" fill="#416900">1</text><text x="16" y="82" font-size="23" font-weight="700" fill="#111111">Spullen-</text><text x="16" y="108" font-size="23" font-weight="700" fill="#111111">overzicht</text><text x="16" y="140" font-size="18" fill="#4B5563">lijst met alle spullen</text><rect x="16" y="168" width="173" height="14" rx="0" fill="#8FE507"/><rect x="16" y="186" width="173" height="14" rx="0" fill="#76B800"/><rect x="16" y="204" width="173" height="14" rx="0" fill="#416900"/></g>
-<g class="fragment"><rect x="234" y="0" width="205" height="230" rx="0" fill="#F4F4F6"/><text x="250" y="42" font-size="30" font-weight="700" fill="#416900">2</text><text x="250" y="82" font-size="23" font-weight="700" fill="#111111">Spullen-</text><text x="250" y="108" font-size="23" font-weight="700" fill="#111111">detail</text><text x="250" y="140" font-size="18" fill="#4B5563">foto, tekst, eigenaar</text><rect x="250" y="168" width="173" height="14" rx="0" fill="#8FE507"/><rect x="250" y="186" width="173" height="14" rx="0" fill="#76B800"/><rect x="250" y="204" width="173" height="14" rx="0" fill="#416900"/></g>
-<g class="fragment"><rect x="468" y="0" width="205" height="230" rx="0" fill="#F4F4F6"/><text x="484" y="42" font-size="30" font-weight="700" fill="#416900">3</text><text x="484" y="82" font-size="23" font-weight="700" fill="#111111">Reservering</text><text x="484" y="108" font-size="23" font-weight="700" fill="#111111">aanvragen</text><text x="484" y="140" font-size="18" fill="#4B5563">knop + twee datums</text><rect x="484" y="168" width="173" height="14" rx="0" fill="#8FE507"/><rect x="484" y="186" width="173" height="14" rx="0" fill="#76B800"/><rect x="484" y="204" width="173" height="14" rx="0" fill="#416900"/></g>
-<g class="fragment"><rect x="702" y="0" width="205" height="230" rx="0" fill="#F4F4F6"/><text x="718" y="42" font-size="30" font-weight="700" fill="#416900">4</text><text x="718" y="82" font-size="23" font-weight="700" fill="#111111">Aanvraag</text><text x="718" y="108" font-size="23" font-weight="700" fill="#111111">goedkeuren</text><text x="718" y="140" font-size="18" fill="#4B5563">eigenaar ziet aanvragen</text><rect x="718" y="168" width="173" height="14" rx="0" fill="#8FE507"/><rect x="718" y="186" width="173" height="14" rx="0" fill="#76B800"/><rect x="718" y="204" width="173" height="14" rx="0" fill="#416900"/></g>
-<g class="fragment"><rect x="937" y="0" width="205" height="230" rx="0" fill="#FFFFFF" stroke="#6B7280" stroke-width="2" stroke-dasharray="8 6"/><text x="953" y="42" font-size="30" font-weight="700" fill="#4B5563">5</text><text x="953" y="82" font-size="23" font-weight="700" fill="#111111">Datum al</text><text x="953" y="108" font-size="23" font-weight="700" fill="#111111">bezet</text><text x="953" y="140" font-size="18" fill="#4B5563">foutmelding · later</text></g>
-<text x="0" y="272" font-size="21" fill="#424936">Elke punt = scherm + PHP + tabel. Er zijn meer goede knips.</text>
+<svg viewBox="0 0 1142 290" role="img" aria-labelledby="uw-t uw-d" style="width:100%;max-height:370px;height:auto;display:block;margin-top:18px">
+  <title id="uw-t">Vijf verticale issues voor “spullen lenen”</title>
+  <desc id="uw-d">Vijf issues voor lenen: spullen-overzicht, spullen-detail, reservering aanvragen, aanvraag goedkeuren en, later, datum al bezet. Elk issue bevat een scherm, PHP en een tabel.</desc>
+  <g fill="currentColor">
+    <g class="fragment" data-fragment-index="1">
+      <rect x="0" y="0" width="205" height="230" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <text x="16" y="42" style="font-family:var(--font-display);font-weight:800" font-size="30">1</text>
+      <text x="16" y="82" font-size="24" font-weight="700">Spullen-</text><text x="16" y="110" font-size="24" font-weight="700">overzicht</text>
+      <text x="16" y="146" font-size="22">alle spullen</text>
+      <rect x="16" y="168" width="173" height="16" fill="var(--sheet)" stroke="currentColor" stroke-width="2"/>
+      <rect x="16" y="188" width="173" height="16" fill-opacity="0.25"/>
+      <rect x="16" y="208" width="173" height="16"/>
+    </g>
+    <g class="fragment" data-fragment-index="2">
+      <rect x="234" y="0" width="205" height="230" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <text x="250" y="42" style="font-family:var(--font-display);font-weight:800" font-size="30">2</text>
+      <text x="250" y="82" font-size="24" font-weight="700">Spullen-</text><text x="250" y="110" font-size="24" font-weight="700">detail</text>
+      <text x="250" y="146" font-size="22">foto + eigenaar</text>
+      <rect x="250" y="168" width="173" height="16" fill="var(--sheet)" stroke="currentColor" stroke-width="2"/>
+      <rect x="250" y="188" width="173" height="16" fill-opacity="0.25"/>
+      <rect x="250" y="208" width="173" height="16"/>
+    </g>
+    <g class="fragment" data-fragment-index="3">
+      <rect x="468" y="0" width="205" height="230" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <text x="484" y="42" style="font-family:var(--font-display);font-weight:800" font-size="30">3</text>
+      <text x="484" y="82" font-size="24" font-weight="700">Reservering</text><text x="484" y="110" font-size="24" font-weight="700">aanvragen</text>
+      <text x="484" y="146" font-size="22">knop + datums</text>
+      <rect x="484" y="168" width="173" height="16" fill="var(--sheet)" stroke="currentColor" stroke-width="2"/>
+      <rect x="484" y="188" width="173" height="16" fill-opacity="0.25"/>
+      <rect x="484" y="208" width="173" height="16"/>
+    </g>
+    <g class="fragment" data-fragment-index="4">
+      <rect x="702" y="0" width="205" height="230" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.24" stroke-width="2"/>
+      <text x="718" y="42" style="font-family:var(--font-display);font-weight:800" font-size="30">4</text>
+      <text x="718" y="82" font-size="24" font-weight="700">Aanvraag</text><text x="718" y="110" font-size="24" font-weight="700">goedkeuren</text>
+      <text x="718" y="146" font-size="22">eigenaar keurt</text>
+      <rect x="718" y="168" width="173" height="16" fill="var(--sheet)" stroke="currentColor" stroke-width="2"/>
+      <rect x="718" y="188" width="173" height="16" fill-opacity="0.25"/>
+      <rect x="718" y="208" width="173" height="16"/>
+    </g>
+    <g class="fragment" data-fragment-index="5">
+      <rect x="937" y="0" width="205" height="230" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="953" y="42" style="font-family:var(--font-display);font-weight:800" font-size="30">5</text>
+      <text x="953" y="82" font-size="24" font-weight="700">Datum al</text><text x="953" y="110" font-size="24" font-weight="700">bezet</text>
+      <text x="953" y="146" font-size="22">foutmelding</text>
+      <text x="953" y="200" style="font-family:var(--font-mono);font-weight:600" font-size="22">○ later</text>
+    </g>
+    <text x="0" y="272" font-size="22">Elk punt = scherm + PHP + tabel. Er zijn meer goede knips.</text>
+  </g>
 </svg>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">16</span></div>
+<p class="lede fragment strike-replace" data-fragment-index="6" style="margin-top:14px"><span class="was">Veelgemaakte fout: “Reserveringstabel maken” als losse stap.</span><span class="now">De tabel zit ín punt 3.</span></p>
 
-Note: Dit is één mogelijke knip, geen enige juiste. Vergelijk met wat studenten bedachten (5 klikken, één taartpunt per klik). Let op dat "Datum al bezet" bewust apart staat: het is een uitzondering, dus later. Veelgemaakte fout: "Reserveringstabel maken" als losse stap; dat is een laag. Houd het tempo hoog: na deze slide gaan teams meteen zelf knippen. Tijd: 47:30–50:00.
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">19</span></div>
+
+Note: Dit is één mogelijke knip, geen enige juiste. Vergelijk met wat studenten bedachten (5 klikken, één taartpunt per klik; de drie balkjes zijn scherm, PHP en tabel, net als de blokjes op de vorige slides). Let op dat "Datum al bezet" bewust apart staat: het is een uitzondering, dus later. Klik 6: de veelgemaakte fout wordt doorgestreept. "Reserveringstabel maken" als losse stap is een laag; de tabel hoort in taartpunt 3. Houd het tempo hoog: na deze slide gaan teams meteen zelf knippen. Tijd: 47:30–50:00.
 
 ---
 
-<!-- .slide: class="dark" data-background-color="#111111" -->
+<!-- .slide: class="slide-invert" -->
 
-<div class="bar" style="margin-top:50px"></div>
-<p class="kicker kicker--lime">Werkblok 1B · Knippen · 8 minuten</p>
-<h2 class="title title--sm" style="color:#fff">Werkblok 1B: knip één grote eis in drie à vier taartpunten</h2>
+<p class="kicker">Werkblok 1B · Knippen · 8 minuten</p>
+<h2 class="title title--sm">Werkblok 1B: knip één grote eis in drie à vier taartpunten</h2>
 <div class="row" style="align-items:center;margin-top:10px">
 <div class="col" style="flex:1 1 58%">
 <ul class="check">
-  <li style="color:#EDEDED">Kies met je team <strong style="color:#fff">één grote eis of epic</strong> uit jullie verse <code>docs/06-eisen.md</code>.</li>
-  <li style="color:#EDEDED">Knip die onder de tabel in <strong style="color:#fff">3 tot 4 verticale taartpunten</strong>: scherm, PHP en tabel in één punt.</li>
-  <li style="color:#EDEDED">Toets elk punt: <strong style="color:#fff">onafhankelijk, klein, testbaar</strong>?</li>
+  <li>Kies met je team <strong>één grote eis of epic</strong> uit jullie verse <code>docs/06-eisen.md</code>.</li>
+  <li>Knip die onder de tabel in <strong>3 tot 4 verticale taartpunten</strong>: scherm, PHP en tabel in één punt.</li>
+  <li>Toets elk punt: <strong>onafhankelijk, klein, testbaar</strong>?</li>
 </ul>
 </div>
 <div class="col" style="flex:1 1 42%;align-items:center">
@@ -446,11 +839,13 @@ Note: Dit is één mogelijke knip, geen enige juiste. Vergelijk met wat studente
 </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">17</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">20</span></div>
 
 Note: Nu op het eigen project. Teams kiezen één epic uit hun eigen oogsttabel en knippen die grof in 3 tot 4 taartpunten, als lijstje onder de tabel in docs/06-eisen.md. Het hoeft nog geen volledig issue te zijn; uitschrijven doen ze in les 2. Loop rond en let op lagen ("database maken", "alle schermen stylen"). Teams die snel klaar zijn, doen een tweede epic. Tijd: 50:00–58:00.
 
 ---
+
+<!-- .slide: class="slide-invert" -->
 
 <p class="kicker">Exit-check · Vingers 1 – 2 – 3 · 1 minuut</p>
 
@@ -474,26 +869,22 @@ Note: Nu op het eigen project. Teams kiezen één epic uit hun eigen oogsttabel 
   </div>
 </div>
 
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">18</span></div>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">21</span></div>
 
 Note: Vingers 1-2-3 tegelijk: A, B of C. Tel de vingers en vraag een student met een afwijkend antwoord het te beargumenteren. Klik 1: B krijgt een groen kader, het label "goed" en de uitleg. Klik 2: bij A en C verschijnt "laag" met de reden. Dit is de formatieve check op leerdoel B. Zie je veel fouten, benadruk dan in de projectwerktijd nogmaals "scherm + PHP + tabel in één punt". Tijd: 58:00–59:00.
 
 ---
 
-<!-- .slide: class="dark" data-background-color="#111111" -->
+<!-- .slide: class="slide-hero-scrim scrim-bottom" data-background-image="assets/20-transfer-team-backlog.png" data-background-size="cover" -->
 
-<div class="bar" style="margin-top:50px"></div>
 <p class="kicker kicker--lime">Brug naar de projectwerktijd</p>
-<h2 class="title title--sm" style="color:#fff">In de projectwerktijd maak je oogsttabel en knip compleet</h2>
-
+<h2 class="title title--sm">Een eis is testbaar en heeft een bron, een taartpunt heeft scherm, PHP en tabel</h2>
 <ul class="check">
-  <li style="color:#EDEDED">Vul <code>docs/06-eisen.md</code> aan voor <strong style="color:#fff">alle zeven bronnen</strong>: 01 t/m 05, moodboard en ERD.</li>
-  <li style="color:#EDEDED">Knip <strong style="color:#fff">elke epic grof</strong> op in taartpunten.</li>
-  <li style="color:#EDEDED"><strong style="color:#fff">Commit en push</strong> naar de repo.</li>
+  <li>Vul <code>docs/06-eisen.md</code> aan voor <strong>alle zeven bronnen</strong>: 01 t/m 05, moodboard en ERD.</li>
+  <li>Knip <strong>elke epic grof</strong> op in taartpunten.</li>
+  <li><strong>Commit en push</strong> naar de repo.</li>
 </ul>
+<p class="lede">Volgende les: jullie taartpunten ready maken in GitHub.</p>
+<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">22</span></div>
 
-<p class="lede" style="color:#EDEDED;margin-top:20px">Volgende les: jullie taartpunten ready maken in GitHub.</p>
-
-<div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">19</span></div>
-
-Note: Sluit af en koppel terug aan de leerdoelen A en B. De opdracht voor de aansluitende projectwerktijd is concreet: docs/06-eisen.md compleet voor alle zeven bronnen, elke epic grof geknipt, gecommit en gepusht. Dit is ook de voorbereiding op les 2, waar we de taartpunten omzetten naar issues die ready zijn. Studenten die niets pushen, hebben in les 2 niets om mee te werken. Tijd: 59:00–60:00.
+Note: Sluit af en koppel terug aan de leerdoelen A en B: de kop is de samenvatting van de les. De opdracht voor de aansluitende projectwerktijd is concreet: docs/06-eisen.md compleet voor alle zeven bronnen, elke epic grof geknipt, gecommit en gepusht. Dit is ook de voorbereiding op les 2, waar we de taartpunten omzetten naar issues die ready zijn. Studenten die niets pushen, hebben in les 2 niets om mee te werken. Tijd: 59:00–60:00.

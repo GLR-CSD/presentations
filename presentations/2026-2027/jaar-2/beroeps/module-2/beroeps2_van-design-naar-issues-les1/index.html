@@ -58,6 +58,11 @@
     slideNumber: false,       /* eigen paginanummer in de footer */
     transition: 'slide',
     backgroundTransition: 'fade',
+    /* Beweging dient alleen cognitieve signalering (opbouw, spotlight, misvatting -> correctie).
+       Auto-animate: rustige, niet-stuiterende ease. */
+    autoAnimateEasing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    autoAnimateDuration: 0.55,
+    autoAnimateUnmatched: true,
     katex: { local: '../../../../../../shared/vendor/katex' },
     chalkboard: {},
     customcontrols: {
