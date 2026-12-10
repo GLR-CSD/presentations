@@ -113,7 +113,7 @@ Note: Doelen benoemen. Vandaag alleen A en B. C en D komen in de volgende twee l
 <p class="small" style="margin-top:14px">PHP + MySQL · tabellen <code>users</code>, <code>items</code>, <code>reservations</code></p>
 <div class="footer"><span>Beroeps 2 · Van design naar issues · Les 1/3</span><span class="num">04</span></div>
 </div>
-<div class="split-media"><img src="assets/04-split-buurtbieb-ladder.png" alt="Een buurman geeft een ladder over een tuinhek aan zijn buurvrouw." width="512" height="720" style="--img-pos:50% 50%"></div>
+<div class="split-media"><img src="../../../../../../shared/img/uploads/1796863777177-Gemini_Generated_Image_4h4fc54h4fc54h4f.jpeg" alt="Een buurman geeft een ladder over een tuinhek aan zijn buurvrouw." width="512" height="720" style="--img-pos:50% 50%"></div>
 
 Note: Rode-draad-voorbeeld voor de theorie. Het is bewust niet jullie eigen project, zodat we vrij kunnen oefenen en jullie het daarna op het eigen project toepassen. Drie epics (grote onderdelen), drie tabellen. Het is een verzonnen casus. Wil je het ERD laten zien (alleen als de klas ernaar vraagt of de database nog vers is)? Ga dan met pijl omlaag naar de optionele verdiepingsslide. Tijd: 05:30–08:00.
 
@@ -875,7 +875,7 @@ Note: Vingers 1-2-3 tegelijk: A, B of C. Tel de vingers en vraag een student met
 
 ---
 
-<!-- .slide: class="slide-hero-scrim scrim-bottom" data-background-image="assets/20-transfer-team-backlog.png" data-background-size="cover" -->
+<!-- .slide: class="slide-hero-scrim scrim-bottom" data-background-image="../../../../../../shared/img/uploads/1796864086845-Gemini_Generated_Image_c5wvvbc5wvvbc5wv.jpeg" data-background-size="cover" -->
 
 <p class="kicker kicker--lime">Brug naar de projectwerktijd</p>
 <h2 class="title title--sm">Een eis is testbaar en heeft een bron, een taartpunt heeft scherm, PHP en tabel</h2>
