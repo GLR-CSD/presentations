@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T14:33:48Z",
+  "title": "Design System: GLR CSD Lespresentaties",
+  "extensions": {
+    "colorMeta": {
+      "sheet": { "role": "neutral", "displayName": "Sheet", "canonical": "#FFFFFF", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "stock": { "role": "neutral", "displayName": "Stock", "canonical": "#F0F2F4", "tonalRamp": ["oklch(15% 0.001 248)", "oklch(26% 0.002 248)", "oklch(38% 0.003 248)", "oklch(49% 0.003 248)", "oklch(61% 0.003 248)", "oklch(72% 0.003 248)", "oklch(84% 0.002 248)", "oklch(95% 0.001 248)"] },
+      "key": { "role": "primary", "displayName": "Key Black", "canonical": "#000000", "tonalRamp": ["oklch(15% 0.000 0)", "oklch(26% 0.000 0)", "oklch(38% 0.000 0)", "oklch(49% 0.000 0)", "oklch(61% 0.000 0)", "oklch(72% 0.000 0)", "oklch(84% 0.000 0)", "oklch(95% 0.000 0)"] },
+      "key-soft": { "role": "neutral", "displayName": "Key Soft", "canonical": "#444444", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "key-mute": { "role": "neutral", "displayName": "Key Mute", "canonical": "#666666", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#E0E0E0", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "film": { "role": "neutral", "displayName": "Film", "canonical": "#000000", "tonalRamp": ["oklch(15% 0.000 0)", "oklch(26% 0.000 0)", "oklch(38% 0.000 0)", "oklch(49% 0.000 0)", "oklch(61% 0.000 0)", "oklch(72% 0.000 0)", "oklch(84% 0.000 0)", "oklch(95% 0.000 0)"] },
+      "film-soft": { "role": "neutral", "displayName": "Film Soft", "canonical": "#1A1A1A", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "mark": { "role": "primary", "displayName": "GLR Green / Mark", "canonical": "#8FE507", "tonalRamp": ["oklch(15% 0.080 132)", "oklch(26% 0.126 132)", "oklch(38% 0.229 132)", "oklch(49% 0.229 132)", "oklch(61% 0.229 132)", "oklch(72% 0.229 132)", "oklch(84% 0.160 132)", "oklch(95% 0.092 132)"] },
+      "mark-wash": { "role": "primary", "displayName": "Mark Wash", "canonical": "#E9F9C7", "tonalRamp": ["oklch(15% 0.024 122)", "oklch(26% 0.037 122)", "oklch(38% 0.067 122)", "oklch(49% 0.067 122)", "oklch(61% 0.067 122)", "oklch(72% 0.067 122)", "oklch(84% 0.047 122)", "oklch(95% 0.027 122)"] },
+      "ui-canvas": { "role": "neutral", "displayName": "Studio Canvas", "canonical": "#E9E8E4", "tonalRamp": ["oklch(15% 0.002 95)", "oklch(26% 0.003 95)", "oklch(38% 0.005 95)", "oklch(49% 0.005 95)", "oklch(61% 0.005 95)", "oklch(72% 0.005 95)", "oklch(84% 0.004 95)", "oklch(95% 0.002 95)"] },
+      "ui-panel": { "role": "neutral", "displayName": "Studio Panel", "canonical": "#FFFFFF", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "ui-border": { "role": "neutral", "displayName": "Studio Border", "canonical": "#C9C8C4", "tonalRamp": ["oklch(15% 0.002 95)", "oklch(26% 0.003 95)", "oklch(38% 0.005 95)", "oklch(49% 0.005 95)", "oklch(61% 0.005 95)", "oklch(72% 0.005 95)", "oklch(84% 0.004 95)", "oklch(95% 0.002 95)"] },
+      "ui-muted": { "role": "neutral", "displayName": "Studio Muted", "canonical": "#595959", "tonalRamp": ["oklch(15% 0.000 90)", "oklch(26% 0.000 90)", "oklch(38% 0.000 90)", "oklch(49% 0.000 90)", "oklch(61% 0.000 90)", "oklch(72% 0.000 90)", "oklch(84% 0.000 90)", "oklch(95% 0.000 90)"] },
+      "ui-blue": { "role": "accent", "displayName": "Studio Blue", "canonical": "#002BFF", "tonalRamp": ["oklch(15% 0.090 264)", "oklch(26% 0.163 264)", "oklch(38% 0.237 264)", "oklch(49% 0.297 264)", "oklch(61% 0.297 264)", "oklch(72% 0.297 264)", "oklch(84% 0.208 264)", "oklch(95% 0.119 264)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Title slide and section openers; one per sheet." },
+      "headline": { "displayName": "Headline", "purpose": "The statement of a slide, readable from the back row." },
+      "title": { "displayName": "Title", "purpose": "Block and card headings; never a second headline." },
+      "body": { "displayName": "Body", "purpose": "The reading layer of every deck, portal and Studio copy." },
+      "label": { "displayName": "Label Mono", "purpose": "Kickers, imprints, footers, code, table heads and step chips." }
+    },
+    "shadows": [
+      { "name": "paper", "value": "none", "purpose": "Every element on a slide: the sheet is printed, never lifted." },
+      { "name": "chrome-menu", "value": "0 12px 32px rgba(17,17,17,.18)", "purpose": "Studio dropdowns and tool menus." },
+      { "name": "chrome-tooltip", "value": "0 8px 24px rgba(17,17,17,.3)", "purpose": "Studio tooltip above toolbar buttons." },
+      { "name": "chrome-preview", "value": "0 8px 32px rgba(17,17,17,.22)", "purpose": "The 16:9 preview stage, the largest lift in the system." },
+      { "name": "chrome-modal", "value": "0 32px 80px rgba(0,0,0,.4)", "purpose": "Studio modals and the auth dialog." },
+      { "name": "portal-pop", "value": "4px 4px 0 #000", "purpose": "Hard offset popover on the portal; a printed plate, no blur." }
+    ],
+    "motion": [
+      { "name": "ease-out-quint", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Signed easing for fragments, spotlight, draw-path and strike-replace." },
+      { "name": "proof-wipe", "value": "background-size 0.5s cubic-bezier(.2,.7,.2,1) .2s", "purpose": "The green highlight drawn left to right on a present slide." },
+      { "name": "fragment-fade", "value": "opacity .3s cubic-bezier(.22,1,.36,1)", "purpose": "Dimming non-current spotlight targets." },
+      { "name": "timer-progress", "value": "stroke-dashoffset .35s linear", "purpose": "Classroom timer ring; linear because it measures time." },
+      { "name": "reveal-slide", "value": "transition: slide; backgroundTransition: fade", "purpose": "The only slide transition in the shared config." }
+    ],
+    "breakpoints": [
+      { "name": "portal-sm", "value": "600px" },
+      { "name": "portal-md", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Kicker",
+      "kind": "custom",
+      "description": "Rubriek line above a slide headline, with the GLR chevron in marking green.",
+      "html": "<p class=\"ds-kicker\">Module 1 · Les 2</p>",
+      "css": ".ds-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--font-mono);font-weight:600;font-size:15px;line-height:1.2;letter-spacing:.10em;text-transform:uppercase;color:var(--key-soft)}.ds-kicker::before{content:\"\";flex:0 0 auto;width:9px;height:17px;background:var(--mark);clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%)}",
+      "refersTo": null
+    },
+    {
+      "name": "Sheet Card",
+      "kind": "card",
+      "description": "Stock-filled index card with a 6px Key top rule and a mono label; the default content block on a sheet.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card__k\">Kader</span><h3>Framing</h3><p>Bepaal wat de kijker ziet.</p></article>",
+      "css": ".ds-card{box-sizing:border-box;display:flex;flex-direction:column;flex:1;background:var(--stock);color:var(--key);border:1px solid var(--key);border-top:6px solid var(--key);border-radius:0;padding:20px 20px 18px}.ds-card__k{display:block;font-family:var(--font-mono);font-weight:600;font-size:14px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--key-mute);margin-bottom:14px}.ds-card h3{margin:0 0 8px;font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.05;letter-spacing:-.02em;color:var(--key)}.ds-card p{margin:0;font-family:var(--font-body);font-size:17px;line-height:1.3;color:var(--key-soft)}",
+      "refersTo": "card"
+    },
+    {
+      "name": "Accent Card",
+      "kind": "card",
+      "description": "Key-black card with white type, used for the one card that must lead the group.",
+      "html": "<article class=\"ds-card ds-card--accent\"><span class=\"ds-card__k\">Let op</span><h3>Eén boodschap</h3><p>De accentkaart draagt de kern van de slide.</p></article>",
+      "css": ".ds-card--accent{background:var(--key);border-color:var(--key);color:#fff}.ds-card--accent .ds-card__k,.ds-card--accent h3,.ds-card--accent p{color:#fff}",
+      "refersTo": "card-accent"
+    },
+    {
+      "name": "Quiz Card",
+      "kind": "card",
+      "description": "Begripscheck card that looks like any other card until the reveal turns it Mark with a printed \"✓ goed\".",
+      "html": "<article class=\"ds-card ds-quiz is-visible\"><span class=\"ds-card__k\">Begripscheck</span><h3>Welke waarde is geldig?</h3><p>Klik om het antwoord te onthullen.</p></article>",
+      "css": ".ds-quiz{position:relative;transition:background-color .3s ease,border-color .3s ease}.ds-quiz.is-visible{background:var(--mark);border-color:var(--key);border-top-width:6px}.ds-quiz.is-visible .ds-card__k,.ds-quiz.is-visible h3,.ds-quiz.is-visible p{color:var(--key)}.ds-quiz.is-visible::after{content:\"✓ goed\";position:absolute;right:14px;top:12px;font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--key)}",
+      "refersTo": "card-quiz-revealed"
+    },
+    {
+      "name": "Definition Block",
+      "kind": "custom",
+      "description": "Margin note that frames a term: Stock fill, 10px Key left rule, oversized definition text.",
+      "html": "<aside class=\"ds-defbox\"><span class=\"ds-defbox__k\">Definitie</span><p>Een variabele is een naam voor een plek in het geheugen.</p></aside>",
+      "css": ".ds-defbox{box-sizing:border-box;background:var(--stock);border-left:10px solid var(--key);border-radius:0;padding:26px 30px}.ds-defbox__k{display:block;font-family:var(--font-mono);font-weight:600;font-size:14px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--key-soft);margin-bottom:10px}.ds-defbox p{margin:0;font-family:var(--font-body);font-size:28px;line-height:1.3;color:var(--key)}",
+      "refersTo": "defbox"
+    },
+    {
+      "name": "Callout",
+      "kind": "custom",
+      "description": "One marked passage beside the slide text: green chevron marker, 23px lead-in, 20px explanation.",
+      "html": "<div class=\"ds-callout\"><span class=\"ds-callout__dot\"></span><div><h3>Let op de scope</h3><p>Een variabele die binnen een functie ontstaat, bestaat daarbuiten niet.</p></div></div>",
+      "css": ".ds-callout{display:grid;grid-template-columns:18px 1fr;gap:20px;align-items:start;margin-top:24px}.ds-callout__dot{width:11px;height:20px;margin-top:4px;background:var(--mark);clip-path:polygon(30% 0,0 14%,48% 67%,0 81%,30% 100%,100% 48%)}.ds-callout h3{margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.05;letter-spacing:-.02em;color:var(--key)}.ds-callout p{margin:0;font-family:var(--font-body);font-size:20px;line-height:1.3;color:var(--key-mute)}",
+      "refersTo": null
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "description": "Stamped label in marking green; ghost variant for the quieter state. Square, uppercase, 15px.",
+      "html": "<p><span class=\"ds-pill\">Nu</span> <span class=\"ds-pill ds-pill--ghost\">Straks</span></p>",
+      "css": ".ds-pill{display:inline-block;background:var(--mark);color:var(--key);font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:0}.ds-pill--ghost{background:transparent;border:2px solid var(--key);color:var(--key)}",
+      "refersTo": "pill"
+    },
+    {
+      "name": "Terminal Window",
+      "kind": "custom",
+      "description": "The film negative of a code editor: Film ground, Key border, square dots, mono code with a green left rule.",
+      "html": "<figure class=\"ds-term\"><div class=\"ds-term__bar\"><span class=\"ds-term__dot\"></span><span class=\"ds-term__dot\"></span><span class=\"ds-term__dot ds-term__dot--mark\"></span><span class=\"ds-term__title\">main.js</span></div><pre><code>const score = 0;\nconst player = { x: 0, y: 0 };</code></pre></figure>",
+      "css": ".ds-term{margin:20px 0 0;background:var(--film);border:1px solid var(--key);border-radius:0;overflow:hidden}.ds-term__bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--film-soft)}.ds-term__dot{width:10px;height:10px;background:#555}.ds-term__dot--mark{background:var(--mark)}.ds-term__title{margin-left:8px;font-family:var(--font-mono);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:#bbb}.ds-term pre{margin:0}.ds-term code{display:block;box-sizing:border-box;padding:22px 26px;background:var(--film);color:#fff;border-left:6px solid var(--mark);font-family:var(--font-mono);font-size:20px;line-height:1.5;white-space:pre}",
+      "refersTo": null
+    },
+    {
+      "name": "Imprint Bar",
+      "kind": "nav",
+      "description": "Fixed production line at the foot of every deck: path, page and version in mono. Hidden in print and PDF.",
+      "html": "<div class=\"ds-imprint\"><svg width=\"11\" height=\"20\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><polygon points=\"30,0 0,14 48,67 0,81 30,100 100,48\" fill=\"#8FE507\"/></svg><span>presentations/2026-2027/csd/module-1/les-2/slides.md</span><span class=\"ds-imprint__p\">12 / 34 · v3</span></div>",
+      "css": ".ds-imprint{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;padding:7px 22px;background:rgba(255,255,255,.92);border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--key-mute);pointer-events:none}.ds-imprint svg{display:block;flex:0 0 auto}.ds-imprint__p{margin-left:auto;font-weight:600;color:var(--key)}",
+      "refersTo": null
+    },
+    {
+      "name": "Portal Button",
+      "kind": "button",
+      "description": "Square portal action: 44px tall, 1px Key border, fills Mark on hover. Used for \"Open les\" and \"Bewerken in Studio\".",
+      "html": "<a class=\"ds-btn\" href=\"#\">Open les</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--key);border-radius:0;background:var(--sheet);color:var(--key);font-family:var(--font-body);font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}.ds-btn:hover{background:var(--mark);color:#000}.ds-btn:active{background:var(--mark-wash);color:#000}.ds-btn:focus-visible{outline:4px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px #000}",
+      "refersTo": null
+    }
+  ],
+  "narrative": {
+    "northStar": "De Drukproef",
+    "overview": "Every lesson is a press proof pulled from its source. A sheet does not pretend to be a website: it shows its production truth — where the deck lives in the repository, which page you are on, which version you are reading — and the teacher marks it up live in proof-correction ink. The students see the same sheet the teacher is marking, projected at the back of the room.\n\nThe world is made of two materials only. Paper: white bond (Sheet), Key-black type, hairlines, crop marks and a mono imprint line at the foot. Ink: GLR green #8FE507, reserved for one single job — what we are looking at now (the highlight, the current fragment, the focus ring, the current row in a timeline, the teacher's pen). When a slide has to shout, it does not get colour; it becomes the film negative: black ground, white type, cards in #1A1A1A. Type is set in Archivo for display, Atkinson Hyperlegible Next for reading, Atkinson Hyperlegible Mono for the machinery (imprint, kickers, code, labels).\n\nIt refuses the lime-accent tech deck and the file tree with pill buttons. There is no secondary palette, no gradient furniture and no decorative motion. The portal and GLR Slide Studio inherit the same ink on a grey desk: the editor is chrome around the sheet, never a different brand. Identity comes from the GLR logo (logo-green on paper, logo-white on film) and the green mark, not from extra hues.",
+    "keyCharacteristics": [
+      "White sheet, black key line, green mark — three colours, no fourth.",
+      "Square paper (0px radius) and hairline structure; the only \"shadow\" on the sheet is a printed rule.",
+      "Drukproef furniture: 22px crop marks at 14px inset, mono imprint bar with deck path, page and version.",
+      "Green is a surface, never type on paper; black-on-green reads at 13.4:1.",
+      "Dark slides are film negatives of the same layout, not a separate theme.",
+      "Motion is epistemic: spotlight, drawn cause-effect paths, misvatting → correctie. Nothing decorative."
+    ],
+    "rules": [
+      { "name": "The One Job Rule", "body": "Green answers exactly one question: *what are we looking at now?* If a green element is not the current thing, it is the wrong colour — status, decoration, branding and \"nice accent\" are not jobs.", "section": "colors" },
+      { "name": "The No Green Type Rule", "body": "On paper, green is a surface: it may sit behind black type or be a rule/kader, never be type itself. On film the pair inverts (green type on black is 13.4:1). Never lighten the mute grey past #666 on white.", "section": "colors" },
+      { "name": "The Back Row Rule", "body": "Inside a deck, body copy never drops below 17px at the 1280×720 canvas (base 24px). If content does not fit at that size, the content is cut, not the type.", "section": "typography" },
+      { "name": "The Measure Rule", "body": "Running text stops at 1000px; a headline stops at 1080px. Longer lines are a layout bug, not a density choice.", "section": "typography" },
+      { "name": "The Proof-Margin Rule", "body": "Nothing is allowed to touch the sheet edge except a deliberate full bleed. Text, crop marks and footer all respect the 44/69/74 frame; a slide that needs more room gets less content.", "section": "layout" },
+      { "name": "The Flat Paper Rule", "body": "If an element on a slide casts a shadow, it is not part of this world. A shadow may only appear on editor chrome that floats over other chrome.", "section": "elevation" },
+      { "name": "The Cut-Sheet Rule", "body": "Every paper element is square. A rounded corner on a slide means an editor component leaked into the deck.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do let green mean one thing: the current highlight, active fragment, focus ring, current row or revealed answer (Mark #8FE507).",
+      "Do pair green only with black type on paper (13.4:1) or green type on film; keep the darkest body grey at #666 on white (5.7:1).",
+      "Do keep body copy at 24px base and never below 17px at 1280×720, with running text capped at 1000px and headlines at 1080px.",
+      "Do keep every paper element at 0px radius and build structure from 1px #000 / #E0E0E0 rules, a 6px card top rule and 10px accent rules.",
+      "Do give every non-bleed sheet the 44px/69px/74px frame, 22px crop marks at 14px inset, and the deck its fixed mono imprint (path · page · version).",
+      "Do invert a slide by switching the stock, not the brand: Film #000 ground, Film Soft #1A1A1A cards, white type.",
+      "Do animate only for cognition — spotlight, drawn paths, strike-replace, step reveals — with `cubic-bezier(.22,1,.36,1)` and a full `prefers-reduced-motion` fallback."
+    ],
+    "donts": [
+      "Don't use GLR green as a text colour on white (1.6:1) or as decoration, status colour or second brand accent.",
+      "Don't add shadows, gradients, blurs or rounded corners to the sheet; scrims exist only to keep white type legible over photography.",
+      "Don't introduce a per-deck palette or new tokens in a presentation folder — colours, fonts and radii live in `shared/css/glr-tokens.css`.",
+      "Don't signal correctness or state by colour alone; quiz cards also print \"✓ goed\", active steps also carry the Mark block.",
+      "Don't use decorative slide transitions or looping motion; reveal uses `transition: 'slide'` and `backgroundTransition: 'fade'`, and the imprint is static.",
+      "Don't shrink type below the back-row floor to fit content, and don't push card copy below 17px."
+    ]
+  }
+}
